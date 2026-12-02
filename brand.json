@@ -28,6 +28,11 @@
     "invite_url": "https://pickle.com/i/6BG5X26F4CKB",
     "use_when_tags": ["ai_assistant", "automation"]
   },
+  "platforms": {
+    "_note": "인스타 토큰(IG_TOKEN_NEXTBITE)을 연결하면 instagram을 true로 바꾼다",
+    "instagram": false,
+    "threads": true
+  },
   "schedule": {
     "publish_window_kst": ["08:15", "09:50"],
     "engage_checks_per_day": 3,

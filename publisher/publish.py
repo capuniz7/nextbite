@@ -37,6 +37,9 @@ TH = "https://graph.threads.net/v1.0"
 KST = timezone(timedelta(hours=9))
 MAX_LATE_HOURS = 4          # 예정보다 4시간 넘게 밀리면 올리지 않고 missed 처리(아침 콘텐츠라서)
 MAX_WAIT_MIN = 150          # --wait로 기다리는 최대 시간
+# 어느 플랫폼에 올릴지(brand.json platforms). 인스타 토큰 연결 전에는 instagram: false 로 쓰레드만 올린다.
+PLATFORMS = json.loads((ROOT / "brand.json").read_text(encoding="utf-8")).get(
+    "platforms", {"instagram": True, "threads": True})
 
 
 def now():
@@ -142,6 +145,12 @@ def check_urls(urls, dry):
 def step_instagram(item, dry):
     if item.get("ig_media_id"):
         return
+    if not PLATFORMS.get("instagram", True):  # 명시적으로 꺼 둔 경우만 건너뜀(토큰 누락은 오류로 멈춤)
+        if not item.get("ig_skipped"):
+            item["ig_skipped"] = True
+            log("ig_skipped", id=item["id"])
+            print("  인스타 건너뜀(brand.json platforms.instagram=false)")
+        return
     ig = Api(IG, "IG_TOKEN_NEXTBITE", dry)
     me = ig.call("GET", "me", fields="user_id,username")
     uid = me.get("user_id") or me["id"]
@@ -194,9 +203,10 @@ def step_threads_reply(item, dry):
     if item.get("threads_reply_id"):
         return
     th = Api(TH, "THREADS_TOKEN_NEXTBITE", dry)
-    lines = [item.get("threads_reply_intro") or "오늘 자료 전체는 여기 있어요 👇",
-             f"📸 인스타 카드뉴스: {item['ig_permalink']}",
-             f"📒 노션 실전 가이드: {item['notion_url']}"]
+    lines = [item.get("threads_reply_intro") or "오늘 자료 전체는 여기 있어요 👇"]
+    if item.get("ig_permalink"):
+        lines.append(f"📸 인스타 카드뉴스: {item['ig_permalink']}")
+    lines.append(f"📒 노션 실전 가이드: {item['notion_url']}")
     if item.get("pickle"):
         lines.append(f"🎟️ 제가 쓰는 AI 비서 피클 초대장: {item['pickle']}")
     text = "\n".join(lines)
@@ -257,8 +267,12 @@ def main():
 
     if a.check:  # 플랫폼마다 따로 점검해서 하나가 안 돼도 나머지 결과를 보여 준다
         ok = True
-        for name, base, token_env, fields in (("인스타", IG, "IG_TOKEN_NEXTBITE", "user_id,username"),
-                                              ("쓰레드", TH, "THREADS_TOKEN_NEXTBITE", "id,username")):
+        for key, name, base, token_env, fields in (
+                ("instagram", "인스타", IG, "IG_TOKEN_NEXTBITE", "user_id,username"),
+                ("threads", "쓰레드", TH, "THREADS_TOKEN_NEXTBITE", "id,username")):
+            if not PLATFORMS.get(key, True):
+                print(f"{name}: 꺼 둠(brand.json platforms) — 점검 생략")
+                continue
             try:
                 me = Api(base, token_env).call("GET", "me", fields=fields)
                 print(f"{name} 연결 정상: @{me.get('username')}")
