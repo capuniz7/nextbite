@@ -32,8 +32,16 @@ HISTORY = ROOT / "history" / "topics.json"
 def build_caption(deck):
     c = deck["caption"]
     tags = c.get("hashtags") or BRAND["hashtags_base"]
-    parts = [c["hook"], "", *c["summary"], "", c["question"], "",
-             "📌 저장해 두고 필요할 때 꺼내 보세요", "📒 가입 방법·주의점 전체는 프로필 링크 자료실", "", " ".join(tags)]
+    kw = deck.get("comment_keyword")
+    if c.get("cta"):  # deck에서 직접 정한 안내 문구가 있으면 그대로
+        cta = list(c["cta"])
+    elif kw:  # 댓글 키워드 → DM 자료 발송(피클 응대) + 팔로우 유도
+        cta = [f"📩 댓글에 '{kw}' 남겨 주시면 실전 가이드를 DM으로 보내드려요",
+               "📌 저장해 두고 필요할 때 꺼내 보세요",
+               f"👉 {BRAND['handle']} 팔로우하면 매일 아침 AI 한 입"]
+    else:
+        cta = ["📌 저장해 두고 필요할 때 꺼내 보세요", "📒 가입 방법·주의점 전체는 프로필 링크 자료실"]
+    parts = [c["hook"], "", *c["summary"], "", c["question"], "", *cta, "", " ".join(tags)]
     return "\n".join(parts)
 
 
