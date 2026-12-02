@@ -230,6 +230,40 @@ def slide_point(deck, s, n, total):
     return img
 
 
+def slide_prompt(deck, s, n, total):
+    """복붙 프롬프트 형식: 제목 + 프롬프트 상자(빈칸 [ ]은 라임 강조) + 주의 한 줄."""
+    img, d = canvas()
+    header(d, deck, n, total)
+    y = 196
+    label = f"{s.get('num', '')}  {s.get('label', 'PROMPT')}".strip()
+    d.text((PAD, y), label, font=font(36, 700), fill=C["accent"])
+    y += 76
+    y = draw_text(d, (PAD, y), s["title"], 58, 800, max_lines=2, label=f"{n}장 제목", line_gap=1.22)
+    y += 34
+    inner, size, gap = 44, 40, 1.5
+    body_w = W - 2 * PAD - 2 * inner
+    body = re.sub(r"(\[[^\]\n]*\])", r"**\1**", s["prompt"].replace("**", ""))
+    body_h = text_height(body, size, 500, max_w=body_w, line_gap=gap)
+    top = y
+    d.rounded_rectangle([PAD, top, W - PAD, top + 72 + body_h + inner], radius=28,
+                        fill=C["bg2"], outline=C["line"], width=2)
+    tag = "복사해서 쓰기"
+    tf = font(28, 700)
+    d.text((W - PAD - inner - tf.getlength(tag), top + 26), tag, font=tf, fill=C["muted"])
+    d.text((PAD + inner, top + 26), "“", font=font(48, 900), fill=C["accent"])
+    draw_text(d, (PAD + inner, top + 72), body, size, 500, max_w=body_w,
+              max_lines=9, label=f"{n}장 프롬프트", line_gap=gap)
+    y = top + 72 + body_h + inner + 34
+    how = s.get("how", "AI 채팅창에 붙여넣고 **[ ]**만 내 정보로 바꾸기")
+    y = draw_text(d, (PAD, y), f"→ {how}", 34, 700, max_lines=2, label=f"{n}장 사용법") + 10
+    if s.get("tip"):
+        y = draw_text(d, (PAD, y), f"⚠ {s['tip']}", 34, 500, color=C["muted"], max_lines=2,
+                      label=f"{n}장 주의")
+    check_bottom(y, H - 150, f"{n}장")
+    footer(d, deck, f"출처: {s['source']}" if s.get("source") else None)
+    return img
+
+
 def slide_cta(deck, s, n, total):
     img, d = canvas()
     header(d, deck, n, total)
@@ -268,7 +302,7 @@ def threads_summary(deck):
     y = draw_text(d, (PAD, y), deck.get("summary_title", "오늘의 3줄 요약"), 64, 900, max_lines=2,
                   label="요약 카드 제목")
     y += 40
-    for i, s in enumerate([s for s in deck["slides"] if s["type"] == "point"][:3], 1):
+    for i, s in enumerate([s for s in deck["slides"] if s["type"] in ("point", "prompt")][:3], 1):
         d.rounded_rectangle([PAD, y, W - PAD, y + 250], radius=24, fill=C["bg2"])
         d.text((PAD + 36, y + 30), f"{i:02d}", font=font(44, 900), fill=C["accent"])
         yy = draw_text(d, (PAD + 130, y + 30), s.get("summary") or s["title"], 40, 700,
@@ -282,7 +316,7 @@ def threads_summary(deck):
     return img
 
 
-RENDER = {"hook": slide_hook, "point": slide_point, "cta": slide_cta}
+RENDER = {"hook": slide_hook, "point": slide_point, "prompt": slide_prompt, "cta": slide_cta}
 
 
 def render(deck_path, out_dir=None):

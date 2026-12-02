@@ -72,8 +72,9 @@ def check(deck, deck_dir):
     cap = build_caption(deck)
     if len(cap) > 2200:
         errors.append(f"인스타 캡션 {len(cap)}자 (2,200자 이하)")
-    if [s["type"] for s in deck["slides"]] != ["hook", "point", "point", "point", "cta"]:
-        errors.append("장 구성은 hook / point×3 / cta 이어야 합니다")
+    kinds = [s["type"] for s in deck["slides"]]
+    if len(kinds) != 5 or kinds[0] != "hook" or kinds[4] != "cta" or any(k not in ("point", "prompt") for k in kinds[1:4]):
+        errors.append("장 구성은 hook / (point 또는 prompt)×3 / cta 이어야 합니다")
     # 주제 중복
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
     since = (date.fromisoformat(deck["date"]) - timedelta(days=30)).isoformat()
