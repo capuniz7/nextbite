@@ -9,3 +9,6 @@ reports/
 brand.private.json
 prompts/
 00_먼저읽기.md
+
+# 로컬 실행 기록
+logs/

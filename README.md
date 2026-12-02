@@ -9,7 +9,7 @@
 | 전날 밤 | 로컬 제작 작업 | 주제 TOP 3 → deck.json → 카드 렌더·검사 → 노션 가이드 페이지 → 대기열 → push |
 | 08:15~09:50 무작위 | GitHub Actions `publish.yml` | 인스타 캐러셀 5장 → 쓰레드(표지·요약 2장 + 훅) → 쓰레드 첫 답글(인스타·노션 링크) |
 | 하루 3회 불규칙 | 로컬 응대 작업 | 댓글·답글 받기 → 분류 → 답장 / 광고·협찬·항의는 답하지 않고 보고 |
-| 매주 월 | GitHub Actions `token-refresh.yml` | 인스타·쓰레드 60일 토큰 연장 |
+| 매주 월·목 밤 | 로컬 Windows 예약 작업 `tools/refresh_local.ps1` | 인스타·쓰레드 60일 토큰 연장 → `.env`·GitHub Secrets 갱신(로컬 `gh` 로그인 사용, PAT 불필요) |
 
 ## 폴더
 ```
@@ -17,6 +17,7 @@ brand.json                 색·글꼴·핸들·노션 허브·게시 시간대
 render/card_render.py      deck.json → 01~05.png + threads_summary.png + 00_preview.png (넘치면 종료 코드 2)
 tools/queue_add.py         검사(금지어·링크·중복 주제·장 구성) + 무작위 게시 시각 + 대기열 추가
 tools/refresh_tokens.py    토큰 연장(값은 파일로만)
+tools/refresh_local.ps1     토큰 연장 + .env·Secrets 갱신(Windows 예약 작업용)
 publisher/publish.py       게시 (--check / --dry-run / --wait / --item)
 publisher/engage.py        댓글·DM 받기(sync)·보내기(send)
 publisher/queue.json       게시 대기열 (단계별 결과 기록 → 실패해도 남은 단계만 재시도)
@@ -34,7 +35,7 @@ python publisher/publish.py --check        (.env에 토큰 넣은 뒤)
 ```
 
 ## GitHub Secrets
-`IG_TOKEN_NEXTBITE`, `THREADS_TOKEN_NEXTBITE`, `MEDIA_BASE_URL`(`https://raw.githubusercontent.com/<계정>/nextbite/main`), `GH_SECRETS_TOKEN`(이 저장소 Secrets 쓰기만 되는 fine-grained PAT — 토큰 자동 연장용)
+`IG_TOKEN_NEXTBITE`, `THREADS_TOKEN_NEXTBITE`, `MEDIA_BASE_URL`(`https://raw.githubusercontent.com/<계정>/nextbite/main`)
 
 ## 알아둘 한계
 - 선팔로우는 자동화하지 않는다(공식 API 없음, 자동 팔로우는 활동 제한 위험). 후보 목록만 만들고 사람이 누른다.

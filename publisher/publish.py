@@ -245,13 +245,19 @@ def main():
     a = ap.parse_args()
     load_env_file()
 
-    if a.check:
-        ig = Api(IG, "IG_TOKEN_NEXTBITE").call("GET", "me", fields="user_id,username")
-        print(f"인스타 연결 정상: @{ig.get('username')}")
-        th = Api(TH, "THREADS_TOKEN_NEXTBITE").call("GET", "me", fields="id,username")
-        print(f"쓰레드 연결 정상: @{th.get('username')}")
-        print(f"MEDIA_BASE_URL: {'있음' if os.environ.get('MEDIA_BASE_URL') else '없음'}")
-        return
+    if a.check:  # 플랫폼마다 따로 점검해서 하나가 안 돼도 나머지 결과를 보여 준다
+        ok = True
+        for name, base, env, fields in (("인스타", IG, "IG_TOKEN_NEXTBITE", "user_id,username"),
+                                        ("쓰레드", TH, "THREADS_TOKEN_NEXTBITE", "id,username")):
+            try:
+                me = Api(base, env).call("GET", "me", fields=fields)
+                print(f"{name} 연결 정상: @{me.get('username')}")
+            except RuntimeError as e:
+                ok = False
+                print(f"{name} 연결 실패: {e}")
+        base_url = os.environ.get("MEDIA_BASE_URL", "")
+        print(f"MEDIA_BASE_URL: {'있음' if base_url else '없음'}")
+        sys.exit(0 if ok and base_url else 1)
 
     q = load_queue()
     if a.item:
