@@ -32,7 +32,8 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "publisher" / "queue.json"
 LOGS = ROOT / "publisher" / "logs"
-IG = "https://graph.instagram.com/v23.0"
+IG = "https://graph.instagram.com/v23.0"   # 인스타 로그인 토큰(IGA…)
+FB = "https://graph.facebook.com/v23.0"    # 비즈니스 포트폴리오 시스템 사용자 토큰(EAA…, 만료 없음)
 TH = "https://graph.threads.net/v1.0"
 KST = timezone(timedelta(hours=9))
 MAX_LATE_HOURS = 4          # 예정보다 4시간 넘게 밀리면 올리지 않고 missed 처리(아침 콘텐츠라서)
@@ -141,6 +142,24 @@ def check_urls(urls, dry):
             raise RuntimeError(f"이미지 공개 주소가 열리지 않음({r.status_code}): {u}")
 
 
+def instagram(dry=False):
+    """토큰 종류에 맞는 인스타 API와 계정 ID를 돌려준다.
+    - 시스템 사용자 토큰(EAA…): graph.facebook.com, 계정 ID는 me/assigned_instagram_accounts (또는 IG_USER_ID)
+    - 인스타 로그인 토큰: graph.instagram.com, 계정 ID는 me.user_id"""
+    if env("IG_TOKEN_NEXTBITE").startswith("EAA"):
+        ig = Api(FB, "IG_TOKEN_NEXTBITE", dry)
+        uid = env("IG_USER_ID")
+        if not uid:
+            data = ig.call("GET", "me/assigned_instagram_accounts").get("data") or [{"id": "dry_ig_user"}]
+            if len(data) != 1:
+                raise RuntimeError(f"토큰에 연결된 인스타 계정이 {len(data)}개 — IG_USER_ID 를 지정하세요")
+            uid = data[0]["id"]
+        return ig, uid
+    ig = Api(IG, "IG_TOKEN_NEXTBITE", dry)
+    me = ig.call("GET", "me", fields="user_id,username")
+    return ig, me.get("user_id") or me["id"]
+
+
 # --- 단계 -------------------------------------------------------------------
 def step_instagram(item, dry):
     if item.get("ig_media_id"):
@@ -151,9 +170,7 @@ def step_instagram(item, dry):
             log("ig_skipped", id=item["id"])
             print("  인스타 건너뜀(brand.json platforms.instagram=false)")
         return
-    ig = Api(IG, "IG_TOKEN_NEXTBITE", dry)
-    me = ig.call("GET", "me", fields="user_id,username")
-    uid = me.get("user_id") or me["id"]
+    ig, uid = instagram(dry)
     urls = [media_url(f) for f in item["files"]]
     if not 2 <= len(urls) <= 10:
         raise RuntimeError(f"캐러셀은 2~10장 (지금 {len(urls)}장)")
@@ -267,14 +284,16 @@ def main():
 
     if a.check:  # 플랫폼마다 따로 점검해서 하나가 안 돼도 나머지 결과를 보여 준다
         ok = True
-        for key, name, base, token_env, fields in (
-                ("instagram", "인스타", IG, "IG_TOKEN_NEXTBITE", "user_id,username"),
-                ("threads", "쓰레드", TH, "THREADS_TOKEN_NEXTBITE", "id,username")):
+        for key, name in (("instagram", "인스타"), ("threads", "쓰레드")):
             if not PLATFORMS.get(key, True):
                 print(f"{name}: 꺼 둠(brand.json platforms) — 점검 생략")
                 continue
             try:
-                me = Api(base, token_env).call("GET", "me", fields=fields)
+                if key == "instagram":
+                    ig, uid = instagram()
+                    me = ig.call("GET", uid, fields="username")
+                else:
+                    me = Api(TH, "THREADS_TOKEN_NEXTBITE").call("GET", "me", fields="id,username")
                 print(f"{name} 연결 정상: @{me.get('username')}")
             except RuntimeError as e:
                 ok = False

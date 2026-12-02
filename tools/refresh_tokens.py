@@ -23,6 +23,9 @@ def main():
         if not token:
             print(f"{name}: 토큰 없음, 건너뜀")
             continue
+        if name == "ig" and token.startswith("EAA"):
+            print("ig: 시스템 사용자 토큰(만료 없음) — 연장 불필요, 건너뜀")
+            continue
         r = requests.get(url, params={"grant_type": grant, "access_token": token}, timeout=60)
         body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
         if r.status_code != 200 or "access_token" not in body:
