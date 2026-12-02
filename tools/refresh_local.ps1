@@ -14,6 +14,8 @@ $logDir  = Join-Path $ch 'logs'
 $log     = Join-Path $logDir 'token-refresh-local.log'
 $tmp     = Join-Path $env:TEMP ('nb_tok_' + [guid]::NewGuid().ToString('N'))
 $env:PYTHONUTF8 = '1'
+# PowerShell can prepend a UTF-8 BOM when piping to native programs; secrets must not get one.
+$OutputEncoding = New-Object System.Text.UTF8Encoding $false
 
 New-Item -ItemType Directory -Force $logDir, $tmp | Out-Null
 function Write-Log([string]$m) {

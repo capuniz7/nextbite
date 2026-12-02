@@ -25,7 +25,7 @@ from pathlib import Path
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from publish import IG, TH, Api, load_env_file, log, now  # noqa: E402
+from publish import IG, TH, Api, env, load_env_file, log, now  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BOX = ROOT / "engage"
@@ -101,12 +101,12 @@ def cmd_sync():
     inbox = jload(INBOX, {"items": []})
     pending = {i["key"] for i in inbox["items"]}
     new = []
-    if os.environ.get("IG_TOKEN_NEXTBITE"):
+    if env("IG_TOKEN_NEXTBITE"):
         ig = Api(IG, "IG_TOKEN_NEXTBITE")
         me = ig.call("GET", "me", fields="user_id,username")
         sync_instagram(ig, me, seen, new)
         sync_instagram_dm(ig, me, seen, new)
-    if os.environ.get("THREADS_TOKEN_NEXTBITE"):
+    if env("THREADS_TOKEN_NEXTBITE"):
         sync_threads(Api(TH, "THREADS_TOKEN_NEXTBITE"), seen, new)
     new = [n for n in new if n["key"] not in pending]
     inbox["items"].extend(new)

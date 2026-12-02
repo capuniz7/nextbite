@@ -47,10 +47,20 @@ def load_env_file():
     """로컬 실행 때 nextbite/.env를 읽는다(.gitignore 대상)."""
     p = ROOT / ".env"
     if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
+        # 메모장 저장 시 붙는 BOM 때문에 첫 줄 변수를 못 읽지 않도록 utf-8-sig로 읽는다.
+        for line in p.read_text(encoding="utf-8-sig").splitlines():
             if "=" in line and not line.strip().startswith("#"):
                 k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
+                os.environ.setdefault(clean(k), clean(v))
+
+
+def clean(s):
+    """앞뒤 공백·줄바꿈과 보이지 않는 BOM(\\ufeff)을 지운다(토큰 헤더 인코딩 오류 방지)."""
+    return (s or "").strip().strip("﻿").strip()
+
+
+def env(name):
+    return clean(os.environ.get(name, ""))
 
 
 def log(event, **detail):
@@ -71,7 +81,7 @@ def save_queue(q):
 class Api:
     def __init__(self, base, token_env, dry=False):
         self.base, self.dry = base, dry
-        token = os.environ.get(token_env, "").strip()
+        token = env(token_env)
         if not token and not dry:
             raise RuntimeError(f"{token_env} 가 비어 있습니다")
         self.s = requests.Session()
@@ -113,7 +123,7 @@ class Api:
 
 
 def media_url(rel):
-    base = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+    base = env("MEDIA_BASE_URL").rstrip("/")
     if not base:
         raise RuntimeError("MEDIA_BASE_URL 이 비어 있습니다")
     return f"{base}/{rel.replace(os.sep, '/')}"
@@ -247,15 +257,15 @@ def main():
 
     if a.check:  # 플랫폼마다 따로 점검해서 하나가 안 돼도 나머지 결과를 보여 준다
         ok = True
-        for name, base, env, fields in (("인스타", IG, "IG_TOKEN_NEXTBITE", "user_id,username"),
-                                        ("쓰레드", TH, "THREADS_TOKEN_NEXTBITE", "id,username")):
+        for name, base, token_env, fields in (("인스타", IG, "IG_TOKEN_NEXTBITE", "user_id,username"),
+                                              ("쓰레드", TH, "THREADS_TOKEN_NEXTBITE", "id,username")):
             try:
-                me = Api(base, env).call("GET", "me", fields=fields)
+                me = Api(base, token_env).call("GET", "me", fields=fields)
                 print(f"{name} 연결 정상: @{me.get('username')}")
             except RuntimeError as e:
                 ok = False
                 print(f"{name} 연결 실패: {e}")
-        base_url = os.environ.get("MEDIA_BASE_URL", "")
+        base_url = env("MEDIA_BASE_URL")
         print(f"MEDIA_BASE_URL: {'있음' if base_url else '없음'}")
         sys.exit(0 if ok and base_url else 1)
 

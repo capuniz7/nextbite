@@ -19,7 +19,7 @@ def main():
     out = Path(ap.parse_args().out)
     failed = False
     for name, env, url, grant in TARGETS:
-        token = os.environ.get(env, "").strip()
+        token = os.environ.get(env, "").strip().strip("﻿").strip()
         if not token:
             print(f"{name}: 토큰 없음, 건너뜀")
             continue
