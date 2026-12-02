@@ -1,6 +1,6 @@
 """Nextbite 자동 게시: 인스타 캐러셀 → 쓰레드 글(이미지 2장) → 쓰레드 첫 답글(인스타·노션 링크).
 
-queue.json에서 승인됐고 게시 시각이 지난 항목 하나를 올린다(하루 1편).
+queue.json에서 승인됐고 게시 시각이 지난 항목 하나를 올린다(하루 2편: 아침 am · 저녁 pm, 실행 1회에 1편).
 단계별로 결과를 queue.json에 적어 두므로, 중간에 실패해도 다음 실행은 남은 단계만 한다.
 
 이미지 주소: 인스타·쓰레드 서버가 내려받을 수 있는 공개 주소가 필요하다.
@@ -317,7 +317,7 @@ def main():
                 if 0 < sec <= MAX_WAIT_MIN * 60:
                     print(f"{at:%H:%M}까지 {int(sec // 60)}분 기다립니다")
                     time.sleep(sec)
-        items = due_items(q)[:1]  # 하루 1편 원칙: 한 번에 하나만
+        items = due_items(q)[:1]  # 실행 1회에 1편만(아침·저녁 편은 각자 실행에서)
         if not a.dry_run:
             save_queue(q)
     if not items:

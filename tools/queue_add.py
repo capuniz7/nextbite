@@ -3,12 +3,13 @@
 - 카드 5장 + 쓰레드 이미지 2장(표지=01.png, 요약=threads_summary.png)이 있는지
 - 금지어(회사 브랜드) 없는지, 쓰레드 본문에 링크 없는지, 해시태그 수
 - 최근 30일 주제와 겹치지 않는지(history/topics.json)
-- 게시 시각을 08:15~09:50 사이 무작위로 정함(분·초까지 불규칙)
+- 게시 시각을 deck의 slot 창(am 08:15~09:50 / pm 18:15~19:50, brand.json) 안에서 무작위로 정함(분·초까지 불규칙)
+- 대기열 ID: NB{날짜}-{slot}  (예: NB20261204-am)
 
 사용법
-  python tools/queue_add.py content/2026-12-03/deck.json --notion-url https://app.notion.com/p/...
-  python tools/queue_add.py content/2026-12-03/deck.json --notion-url ... --approve
-  python tools/queue_add.py content/2026-12-03/deck.json --check-only
+  python tools/queue_add.py content/2026-12-04-am/deck.json --notion-url https://app.notion.com/p/...
+  python tools/queue_add.py content/2026-12-04-pm/deck.json --notion-url ... --approve
+  python tools/queue_add.py content/2026-12-04-am/deck.json --check-only
 """
 
 import argparse
@@ -85,8 +86,11 @@ def check(deck, deck_dir):
     return errors, notes, files, tfiles
 
 
-def random_time(day):
-    lo, hi = BRAND["schedule"]["publish_window_kst"]
+SLOTS = BRAND["schedule"]["publish_windows_kst"]  # {"am": [시작, 끝], "pm": [...]}
+
+
+def random_time(day, slot):
+    lo, hi = SLOTS[slot]
     start = datetime.fromisoformat(f"{day}T{lo}:00+09:00")
     end = datetime.fromisoformat(f"{day}T{hi}:00+09:00")
     sec = random.randint(0, int((end - start).total_seconds()))
@@ -117,8 +121,11 @@ def main():
     if not a.notion_url:
         sys.exit("[중단] --notion-url 이 필요합니다(노션 가이드 페이지를 먼저 만드세요)")
 
+    slot = deck.get("slot", "am")
+    if slot not in SLOTS:
+        sys.exit(f"[중단] slot 은 {'/'.join(SLOTS)} 중 하나여야 합니다: {slot}")
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
-    item_id = f"NB{deck['date'].replace('-', '')}"
+    item_id = f"NB{deck['date'].replace('-', '')}-{slot}"
     if any(i["id"] == item_id for i in q["items"]):
         sys.exit(f"[중단] {item_id} 는 이미 대기열에 있습니다")
     rel = lambda p: p.relative_to(ROOT).as_posix()
@@ -126,7 +133,8 @@ def main():
     item = {
         "id": item_id,
         "title": deck["title"],
-        "publish_at": random_time(deck["date"]),
+        "slot": slot,
+        "publish_at": random_time(deck["date"], slot),
         "approved": bool(a.approve),
         "status": "pending",
         "files": [rel(f) for f in files],
