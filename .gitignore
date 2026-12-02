@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+content/*/out/00_preview.png
+# 댓글·DM 원문과 보고서는 다른 사람의 글이라 공개 저장소에 올리지 않는다
+engage/
+reports/
+# 로컬 전용: 금지어·개인 정보·운영 지시문·인계 문서
+brand.private.json
+prompts/
+00_먼저읽기.md

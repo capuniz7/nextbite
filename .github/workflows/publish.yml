@@ -1,0 +1,56 @@
+name: nextbite-publish
+
+# 매일 08:00 KST에 시작해 대기열의 publish_at(08:15~09:50 무작위)까지 기다렸다가 올린다.
+# GitHub 예약 실행은 늦게 뜰 때가 있어 09:00·09:40 보조 실행을 둔다(이미 올렸으면 아무것도 안 함).
+on:
+  schedule:
+    - cron: "0 23 * * *"
+    - cron: "0 0 * * *"
+    - cron: "40 0 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / item = ID 하나 바로 게시"
+        type: choice
+        default: check
+        options: [check, run, item]
+      item_id:
+        required: false
+
+concurrency:
+  group: nextbite-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      IG_TOKEN_NEXTBITE: ${{ secrets.IG_TOKEN_NEXTBITE }}
+      THREADS_TOKEN_NEXTBITE: ${{ secrets.THREADS_TOKEN_NEXTBITE }}
+      MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
+      MODE: ${{ inputs.mode || 'run' }}
+      ITEM_ID: ${{ inputs.item_id }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 게시
+        run: |
+          case "$MODE" in
+            check) python publisher/publish.py --check ;;
+            item)  python publisher/publish.py --item "$ITEM_ID" ;;
+            *)     python publisher/publish.py --wait ;;
+          esac
+      - name: 게시 기록 저장
+        if: always() && env.MODE != 'check'
+        run: |
+          git config user.name "nextbite-bot"
+          git config user.email "nextbite-bot@users.noreply.github.com"
+          git add publisher/queue.json publisher/logs || true
+          git diff --cached --quiet || (git commit -m "게시 기록 $(date -u +%F)" && git pull --rebase && git push)

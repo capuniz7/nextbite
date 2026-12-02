@@ -1,0 +1,143 @@
+"""deck.json 한 편을 검사하고 게시 대기열(publisher/queue.json)에 넣는다.
+
+- 카드 5장 + 쓰레드 이미지 2장(표지=01.png, 요약=threads_summary.png)이 있는지
+- 금지어(회사 브랜드) 없는지, 쓰레드 본문에 링크 없는지, 해시태그 수
+- 최근 30일 주제와 겹치지 않는지(history/topics.json)
+- 게시 시각을 08:15~09:50 사이 무작위로 정함(분·초까지 불규칙)
+
+사용법
+  python tools/queue_add.py content/2026-12-03/deck.json --notion-url https://app.notion.com/p/...
+  python tools/queue_add.py content/2026-12-03/deck.json --notion-url ... --approve
+  python tools/queue_add.py content/2026-12-03/deck.json --check-only
+"""
+
+import argparse
+import json
+import random
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BRAND = json.loads((ROOT / "brand.json").read_text(encoding="utf-8"))
+# 금지어는 공개 저장소에 올리지 않는 로컬 파일에 있다. 없으면 검사를 할 수 없으므로 멈춘다.
+PRIVATE = ROOT / "brand.private.json"
+if not PRIVATE.exists():
+    sys.exit("[중단] brand.private.json 이 없습니다 — 금지어 검사를 할 수 없습니다(로컬 전용 파일)")
+BANNED = list(BRAND.get("banned_words", [])) + json.loads(PRIVATE.read_text(encoding="utf-8")).get("banned_words", [])
+QUEUE = ROOT / "publisher" / "queue.json"
+HISTORY = ROOT / "history" / "topics.json"
+
+
+def build_caption(deck):
+    c = deck["caption"]
+    tags = c.get("hashtags") or BRAND["hashtags_base"]
+    parts = [c["hook"], "", *c["summary"], "", c["question"], "",
+             "📌 저장해 두고 필요할 때 꺼내 보세요", "📒 가입 방법·주의점 전체는 프로필 링크 자료실", "", " ".join(tags)]
+    return "\n".join(parts)
+
+
+def all_text(deck):
+    return json.dumps(deck, ensure_ascii=False)
+
+
+def check(deck, deck_dir):
+    errors, notes = [], []
+    out = deck_dir / "out"
+    files = [out / f"{i:02d}.png" for i in range(1, 6)]
+    tfiles = [out / "01.png", out / "threads_summary.png"]
+    for f in files + tfiles:
+        if not f.exists():
+            errors.append(f"이미지 없음: {f.relative_to(ROOT)} (render/card_render.py 먼저)")
+    low = all_text(deck).lower()
+    for w in BANNED:
+        if w.lower() in low:
+            errors.append(f"금지어 '{w}' 포함 — Nextbite는 회사 브랜드와 섞지 않습니다")
+    hook = deck["threads"]["hook"]
+    if "http" in hook or "www." in hook:
+        errors.append("쓰레드 본문에 링크가 있습니다(링크는 첫 답글에만)")
+    if len(hook) > 500:
+        errors.append(f"쓰레드 본문 {len(hook)}자 (500자 이하)")
+    tags = deck["caption"].get("hashtags", [])
+    if not 3 <= len(tags) <= 10:
+        notes.append(f"해시태그 {len(tags)}개 (권장 5~8개)")
+    cap = build_caption(deck)
+    if len(cap) > 2200:
+        errors.append(f"인스타 캡션 {len(cap)}자 (2,200자 이하)")
+    if [s["type"] for s in deck["slides"]] != ["hook", "point", "point", "point", "cta"]:
+        errors.append("장 구성은 hook / point×3 / cta 이어야 합니다")
+    # 주제 중복
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
+    since = (date.fromisoformat(deck["date"]) - timedelta(days=30)).isoformat()
+    recent = {t["key"] for t in hist["topics"] if t["date"] >= since and t["date"] != deck["date"]}
+    for t in deck.get("topics", []):
+        if t["key"] in recent:
+            errors.append(f"최근 30일에 다룬 주제: {t['key']}")
+    return errors, notes, files, tfiles
+
+
+def random_time(day):
+    lo, hi = BRAND["schedule"]["publish_window_kst"]
+    start = datetime.fromisoformat(f"{day}T{lo}:00+09:00")
+    end = datetime.fromisoformat(f"{day}T{hi}:00+09:00")
+    sec = random.randint(0, int((end - start).total_seconds()))
+    return (start + timedelta(seconds=sec)).isoformat()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("deck")
+    ap.add_argument("--notion-url")
+    ap.add_argument("--approve", action="store_true", help="자체 검사 통과 시 바로 승인")
+    ap.add_argument("--check-only", action="store_true")
+    a = ap.parse_args()
+
+    deck_path = Path(a.deck).resolve()
+    deck = json.loads(deck_path.read_text(encoding="utf-8"))
+    errors, notes, files, tfiles = check(deck, deck_path.parent)
+    for n in notes:
+        print("[참고]", n)
+    if errors:
+        print("[검사 실패]")
+        for e in errors:
+            print(" -", e)
+        sys.exit(2)
+    print("검사 통과")
+    if a.check_only:
+        return
+    if not a.notion_url:
+        sys.exit("[중단] --notion-url 이 필요합니다(노션 가이드 페이지를 먼저 만드세요)")
+
+    q = json.loads(QUEUE.read_text(encoding="utf-8"))
+    item_id = f"NB{deck['date'].replace('-', '')}"
+    if any(i["id"] == item_id for i in q["items"]):
+        sys.exit(f"[중단] {item_id} 는 이미 대기열에 있습니다")
+    rel = lambda p: p.relative_to(ROOT).as_posix()
+    use_pickle = bool(set(deck.get("tags", [])) & set(BRAND["pickle"]["use_when_tags"]))
+    item = {
+        "id": item_id,
+        "title": deck["title"],
+        "publish_at": random_time(deck["date"]),
+        "approved": bool(a.approve),
+        "status": "pending",
+        "files": [rel(f) for f in files],
+        "threads_files": [rel(f) for f in tfiles],
+        "caption": build_caption(deck),
+        "threads_text": deck["threads"]["hook"],
+        "threads_topic": deck["threads"].get("topic_tag", "AI"),
+        "threads_reply_intro": deck["threads"].get("reply_extra"),
+        "notion_url": a.notion_url,
+        "pickle": BRAND["pickle"]["invite_url"] if use_pickle else None,
+    }
+    q["items"].append(item)
+    QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
+    for t in deck.get("topics", []):
+        hist["topics"].append({"date": deck["date"], "key": t["key"], "title": deck["title"]})
+    HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 {'예' if a.approve else '아니오'}")
+
+
+if __name__ == "__main__":
+    main()
