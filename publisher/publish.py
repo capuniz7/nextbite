@@ -308,11 +308,15 @@ def main():
         if not items or not items[0].get("approved"):
             sys.exit(f"[중단] {a.item} 항목이 없거나 승인 전입니다")
     else:
-        if a.wait:
-            today = [i for i in q["items"] if i.get("status") == "pending" and i.get("approved")
-                     and i["publish_at"][:10] == now().strftime("%Y-%m-%d")]
-            if today:
-                at = min(datetime.fromisoformat(i["publish_at"]) for i in today)
+        if a.wait and not due_items(q):
+            # 지금 올릴 것이 없을 때만, 오늘 아직 오지 않은 가장 이른 시각까지 기다린다
+            # (실패로 남은 지난 항목 때문에 안 기다리고 끝나서 저녁 편을 놓치는 일 방지)
+            later = [datetime.fromisoformat(i["publish_at"]) for i in q["items"]
+                     if i.get("status") == "pending" and i.get("approved")
+                     and i["publish_at"][:10] == now().strftime("%Y-%m-%d")
+                     and datetime.fromisoformat(i["publish_at"]) > now()]
+            if later:
+                at = min(later)
                 sec = (at - now()).total_seconds()
                 if 0 < sec <= MAX_WAIT_MIN * 60:
                     print(f"{at:%H:%M}까지 {int(sec // 60)}분 기다립니다")

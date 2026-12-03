@@ -93,7 +93,11 @@ def random_time(day, slot):
     lo, hi = SLOTS[slot]
     start = datetime.fromisoformat(f"{day}T{lo}:00+09:00")
     end = datetime.fromisoformat(f"{day}T{hi}:00+09:00")
-    sec = random.randint(0, int((end - start).total_seconds()))
+    # 늦게(당일 아침 보조 제작 등) 넣을 때는 지금+20분 뒤부터 고른다. 창이 이미 지났으면 창 끝.
+    soon = (datetime.now(start.tzinfo) + timedelta(minutes=20)).replace(microsecond=0)
+    if soon > start:
+        start = min(soon, end)
+    sec = random.randint(0, max(0, int((end - start).total_seconds())))
     return (start + timedelta(seconds=sec)).isoformat()
 
 
