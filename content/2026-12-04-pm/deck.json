@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-04",
+  "date_label": "2026.12.04",
+  "slot": "pm",
+  "title": "외국인 손님 통역 AI 3종 비교 — 구글 새 모델 vs 갤럭시 vs 아이폰",
+  "tags": ["tool", "trend"],
+  "comment_keyword": "통역",
+  "topics": [
+    {"key": "구글-Gemini4LiveTranslate-1202", "source_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/", "https://www.wikitree.co.kr/articles/1180228", "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720256"]},
+    {"key": "갤럭시AI-통역-비교", "source_urls": ["https://www.samsung.com/sec/galaxy-ai/"]},
+    {"key": "애플-실시간번역-한국어", "source_urls": ["https://support.apple.com/en-us/121115"]}
+  ],
+  "slides": [
+    {
+      "type": "hook",
+      "kicker": "오늘의 AI 한 입 · 12.04 저녁",
+      "title": "외국인 손님 통역,\n**앱 결제 전에**\n내 폰부터",
+      "sub": "구글이 12/2 새 통역 모델 발표 — 대기 3초대 → 2초 미만",
+      "list": ["구글 번역 — 70개+ 언어, 새 모델 순차 적용", "갤럭시 AI 통역 — S24 이후 폰", "아이폰 실시간 번역 — 한국어 지원"]
+    },
+    {
+      "type": "point",
+      "num": "A",
+      "label": "구글 번역",
+      "big": "70개+",
+      "big_caption": "새 통역 모델 지원 언어 (구글 발표 12.02)",
+      "title": "폰 종류 상관없이 **가장 많은 언어**",
+      "summary": "구글 번역 — 새 모델 순차 적용, 안드로이드·아이폰 둘 다",
+      "bullets": [
+        "통역 대기 3.20초 → 1.83초 (보도 수치)",
+        "아무 헤드폰이나 연결해 사용",
+        "순차 적용이라 아직 안 들어왔을 수 있음"
+      ],
+      "source": "구글 블로그 12.02 · 위키트리 12.03"
+    },
+    {
+      "type": "point",
+      "num": "B",
+      "label": "갤럭시 AI",
+      "big": "22개",
+      "big_caption": "통역 지원 언어 (삼성 공식 페이지, 2026.3 기준)",
+      "title": "인터넷 불안한 매장엔 **언어팩**",
+      "summary": "갤럭시 AI 통역 — S24 이후 폰, 언어팩으로 기기 안 처리",
+      "bullets": [
+        "갤럭시 S24 시리즈 이후 폰, 삼성 계정 필요",
+        "일부 언어는 언어팩 받아 기기 안에서 처리",
+        "삼성: 기본 기능 무료, 향후 유료 가능"
+      ],
+      "source": "삼성전자 갤럭시 AI 공식 페이지"
+    },
+    {
+      "type": "point",
+      "num": "C",
+      "label": "아이폰",
+      "big": "iOS 26",
+      "big_caption": "이상 + 애플 인텔리전스 지원 아이폰 (애플 지원 페이지)",
+      "title": "메시지·전화·에어팟에서 **한국어 통역**",
+      "summary": "애플 실시간 번역 — 한국어 지원, 언어 수는 가장 적음",
+      "bullets": [
+        "메시지·전화·FaceTime·AirPods에서 한국어 지원",
+        "AirPods 4(ANC)·Pro 2 이상 등 필요",
+        "AirPods 기준 약 10개 언어로 가장 적음"
+      ],
+      "source": "애플 지원 페이지 2026.11.05"
+    },
+    {
+      "type": "cta",
+      "title": "사장님 가게엔 **어떤 통역**이 맞아요?",
+      "vote": ["구글 번역", "갤럭시 AI 통역", "아이폰 실시간 번역"],
+      "vote_ask": "댓글에 1·2·3 숫자만 남겨 주세요",
+      "actions": ["댓글에 '통역' → 실전 가이드 DM으로 받기", "저장해 두고 필요할 때 꺼내 보기", "팔로우하고 매일 아침·저녁 AI 한 입 받기"]
+    }
+  ],
+  "summary_title": "통역 AI **3종 한눈에**",
+  "caption": {
+    "hook": "외국인 손님 통역, 앱 결제하기 전에 내 폰에서 되는 것부터 확인하세요. 구글이 12/2 새 통역 모델을 발표했습니다.",
+    "summary": ["A 구글 번역 — 70개+ 언어, 안드로이드·아이폰 둘 다(새 모델 순차 적용)", "B 갤럭시 AI 통역 — S24 이후 폰, 언어팩으로 기기 안 처리", "C 아이폰 실시간 번역 — iOS 26+, 한국어 지원, 언어 수는 가장 적음"],
+    "question": "사장님 가게엔 어떤 게 맞아요? 댓글에 1·2·3으로 알려 주세요.",
+    "hashtags": ["#AI", "#AI통역", "#실시간번역", "#구글번역", "#갤럭시AI", "#외국인손님", "#소상공인", "#nextbite"]
+  },
+  "threads": {
+    "hook": "외국인 손님 오면 통역 앱부터 결제하는 사장님, 잠깐.\n\n구글이 이번 주 새 통역 모델 냈고(70개+ 언어), 갤럭시 S24 이후 폰엔 통역이 들어 있고, 아이폰도 iOS 26부터 한국어 실시간 번역 됨.\n\n내 폰에 이미 있을 수 있음. 사장님은 뭐 씀? 1 구글 2 갤럭시 3 아이폰",
+    "reply_extra": "폰별로 고르는 법·주의점은 자료 페이지 비교표에 정리해 뒀어요."
+  },
+  "notion": {
+    "title": "외국인 손님 통역 AI 고르기 실전 가이드",
+    "summary_line": "구글 번역 새 모델·갤럭시 AI 통역·아이폰 실시간 번역 비교표와 고르는 법"
+  }
+}

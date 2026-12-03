@@ -1,3 +1,54 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "NB20261204-am",
+      "title": "오늘부터 쿠팡이 AI 막는다 — 12월 AI 쇼핑·예약 판 TOP 3",
+      "slot": "am",
+      "publish_at": "2026-12-04T08:35:56+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-04-am/out/01.png",
+        "content/2026-12-04-am/out/02.png",
+        "content/2026-12-04-am/out/03.png",
+        "content/2026-12-04-am/out/04.png",
+        "content/2026-12-04-am/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-04-am/out/01.png",
+        "content/2026-12-04-am/out/threads_summary.png"
+      ],
+      "caption": "오늘(12/4)부터 쿠팡이 승인 없는 외부 AI 접속을 막습니다. 손님 대신 AI가 고르고 예약하는 12월, 판이 바뀌고 있어요.\n\n① 쿠팡 — 오늘부터 승인 없는 AI 에이전트·봇 접속 제한(보도)\n② 네이버 — 쇼핑·플레이스·예약 잇는 통합 AI 에이전트 앱, 연내 출시 목표\n③ 카카오 — 카톡 안 AI 비서 '카나나 스페이스' 12월 비공개 베타(예정)\n\n사장님 가게엔 어떤 소식이 제일 커요? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '플레이스' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n👉 @nextbite.kr 팔로우하면 매일 아침 AI 한 입\n\n#AI #AI에이전트 #AI뉴스 #소상공인 #자영업 #쿠팡 #스마트플레이스 #nextbite",
+      "threads_text": "오늘부터 쿠팡, 승인 없는 AI 못 들어옴.\n\n손님 대신 AI가 검색하고 비교하고 예약하는 게 진짜 시작됐는데, 플랫폼들은 문단속 중.\n\n네이버는 연내 통합 AI 에이전트 앱, 카카오는 카톡 안 AI 비서 베타 예고.\n\n사장님 가게엔 뭐가 제일 클까? 1 쿠팡 2 네이버 3 카톡",
+      "threads_topic": "AI",
+      "threads_reply_intro": "AI가 우리 가게를 잘 고르게 하는 점검표는 자료 페이지에 정리해 뒀어요.",
+      "notion_url": "https://app.notion.com/p/42b26d354fcd815f8d04cc9e1d79c4ef",
+      "pickle": "https://pickle.com/i/6BG5X26F4CKB"
+    },
+    {
+      "id": "NB20261204-pm",
+      "title": "외국인 손님 통역 AI 3종 비교 — 구글 새 모델 vs 갤럭시 vs 아이폰",
+      "slot": "pm",
+      "publish_at": "2026-12-04T18:54:44+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-04-pm/out/01.png",
+        "content/2026-12-04-pm/out/02.png",
+        "content/2026-12-04-pm/out/03.png",
+        "content/2026-12-04-pm/out/04.png",
+        "content/2026-12-04-pm/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-04-pm/out/01.png",
+        "content/2026-12-04-pm/out/threads_summary.png"
+      ],
+      "caption": "외국인 손님 통역, 앱 결제하기 전에 내 폰에서 되는 것부터 확인하세요. 구글이 12/2 새 통역 모델을 발표했습니다.\n\nA 구글 번역 — 70개+ 언어, 안드로이드·아이폰 둘 다(새 모델 순차 적용)\nB 갤럭시 AI 통역 — S24 이후 폰, 언어팩으로 기기 안 처리\nC 아이폰 실시간 번역 — iOS 26+, 한국어 지원, 언어 수는 가장 적음\n\n사장님 가게엔 어떤 게 맞아요? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '통역' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n👉 @nextbite.kr 팔로우하면 매일 아침 AI 한 입\n\n#AI #AI통역 #실시간번역 #구글번역 #갤럭시AI #외국인손님 #소상공인 #nextbite",
+      "threads_text": "외국인 손님 오면 통역 앱부터 결제하는 사장님, 잠깐.\n\n구글이 이번 주 새 통역 모델 냈고(70개+ 언어), 갤럭시 S24 이후 폰엔 통역이 들어 있고, 아이폰도 iOS 26부터 한국어 실시간 번역 됨.\n\n내 폰에 이미 있을 수 있음. 사장님은 뭐 씀? 1 구글 2 갤럭시 3 아이폰",
+      "threads_topic": "AI",
+      "threads_reply_intro": "폰별로 고르는 법·주의점은 자료 페이지 비교표에 정리해 뒀어요.",
+      "notion_url": "https://app.notion.com/p/42b26d354fcd811c9a64ea881f5e90b5",
+      "pickle": null
+    }
+  ]
 }
