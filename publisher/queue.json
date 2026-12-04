@@ -23,7 +23,8 @@
       "threads_topic": "AI",
       "threads_reply_intro": "AI가 우리 가게를 잘 고르게 하는 점검표는 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://app.notion.com/p/42b26d354fcd815f8d04cc9e1d79c4ef",
-      "pickle": "https://pickle.com/i/6BG5X26F4CKB"
+      "pickle": "https://pickle.com/i/6BG5X26F4CKB",
+      "last_error": "step_instagram: API 오류 400 me/assigned_instagram_accounts (code 200): API access blocked."
     },
     {
       "id": "NB20261204-pm",
