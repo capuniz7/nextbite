@@ -6,7 +6,7 @@
       "slot": "am",
       "publish_at": "2026-12-04T08:35:56+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "missed",
       "files": [
         "content/2026-12-04-am/out/01.png",
         "content/2026-12-04-am/out/02.png",
@@ -49,7 +49,8 @@
       "threads_topic": "AI",
       "threads_reply_intro": "폰별로 고르는 법·주의점은 자료 페이지 비교표에 정리해 뒀어요.",
       "notion_url": "https://app.notion.com/p/42b26d354fcd811c9a64ea881f5e90b5",
-      "pickle": null
+      "pickle": null,
+      "last_error": "step_instagram: API 오류 400 me/assigned_instagram_accounts (code 200): API access blocked."
     }
   ]
 }
