@@ -3,12 +3,12 @@
   "handle": "@nextbite.kr",
   "tagline": "매일 아침 30초, AI·비즈니스 핵심 한 입",
   "colors": {
-    "bg": "#0F172A",
-    "bg2": "#1E293B",
-    "accent": "#D9F99D",
-    "text": "#FFFFFF",
-    "muted": "#94A3B8",
-    "line": "#334155"
+    "bg": "#0A0E15",
+    "bg2": "#141A22",
+    "accent": "#D8FF3E",
+    "text": "#F4F7FB",
+    "muted": "#8593A8",
+    "line": "#2A313B"
   },
   "size": { "w": 1080, "h": 1350 },
   "fonts": {
@@ -41,5 +41,6 @@
   },
   "_banned_words_note": "금지어 목록은 공개하지 않는다. 로컬 전용 brand.private.json의 banned_words를 tools/queue_add.py가 합쳐 읽는다.",
   "banned_words": [],
+  "_color_note": "차콜 블랙 + 형광 라임(12/02·12/03 카드 톤). 12/04에 쓰인 남색(#0F172A) 톤은 사용자 지적으로 폐기.",
   "hashtags_base": ["#AI", "#AI뉴스", "#소상공인", "#자영업", "#nextbite"]
 }
