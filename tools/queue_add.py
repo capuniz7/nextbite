@@ -3,13 +3,15 @@
 - 카드 5장 + 쓰레드 이미지 2장(표지=01.png, 요약=threads_summary.png)이 있는지
 - 금지어(회사 브랜드) 없는지, 쓰레드 본문에 링크 없는지, 해시태그 수
 - 최근 30일 주제와 겹치지 않는지(history/topics.json)
-- 게시 시각을 deck의 slot 창(am 08:15~09:50 / pm 18:15~19:50, brand.json) 안에서 무작위로 정함(분·초까지 불규칙)
-- 대기열 ID: NB{날짜}-{slot}  (예: NB20261204-am)
+- 게시 시각을 deck의 slot 창(brand.json publish_windows_kst, 2026-12-07부터 am 08:40~09:30 / pm 20:40~21:30) 안에서 무작위로 정함
+- 대기열 ID: NB{날짜}-{slot}  (예: NB20261204-am). 그 칸이 이미 차 있으면(비상 재고로 채운 경우 포함) 넣지 않음
+- --stock: 비상 재고로 넣기(ID NBSTOCK-NN, status stock, 게시 시각 없음). 빈 칸이 생기면 publish.py가 그 칸으로 돌림
 
 사용법
   python tools/queue_add.py content/2026-12-04-am/deck.json --notion-url https://app.notion.com/p/...
   python tools/queue_add.py content/2026-12-04-pm/deck.json --notion-url ... --approve
   python tools/queue_add.py content/2026-12-04-am/deck.json --check-only
+  python tools/queue_add.py content/_stock-01/deck.json --notion-url ... --stock
 """
 
 import argparse
@@ -74,8 +76,8 @@ def check(deck, deck_dir):
     if len(cap) > 2200:
         errors.append(f"인스타 캡션 {len(cap)}자 (2,200자 이하)")
     kinds = [s["type"] for s in deck["slides"]]
-    if len(kinds) != 5 or kinds[0] != "hook" or kinds[4] != "cta" or any(k not in ("point", "prompt") for k in kinds[1:4]):
-        errors.append("장 구성은 hook / (point 또는 prompt)×3 / cta 이어야 합니다")
+    if len(kinds) != 5 or kinds[0] != "hook" or kinds[4] != "cta" or any(k not in ("point", "prompt", "news") for k in kinds[1:4]):
+        errors.append("장 구성은 hook / (point·prompt·news)×3 / cta 이어야 합니다")
     # 주제 중복
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
     since = (date.fromisoformat(deck["date"]) - timedelta(days=30)).isoformat()
@@ -107,6 +109,7 @@ def main():
     ap.add_argument("--notion-url")
     ap.add_argument("--approve", action="store_true", help="자체 검사 통과 시 바로 승인")
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--stock", action="store_true", help="비상 재고로 넣기(빈 칸이 생기면 자동으로 씀)")
     a = ap.parse_args()
 
     deck_path = Path(a.deck).resolve()
@@ -125,22 +128,28 @@ def main():
     if not a.notion_url:
         sys.exit("[중단] --notion-url 이 필요합니다(노션 가이드 페이지를 먼저 만드세요)")
 
-    slot = deck.get("slot", "am")
-    if slot not in SLOTS:
-        sys.exit(f"[중단] slot 은 {'/'.join(SLOTS)} 중 하나여야 합니다: {slot}")
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
-    item_id = f"NB{deck['date'].replace('-', '')}-{slot}"
-    if any(i["id"] == item_id for i in q["items"]):
-        sys.exit(f"[중단] {item_id} 는 이미 대기열에 있습니다")
+    if a.stock:
+        n = 1 + sum(1 for i in q["items"] if i["id"].startswith("NBSTOCK-"))
+        item_id, slot = f"NBSTOCK-{n:02d}", None
+    else:
+        slot = deck.get("slot", "am")
+        if slot not in SLOTS:
+            sys.exit(f"[중단] slot 은 {'/'.join(SLOTS)} 중 하나여야 합니다: {slot}")
+        item_id = f"NB{deck['date'].replace('-', '')}-{slot}"
+        key = f"{deck['date']}-{slot}"
+        taken = [i["id"] for i in q["items"] if i["id"] == item_id or i.get("slot_key") == key]
+        if taken:
+            sys.exit(f"[중단] {key} 칸은 이미 대기열에 있습니다({', '.join(taken)})")
     rel = lambda p: p.relative_to(ROOT).as_posix()
     use_pickle = bool(set(deck.get("tags", [])) & set(BRAND["pickle"]["use_when_tags"]))
     item = {
         "id": item_id,
         "title": deck["title"],
         "slot": slot,
-        "publish_at": random_time(deck["date"], slot),
-        "approved": bool(a.approve),
-        "status": "pending",
+        "publish_at": None if a.stock else random_time(deck["date"], slot),
+        "approved": bool(a.approve) or a.stock,
+        "status": "stock" if a.stock else "pending",
         "files": [rel(f) for f in files],
         "threads_files": [rel(f) for f in tfiles],
         "caption": build_caption(deck),
@@ -157,7 +166,10 @@ def main():
     for t in deck.get("topics", []):
         hist["topics"].append({"date": deck["date"], "key": t["key"], "title": deck["title"]})
     HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 {'예' if a.approve else '아니오'}")
+    if a.stock:
+        print(f"비상 재고 추가: {item_id} (빈 칸이 생기면 자동 사용)")
+    else:
+        print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 {'예' if a.approve else '아니오'}")
 
 
 if __name__ == "__main__":

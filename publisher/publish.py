@@ -3,6 +3,11 @@
 queue.json에서 승인됐고 게시 시각이 지난 항목 하나를 올린다(하루 2편: 아침 am · 저녁 pm, 실행 1회에 1편).
 단계별로 결과를 queue.json에 적어 두므로, 중간에 실패해도 다음 실행은 남은 단계만 한다.
 
+안정화(2026-12-07, 우리웍스 게시기와 같은 방식):
+- GitHub가 30분마다 깨워 "시각 지난 항목만" 올린다(오래 기다리지 않음).
+- 인스타와 쓰레드는 서로 막지 않는다. 한쪽이 실패해도 다른 쪽은 올리고, 실패한 쪽만 다음 실행에서 다시 한다.
+- 오늘 창(am/pm)에 올릴 편이 대기열에 없으면 비상 재고(status "stock")로 채운다.
+
 이미지 주소: 인스타·쓰레드 서버가 내려받을 수 있는 공개 주소가 필요하다.
   MEDIA_BASE_URL + "/" + 저장소 안 경로  (예: https://raw.githubusercontent.com/<개인계정>/nextbite/main)
 
@@ -36,7 +41,9 @@ IG = "https://graph.instagram.com/v23.0"   # 인스타 로그인 토큰(IGA…)
 FB = "https://graph.facebook.com/v23.0"    # 비즈니스 포트폴리오 시스템 사용자 토큰(EAA…, 만료 없음)
 TH = "https://graph.threads.net/v1.0"
 KST = timezone(timedelta(hours=9))
-MAX_LATE_HOURS = 4          # 예정보다 4시간 넘게 밀리면 올리지 않고 missed 처리(아침 콘텐츠라서)
+MAX_LATE_HOURS = 3          # 아무 데도 못 올린 채 예정보다 3시간 넘게 밀리면 missed(아침·저녁 편이라서)
+RETRY_HOURS = 12            # 한쪽만 올라간 편은 남은 플랫폼을 이 시간까지 다시 시도
+STOCK_GRACE_MIN = 20        # 창이 열리고 이만큼 지나도 그 칸이 비어 있으면 비상 재고로 채움
 MAX_WAIT_MIN = 150          # --wait로 기다리는 최대 시간
 # 어느 플랫폼에 올릴지(brand.json platforms). 인스타 토큰 연결 전에는 instagram: false 로 쓰레드만 올린다.
 PLATFORMS = json.loads((ROOT / "brand.json").read_text(encoding="utf-8")).get(
@@ -237,24 +244,96 @@ def step_threads_reply(item, dry):
     print("  쓰레드 첫 답글 완료")
 
 
+def enabled(key):
+    return PLATFORMS.get(key, True)
+
+
 def publish(item, q, dry):
+    """인스타·쓰레드를 따로 시도한다. 하나가 실패해도 다른 쪽은 진행하고, 실패한 쪽만 다음 실행에서 다시 한다."""
     print(f"[{item['id']}] {item.get('title', '')}")
-    for step in (step_instagram, step_threads, step_threads_reply):
+    errors = {}
+
+    def run(step):
         try:
             step(item, dry)
+            return True
         except Exception as e:
-            item["last_error"] = f"{step.__name__}: {e}"
+            errors[step.__name__] = str(e)
+            log("error", id=item["id"], step=step.__name__, error=str(e))
+            print(f"  [실패] {step.__name__}: {e}")
+            return False
+        finally:
             if not dry:
                 save_queue(q)
-            log("error", id=item["id"], step=step.__name__, error=str(e))
-            raise
-        if not dry:
-            save_queue(q)
-    item["status"] = "published"
-    item.pop("last_error", None)
-    item["published_at"] = now().isoformat(timespec="seconds")
+
+    run(step_instagram)
+    if enabled("threads"):
+        if run(step_threads):
+            ig_done = (not enabled("instagram")) or item.get("ig_media_id") or item.get("ig_skipped")
+            ig_gave_up = late_hours(item) >= RETRY_HOURS
+            # 첫 답글에는 인스타 링크가 들어가므로 인스타가 올라간 뒤(또는 포기한 뒤)에 단다
+            if ig_done or ig_gave_up or "step_instagram" in errors and late_hours(item) >= 1:
+                run(step_threads_reply)
+            else:
+                print("  쓰레드 첫 답글은 인스타 게시 뒤에 달기로 미룸")
+
+    ig_ok = (not enabled("instagram")) or bool(item.get("ig_media_id") or item.get("ig_skipped"))
+    th_ok = (not enabled("threads")) or bool(item.get("threads_id") and item.get("threads_reply_id"))
+    if ig_ok and th_ok:
+        item["status"] = "published"
+        item.pop("last_error", None)
+        item["published_at"] = now().isoformat(timespec="seconds")
+    else:
+        item["status"] = "partial" if (item.get("ig_media_id") or item.get("threads_id")) else "pending"
+        item["last_error"] = " | ".join(f"{k}: {v}" for k, v in errors.items()) or "남은 단계 대기"
     if not dry:
         save_queue(q)
+    if errors:
+        raise RuntimeError(item["last_error"])
+
+
+def late_hours(item):
+    return (now() - datetime.fromisoformat(item["publish_at"])).total_seconds() / 3600
+
+
+SLOTS = json.loads((ROOT / "brand.json").read_text(encoding="utf-8"))["schedule"]["publish_windows_kst"]
+
+
+def slot_key(item):
+    """칸 이름(YYYY-MM-DD-am|pm). 비상 재고로 채운 편은 slot_key 필드에 있다."""
+    if item.get("slot_key"):
+        return item["slot_key"]
+    i = item.get("id", "")
+    if i.startswith("NB") and len(i) >= 13 and i[2:10].isdigit():
+        return f"{i[2:6]}-{i[6:8]}-{i[8:10]}-{i.split('-')[-1]}"
+    return ""
+
+
+def fill_from_stock(q, dry):
+    """지금 열린 창(am/pm)의 칸이 대기열에 아예 없으면 비상 재고 한 편을 그 칸으로 돌린다."""
+    t = now()
+    for slot, (lo, hi) in SLOTS.items():
+        start = datetime.fromisoformat(f"{t:%Y-%m-%d}T{lo}:00+09:00")
+        end = datetime.fromisoformat(f"{t:%Y-%m-%d}T{hi}:00+09:00")
+        if not (start + timedelta(minutes=STOCK_GRACE_MIN) <= t <= end + timedelta(hours=MAX_LATE_HOURS)):
+            continue
+        key = f"{t:%Y-%m-%d}-{slot}"
+        if any(slot_key(i) == key for i in q["items"]):
+            return None  # 제작된 편(또는 수동 처리 중인 편)이 있으면 손대지 않음
+        stock = [i for i in q["items"] if i.get("status") == "stock"]
+        if not stock:
+            log("stock_empty", slot=key)
+            print(f"[경고] {key} 칸이 비었는데 비상 재고가 없습니다")
+            return None
+        it = stock[0]
+        it.update(status="pending", approved=True, slot_key=key, slot=slot, stock_used=True,
+                  publish_at=t.replace(microsecond=0).isoformat())
+        log("stock_used", id=it["id"], slot=key)
+        print(f"{key} 칸이 비어 비상 재고 {it['id']}로 채웁니다")
+        if not dry:
+            save_queue(q)
+        return it
+    return None
 
 
 def due_items(q):
@@ -265,9 +344,14 @@ def due_items(q):
             continue
         at = datetime.fromisoformat(it["publish_at"])
         if at <= t:
-            if t - at > timedelta(hours=MAX_LATE_HOURS) and not it.get("ig_media_id"):
+            posted = it.get("ig_media_id") or it.get("threads_id")
+            if not posted and t - at > timedelta(hours=MAX_LATE_HOURS):
                 it["status"] = "missed"
                 log("missed", id=it["id"], publish_at=it["publish_at"])
+                continue
+            if posted and t - at > timedelta(hours=RETRY_HOURS):
+                it["status"] = "partial_done"   # 한쪽만 올라간 채 마감(다시 시도하지 않음)
+                log("partial_done", id=it["id"], error=it.get("last_error", ""))
                 continue
             out.append(it)
     return out
@@ -321,14 +405,20 @@ def main():
                 if 0 < sec <= MAX_WAIT_MIN * 60:
                     print(f"{at:%H:%M}까지 {int(sec // 60)}분 기다립니다")
                     time.sleep(sec)
+        fill_from_stock(q, a.dry_run)
         items = due_items(q)[:1]  # 실행 1회에 1편만(아침·저녁 편은 각자 실행에서)
         if not a.dry_run:
             save_queue(q)
     if not items:
         print("올릴 항목 없음")
         return
+    failed = False
     for it in items:
-        publish(it, q, a.dry_run)
+        try:
+            publish(it, q, a.dry_run)
+        except RuntimeError:
+            failed = True
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

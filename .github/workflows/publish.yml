@@ -1,18 +1,15 @@
 name: nextbite-publish
 
-# 하루 2편. 아침 08:04·저녁 18:04 KST에 시작해 대기열의 publish_at(08:15~09:50 / 18:15~19:50 무작위)까지
-# 기다렸다가 올린다. GitHub 예약 실행은 늦게 뜰 때가 있어 창마다 보조 실행 2번(이미 올렸으면 아무것도 안 함).
+# 하루 2편(2026-12-07: 아침 9시대·저녁 9시대). 우리웍스 게시기와 같은 방식으로 30분마다 깨어나
+# "게시 시각이 지난 승인 항목"만 올린다(오래 기다리지 않음). GitHub 예약 실행은 늦거나 빠지기 쉬워서
+# 자주 깨우는 쪽이 안정적이다. 올릴 것이 없으면 몇 초 만에 끝난다.
 on:
   schedule:
-    # 정각은 GitHub 예약이 몰려 밀리거나 빠지는 시각이라 피한다.
-    # (2026-12-03) 예약 실행은 cron을 마지막으로 고친 커밋 작성자 권한으로 뜬다.
-    # 커밋 이메일이 저장소 주인(capuniz7) 것이어야 한다 — 남의 계정 이메일이면 예약이 아예 안 뜬다.
-    - cron: "4 23 * * *"     # 08:04 KST
-    - cron: "17 0 * * *"     # 09:17 KST
-    - cron: "43 0 * * *"     # 09:43 KST
-    - cron: "4 9 * * *"      # 18:04 KST
-    - cron: "17 10 * * *"    # 19:17 KST
-    - cron: "43 10 * * *"    # 19:43 KST
+    # 정각·00분은 GitHub 예약이 몰려 밀리거나 빠지는 시각이라 피한다.
+    # 예약 실행은 cron을 마지막으로 고친 커밋 작성자 권한으로 뜬다 — 커밋 이메일이 저장소 주인(capuniz7) 것이어야 한다.
+    - cron: "11,41 23 * * *"     # 08:11·08:41 KST
+    - cron: "11,41 0-3 * * *"    # 09:11 ~ 12:41 KST (아침 편)
+    - cron: "11,41 11-15 * * *"  # 20:11 ~ 00:41 KST (저녁 편)
   workflow_dispatch:
     inputs:
       mode:
@@ -33,7 +30,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 30
     env:
       IG_TOKEN_NEXTBITE: ${{ secrets.IG_TOKEN_NEXTBITE }}
       THREADS_TOKEN_NEXTBITE: ${{ secrets.THREADS_TOKEN_NEXTBITE }}
@@ -51,7 +48,7 @@ jobs:
           case "$MODE" in
             check) python publisher/publish.py --check ;;
             item)  python publisher/publish.py --item "$ITEM_ID" ;;
-            *)     python publisher/publish.py --wait ;;
+            *)     python publisher/publish.py ;;
           esac
       - name: 게시 기록 저장
         if: always() && env.MODE != 'check'

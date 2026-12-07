@@ -34,8 +34,8 @@
     "threads": true
   },
   "schedule": {
-    "_note": "하루 2편(2026-12-03 결정): 아침 am · 저녁 pm 창 안에서 분·초까지 무작위",
-    "publish_windows_kst": {"am": ["08:15", "09:50"], "pm": ["18:15", "19:50"]},
+    "_note": "하루 2편. 2026-12-07 사용자 결정: 아침 9시대·저녁 9시대 게시 — 창 안에서 분·초까지 무작위",
+    "publish_windows_kst": {"am": ["08:40", "09:30"], "pm": ["20:40", "21:30"]},
     "engage_checks_per_day": 3,
     "follow_limit_per_day": 10
   },
