@@ -13,10 +13,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / item = ID 하나 바로 게시"
+        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / wait = 다음 게시 시각까지 기다렸다 게시(이 PC Windows 작업용) / item = ID 하나 바로 게시"
         type: choice
         default: check
-        options: [check, run, item]
+        options: [check, run, wait, item]
       item_id:
         required: false
 
@@ -30,7 +30,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 300   # wait 모드는 최대 4.5시간 기다림
     env:
       IG_TOKEN_NEXTBITE: ${{ secrets.IG_TOKEN_NEXTBITE }}
       THREADS_TOKEN_NEXTBITE: ${{ secrets.THREADS_TOKEN_NEXTBITE }}
@@ -48,6 +48,7 @@ jobs:
           case "$MODE" in
             check) python publisher/publish.py --check ;;
             item)  python publisher/publish.py --item "$ITEM_ID" ;;
+            wait)  python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py ;;
             *)     python publisher/publish.py ;;
           esac
       - name: 게시 기록 저장

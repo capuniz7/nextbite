@@ -45,6 +45,7 @@ MAX_LATE_HOURS = 3          # 아무 데도 못 올린 채 예정보다 3시간 
 RETRY_HOURS = 12            # 한쪽만 올라간 편은 남은 플랫폼을 이 시간까지 다시 시도
 STOCK_GRACE_MIN = 20        # 창이 열리고 이만큼 지나도 그 칸이 비어 있으면 비상 재고로 채움
 MAX_WAIT_MIN = 150          # --wait로 기다리는 최대 시간
+MAX_WAIT_ONLY_MIN = 270     # --wait-only(이 PC가 미리 띄운 실행)로 기다리는 최대 시간 — 작업 제한 300분 안
 # 어느 플랫폼에 올릴지(brand.json platforms). 인스타 토큰 연결 전에는 instagram: false 로 쓰레드만 올린다.
 PLATFORMS = json.loads((ROOT / "brand.json").read_text(encoding="utf-8")).get(
     "platforms", {"instagram": True, "threads": True})
@@ -357,11 +358,40 @@ def due_items(q):
     return out
 
 
+def sleep_until_next(q):
+    """GitHub 예약 실행이 빠져도 게시되게, 이 PC의 Windows 작업이 미리 띄운 실행이 쓰는 대기.
+    오늘 아직 오지 않은 승인 편의 게시 시각, 또는 비어 있는 칸이 비상 재고로 채워질 시각
+    (창 시작 + STOCK_GRACE_MIN) 중 가장 이른 때까지 잔다(최대 MAX_WAIT_ONLY_MIN).
+    워크플로는 깬 뒤 git pull로 최신 대기열을 받고 나서 보통 실행을 한다."""
+    t = now()
+    today = f"{t:%Y-%m-%d}"
+    targets = [datetime.fromisoformat(i["publish_at"]) for i in q["items"]
+               if i.get("status") == "pending" and i.get("approved")
+               and i.get("publish_at", "")[:10] == today]
+    for slot, (lo, _hi) in SLOTS.items():
+        key = f"{today}-{slot}"
+        if not any(slot_key(i) == key for i in q["items"]):
+            targets.append(datetime.fromisoformat(f"{today}T{lo}:00+09:00")
+                           + timedelta(minutes=STOCK_GRACE_MIN, seconds=30))
+    targets = sorted(x for x in targets if x > t)
+    if not targets:
+        print("오늘 더 기다릴 게시 없음")
+        return
+    sec = (targets[0] - t).total_seconds()
+    if sec > MAX_WAIT_ONLY_MIN * 60:
+        print(f"다음 게시 {targets[0]:%H:%M}는 너무 멀어 기다리지 않음")
+        return
+    print(f"{targets[0]:%H:%M}까지 {int(sec // 60)}분 기다립니다")
+    time.sleep(sec + 5)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--wait", action="store_true")
+    ap.add_argument("--wait-only", action="store_true",
+                    help="다음 게시 시각(또는 빈 칸을 비상 재고로 채울 시각)까지 기다리기만 하고 끝냄")
     ap.add_argument("--item")
     a = ap.parse_args()
     load_env_file()
@@ -387,6 +417,9 @@ def main():
         sys.exit(0 if ok and base_url else 1)
 
     q = load_queue()
+    if a.wait_only:
+        sleep_until_next(q)
+        return
     if a.item:
         items = [i for i in q["items"] if i["id"] == a.item]
         if not items or not items[0].get("approved"):
