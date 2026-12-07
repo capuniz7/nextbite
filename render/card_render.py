@@ -230,6 +230,51 @@ def slide_point(deck, s, n, total):
     return img
 
 
+def slide_news(deck, s, n, total):
+    """뉴스 큐레이션 장: 제목 + 출처 + 핵심 숫자 + 사실 3개 + '왜 놓치면 안 되나'."""
+    img, d = canvas()
+    header(d, deck, n, total)
+    y = 186
+    label = f"{s.get('num', '')}  {s.get('label', '')}".strip()
+    if label:
+        d.text((PAD, y), label, font=font(34, 700), fill=C["accent"])
+        y += 64
+    y = draw_text(d, (PAD, y), s["title"], 64, 800, max_lines=3, label=f"{n}장 제목", line_gap=1.24)
+    if s.get("source"):
+        y = draw_text(d, (PAD, y + 14), s["source"], 28, 500, color=C["muted"], max_lines=1,
+                      label=f"{n}장 출처줄")
+    y += 28
+    d.line([(PAD, y), (PAD + 80, y)], fill=C["accent"], width=6)
+    y += 34
+    if s.get("stat"):
+        y = draw_text(d, (PAD, y), s["stat"], 100, 900, color=C["accent"], max_lines=1,
+                      label=f"{n}장 숫자", line_gap=1.12)
+        if s.get("stat_caption"):
+            y = draw_text(d, (PAD, y + 6), s["stat_caption"], 32, 500, color=C["muted"], max_lines=2,
+                          label=f"{n}장 숫자 설명")
+        y += 26
+    for i, b in enumerate(s.get("bullets", [])[:3], 1):
+        d.ellipse([PAD, y + 20, PAD + 13, y + 33], fill=C["accent"])
+        y = draw_text(d, (PAD + 40, y), b, 36, 500, max_w=W - 2 * PAD - 40, max_lines=2,
+                      label=f"{n}장 항목 {i}", line_gap=1.4) + 18
+    bottom = H - 148
+    if s.get("why"):
+        inner_w = W - 2 * PAD - 72
+        why_h = 70 + text_height(s["why"], 34, 500, max_w=inner_w, line_gap=1.42) + 40
+        top = bottom - why_h
+        check_bottom(y - 14, top - 18, f"{n}장")
+        d.rounded_rectangle([PAD, top, W - PAD, bottom], radius=26, fill=C["bg2"],
+                            outline=C["line"], width=2)
+        d.rectangle([PAD, top + 24, PAD + 8, bottom - 40], fill=C["accent"])
+        d.text((PAD + 34, top + 22), "왜 놓치면 안 되나", font=font(27, 700), fill=C["accent"])
+        draw_text(d, (PAD + 34, top + 62), s["why"], 34, 500, max_w=inner_w, max_lines=3,
+                  label=f"{n}장 왜 놓치면")
+    else:
+        check_bottom(y - 14, bottom, f"{n}장")
+    footer(d, deck)
+    return img
+
+
 def slide_prompt(deck, s, n, total):
     """복붙 프롬프트 형식: 제목 + 프롬프트 상자(빈칸 [ ]은 라임 강조) + 주의 한 줄."""
     img, d = canvas()
@@ -289,7 +334,7 @@ def slide_cta(deck, s, n, total):
         y = draw_text(d, (PAD + 56, y), a, 36, 500, max_w=W - 2 * PAD - 56, max_lines=2,
                       label="5장 안내") + 12
     check_bottom(y, H - 150, "5장")
-    footer(d, deck, f"{BRAND['handle']}  ·  매일 아침 AI 한 입")
+    footer(d, deck, f"{BRAND['handle']}  ·  매일 AI 한 입")
     return img
 
 
@@ -302,7 +347,7 @@ def threads_summary(deck):
     y = draw_text(d, (PAD, y), deck.get("summary_title", "오늘의 3줄 요약"), 64, 900, max_lines=2,
                   label="요약 카드 제목")
     y += 40
-    for i, s in enumerate([s for s in deck["slides"] if s["type"] in ("point", "prompt")][:3], 1):
+    for i, s in enumerate([s for s in deck["slides"] if s["type"] in ("point", "news", "prompt")][:3], 1):
         d.rounded_rectangle([PAD, y, W - PAD, y + 250], radius=24, fill=C["bg2"])
         d.text((PAD + 36, y + 30), f"{i:02d}", font=font(44, 900), fill=C["accent"])
         yy = draw_text(d, (PAD + 130, y + 30), s.get("summary") or s["title"], 40, 700,
@@ -316,7 +361,8 @@ def threads_summary(deck):
     return img
 
 
-RENDER = {"hook": slide_hook, "point": slide_point, "prompt": slide_prompt, "cta": slide_cta}
+RENDER = {"hook": slide_hook, "point": slide_point, "news": slide_news, "prompt": slide_prompt,
+          "cta": slide_cta}
 
 
 def render(deck_path, out_dir=None):
