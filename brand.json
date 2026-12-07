@@ -26,7 +26,8 @@
   },
   "pickle": {
     "invite_url": "https://pickle.com/i/6BG5X26F4CKB",
-    "use_when_tags": ["ai_assistant", "automation"]
+    "_note": "2026-12-07 사용자: 초대 링크 필요 없음 — 어떤 편에도 붙이지 않는다",
+    "use_when_tags": []
   },
   "platforms": {
     "_note": "게시할 플랫폼. 2026-12-07: 개인 메타 앱 nextbite-publisher 새로 만듦. 쓰레드 토큰 교체 완료. 인스타는 비즈니스 포트폴리오 생성 대기(새 계정 1시간 제한) — 새 인스타 토큰을 넣기 전까지 false(사용자가 직접 게시)",
