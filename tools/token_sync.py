@@ -1,4 +1,4 @@
-"""Nextbite 토큰 관리 — 이 PC(회사 PC) 전용, 2026-12-07부터 Nextbite는 이 PC에서만 돈다.
+"""Nextbite 토큰 관리 — 이 PC 전용, 2026-12-07부터 Nextbite는 이 PC에서만 돈다.
 
   python tools/token_sync.py --refresh        인스타·쓰레드 60일 토큰 연장 → .env 갱신 → GitHub Secrets 갱신
   python tools/token_sync.py --push IG_TOKEN_NEXTBITE THREADS_TOKEN_NEXTBITE   .env 값을 Secrets로만 올림
