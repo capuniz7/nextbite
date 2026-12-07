@@ -30,8 +30,8 @@
     "use_when_tags": []
   },
   "platforms": {
-    "_note": "게시할 플랫폼. 2026-12-07: 개인 메타 앱 nextbite-publisher 새로 만듦. 쓰레드 토큰 교체 완료. 인스타는 비즈니스 포트폴리오 생성 대기(새 계정 1시간 제한) — 새 인스타 토큰을 넣기 전까지 false(사용자가 직접 게시)",
-    "instagram": false,
+    "_note": "게시할 플랫폼. 2026-12-07: 개인 메타 앱 nextbite-publisher(포트폴리오 Nextbite). 인스타 = 시스템 사용자 토큰(EAA, 만료 없음, 계정 17841423638901567), 쓰레드 = 사용자 토큰(token_sync가 월·목 연장)",
+    "instagram": true,
     "threads": true
   },
   "schedule": {
