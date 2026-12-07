@@ -152,6 +152,56 @@
       "threads_reply_intro": "성명에서 확인된 사실과 오늘 할 보안 점검표는 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://app.notion.com/p/42f26d354fcd815f8cf1f1e10b82f532",
       "pickle": null
+    },
+    {
+      "id": "NBSTOCK-01",
+      "title": "리뷰 답글, 복붙 프롬프트 3개로 끝",
+      "slot": null,
+      "publish_at": null,
+      "approved": true,
+      "status": "stock",
+      "files": [
+        "content/_stock-01/out/01.png",
+        "content/_stock-01/out/02.png",
+        "content/_stock-01/out/03.png",
+        "content/_stock-01/out/04.png",
+        "content/_stock-01/out/05.png"
+      ],
+      "threads_files": [
+        "content/_stock-01/out/01.png",
+        "content/_stock-01/out/threads_summary.png"
+      ],
+      "caption": "리뷰 답글, 매번 처음부터 쓰고 계세요? AI 채팅창에 붙여넣고 [ ]만 바꾸면 30초면 됩니다.\n\n① 칭찬 리뷰 — 고마움 + 리뷰에 나온 메뉴 언급 + 다음에 먹어 볼 메뉴 하나\n② 아쉬운 리뷰 — 변명 없이 사과로 시작, 실제로 고친 점만 구체적으로\n③ 단골 리뷰 — 기억하고 있다는 티는 내되 손님 개인정보·주문 내역은 빼기\n\n사장님은 어떤 리뷰가 제일 어려워요? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '답글' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n👉 @nextbite.kr 팔로우하면 매일 아침 AI 한 입\n\n#리뷰답글 #리뷰관리 #AI프롬프트 #소상공인 #자영업 #사장님필독 #nextbite",
+      "threads_text": "리뷰 답글 쓰다 30분 날린 적 있음?\n\n칭찬 리뷰는 매번 똑같아지고, 아쉬운 리뷰는 말이 막힘.\n\nAI 채팅창에 붙여넣고 빈칸만 바꾸는 프롬프트 3개 정리해 둠. 단, 올리기 전에 한 번은 꼭 읽기.\n\n제일 어려운 건? 1 칭찬 2 아쉬운 리뷰 3 시간 자체가 없음",
+      "threads_topic": "AI",
+      "threads_reply_intro": "프롬프트 3개 전체와 고쳐 쓰는 요령은 자료 페이지에 정리해 뒀어요.",
+      "notion_url": "https://app.notion.com/p/42f26d354fcd81229b91e290425ee3a3",
+      "pickle": null
+    },
+    {
+      "id": "NBSTOCK-02",
+      "title": "AI에 붙여넣기 전 3초 체크 3가지",
+      "slot": null,
+      "publish_at": null,
+      "approved": true,
+      "status": "stock",
+      "files": [
+        "content/_stock-02/out/01.png",
+        "content/_stock-02/out/02.png",
+        "content/_stock-02/out/03.png",
+        "content/_stock-02/out/04.png",
+        "content/_stock-02/out/05.png"
+      ],
+      "threads_files": [
+        "content/_stock-02/out/01.png",
+        "content/_stock-02/out/threads_summary.png"
+      ],
+      "caption": "AI 창에 붙여넣기 전에 딱 3초만 보세요. 편해서 통째로 넣었다가 나중에 신경 쓰이는 것 3가지입니다.\n\n① 손님 정보 — 전화번호·주소·주문 내역은 지우고, 이름은 '손님 A'로\n② 가게 비밀 숫자 — 원가·거래처 단가는 빼고 비율로 바꿔 묻기\n③ 숫자 확인 — 세금·지원금·법 조건은 AI 답을 공식 원문과 맞춰 보기\n\n사장님은 AI에 어디까지 넣어 봤어요? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '체크' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n👉 @nextbite.kr 팔로우하면 매일 아침 AI 한 입\n\n#AI활용 #개인정보 #소상공인 #자영업 #사장님필독 #nextbite",
+      "threads_text": "AI한테 손님 문자 통째로 붙여넣은 적 있음?\n\n편하긴 한데 전화번호·주소까지 같이 들어감.\n\n붙여넣기 전 3초 체크: 손님 정보 지우기, 원가는 비율로 바꾸기, 세금·지원금 숫자는 원문 확인.\n\n어디까지 넣어 봄? 1 문자 통째로 2 가게 숫자도 3 아직 조심",
+      "threads_topic": "AI",
+      "threads_reply_intro": "3가지 체크와 바꿔 묻는 예시는 자료 페이지에 정리해 뒀어요.",
+      "notion_url": "https://app.notion.com/p/42f26d354fcd811dbc5ee8e957cd0771",
+      "pickle": null
     }
   ]
 }
