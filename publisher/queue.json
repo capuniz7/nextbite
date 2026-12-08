@@ -159,7 +159,7 @@
       "slot": "am",
       "publish_at": "2026-12-08T09:19:12+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-08-am/out/01.png",
         "content/2026-12-08-am/out/02.png",
@@ -176,7 +176,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 건 원문 링크와 정리는 자료 페이지에 모아 뒀어요.",
       "notion_url": "https://app.notion.com/p/42f26d354fcd816fb264f5b03e8c46cf",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18660280126051768",
+      "ig_permalink": "https://www.instagram.com/p/DgqtBZPidPm/",
+      "threads_id": "18118524581124277",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DgqtFqAGduF",
+      "threads_reply_id": "18143332684619123",
+      "published_at": "2026-12-08T09:21:42+09:00"
     },
     {
       "id": "NB20261208-pm",
