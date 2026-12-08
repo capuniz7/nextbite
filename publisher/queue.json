@@ -190,7 +190,7 @@
       "slot": "pm",
       "publish_at": "2026-12-08T21:03:14+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-08-pm/out/01.png",
         "content/2026-12-08-pm/out/02.png",
@@ -207,7 +207,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 건 원문 링크와 설정 끄는 법은 자료 페이지에 모아 뒀어요.",
       "notion_url": "https://app.notion.com/p/42f26d354fcd81ebbcf9c1b38f5b8093",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18156449689547112",
+      "ig_permalink": "https://www.instagram.com/p/Dgr9eGiD9-b/",
+      "threads_id": "18653553769043224",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgr9hnZEZec",
+      "threads_reply_id": "18081309743464943",
+      "published_at": "2026-12-08T21:04:35+09:00"
     },
     {
       "id": "NB20261209-am",
