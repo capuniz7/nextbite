@@ -221,7 +221,7 @@
       "slot": "am",
       "publish_at": "2026-12-09T09:05:10+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "missed",
       "files": [
         "content/2026-12-09-am/out/01.png",
         "content/2026-12-09-am/out/02.png",
