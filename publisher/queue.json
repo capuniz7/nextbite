@@ -238,7 +238,8 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 건 원문 링크와 팝업 예약 방법은 자료 페이지에 모아 뒀어요.",
       "notion_url": "https://app.notion.com/p/43026d354fcd81da83ece17d707d2991",
-      "pickle": null
+      "pickle": null,
+      "last_error": "step_instagram: API 오류 400 me/assigned_instagram_accounts (code 200): API access blocked. | step_threads: API 오류 400 me/threads (code 200): API access blocked."
     }
   ]
 }
