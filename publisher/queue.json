@@ -106,10 +106,10 @@
     {
       "id": "NBSTOCK-01",
       "title": "리뷰 답글, 복붙 프롬프트 3개로 끝",
-      "slot": null,
-      "publish_at": null,
+      "slot": "pm",
+      "publish_at": "2026-12-09T21:00:35+09:00",
       "approved": true,
-      "status": "stock",
+      "status": "pending",
       "files": [
         "content/_stock-01/out/01.png",
         "content/_stock-01/out/02.png",
@@ -126,7 +126,10 @@
       "threads_topic": "AI",
       "threads_reply_intro": "프롬프트 3개 전체와 고쳐 쓰는 요령은 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://app.notion.com/p/42f26d354fcd81229b91e290425ee3a3",
-      "pickle": null
+      "pickle": null,
+      "slot_key": "2026-12-09-pm",
+      "stock_used": true,
+      "last_error": "step_instagram: API 오류 400 me/assigned_instagram_accounts (code 200): API access blocked. | step_threads: API 오류 400 me/threads (code 200): API access blocked."
     },
     {
       "id": "NBSTOCK-02",
