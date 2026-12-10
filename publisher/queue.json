@@ -296,6 +296,31 @@
       "threads_reply_intro": "사진 부분 수정 따라 하기와 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81899a93d4bbbaeb2d9a",
       "pickle": null
+    },
+    {
+      "id": "NB20261211-am",
+      "title": "대신 장 보는 AI 한국 상륙 — 메타 뮤즈 · AI 검색 홈택스 앱 · 구글 업무용 에이전트",
+      "slot": "am",
+      "publish_at": "2026-12-11T09:21:37+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-11-am/out/01.png",
+        "content/2026-12-11-am/out/02.png",
+        "content/2026-12-11-am/out/03.png",
+        "content/2026-12-11-am/out/04.png",
+        "content/2026-12-11-am/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-11-am/out/01.png",
+        "content/2026-12-11-am/out/threads_summary.png"
+      ],
+      "caption": "어제(12/10) 나온 AI 소식 3개. 메타의 AI 비서 '뮤즈'가 한국에 나왔고, 홈택스 앱에 AI 검색이 들어갔고, 구글은 업무용 AI 에이전트를 넓힙니다.\n\n① 메타 뮤즈 — 12/10 한국 정식 출시. 11번가·G마켓·무신사·29CM·요기요·쏘카 등 국내 9곳과 연동합니다. 기본 기능은 무료이고 유료 구독도 있습니다. 구매할 때는 매번 승인이 필요하고, 전화 대행은 아직 안 됩니다.\n② 홈택스 앱 — 국세청이 '손택스'를 개편해 12/10 열었습니다. 일상 말·음성으로 검색하고 AI 요약 답변을 볼 수 있습니다.\n③ 구글 업무용 제미나이 에이전트 — 12/9(미국)부터 전 세계 순차 적용. 회사용이며 한국 적용 시점·가격은 안내되지 않았습니다.\n\nAI에게 제일 먼저 맡길 일은? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '뮤즈' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI #AI뉴스 #메타뮤즈 #홈택스 #AI에이전트 #nextbite",
+      "threads_text": "AI가 장보기를 대신해 준다.\n\n① 메타 '뮤즈' 어제 한국 출시. 11번가·무신사·요기요 등 9곳 연동, 살 때는 매번 내 승인\n② 홈택스 앱에 AI 검색. 일상 말로 물으면 찾아 줌\n③ 구글 업무용 AI 에이전트 전 세계 순차 적용 (한국 시점 미안내)\n\n뭐부터 맡길래? 1 장보기 2 여행 예약 3 메일·일정",
+      "threads_topic": "AI",
+      "threads_reply_intro": "뮤즈에 맡기기 전 체크할 것과 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81548006e85eff0d1bc9",
+      "pickle": null
     }
   ]
 }
