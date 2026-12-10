@@ -21,7 +21,9 @@
   },
   "notion": {
     "hub_page_id": "42a26d35-4fcd-8063-9c2d-f150299f0860",
-    "hub_url": "https://app.notion.com/p/Nextbite-42a26d354fcd80639c2df150299f0860",
+    "hub_url": "https://jumbled-forsythia-1b5.notion.site/Nextbite-42a26d354fcd80639c2df150299f0860",
+    "public_base": "https://jumbled-forsythia-1b5.notion.site",
+    "_public_note": "2026-12-10: 인스타 프로필 링크 = hub_url(웹 게시 주소). 자료 링크는 queue_add가 public_base/<페이지ID>로 바꿔 넣음",
     "page_title_format": "YYYY.MM.DD | 제목"
   },
   "pickle": {

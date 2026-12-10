@@ -17,6 +17,7 @@
 import argparse
 import json
 import random
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -41,11 +42,19 @@ def build_caption(deck):
     elif kw:  # 댓글 키워드 → DM 자료 발송(피클 응대) + 팔로우 유도
         cta = [f"📩 댓글에 '{kw}' 남겨 주시면 실전 가이드를 DM으로 보내드려요",
                "📌 저장해 두고 필요할 때 꺼내 보세요",
-               f"👉 {BRAND['handle']} 팔로우하면 매일 아침 AI 한 입"]
+               "📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)",
+               f"👉 {BRAND['handle']} 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스"]
     else:
         cta = ["📌 저장해 두고 필요할 때 꺼내 보세요", "📒 가입 방법·주의점 전체는 프로필 링크 자료실"]
     parts = [c["hook"], "", *c["summary"], "", c["question"], "", *cta, "", " ".join(tags)]
     return "\n".join(parts)
+
+
+def public_notion_url(url):
+    """app.notion.com/notion.so 주소를 웹 게시 주소(public_base/<페이지ID>)로 — 로그인 안 한 사람도 바로 열림."""
+    base = BRAND.get("notion", {}).get("public_base")
+    m = re.search(r"([0-9a-f]{32})(?:[?#]|$)", url.replace("-", "")) if base else None
+    return f"{base}/{m.group(1)}" if m else url
 
 
 def all_text(deck):
@@ -156,7 +165,7 @@ def main():
         "threads_text": deck["threads"]["hook"],
         "threads_topic": deck["threads"].get("topic_tag", "AI"),
         "threads_reply_intro": deck["threads"].get("reply_extra"),
-        "notion_url": a.notion_url,
+        "notion_url": public_notion_url(a.notion_url),
         "pickle": BRAND["pickle"]["invite_url"] if use_pickle else None,
     }
     q["items"].append(item)
