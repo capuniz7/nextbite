@@ -278,7 +278,7 @@
       "slot": "pm",
       "publish_at": "2026-12-10T21:02:30+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-10-pm/out/01.png",
         "content/2026-12-10-pm/out/02.png",
@@ -295,7 +295,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "사진 부분 수정 따라 하기와 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81899a93d4bbbaeb2d9a",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18085123025433855",
+      "ig_permalink": "https://www.instagram.com/p/DgxG_c8D7oK/",
+      "threads_id": "18115682549231535",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DgxHDPYmxSv",
+      "threads_reply_id": "18118237753854035",
+      "published_at": "2026-12-10T21:03:59+09:00"
     },
     {
       "id": "NB20261211-am",
