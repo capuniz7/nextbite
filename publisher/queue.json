@@ -109,7 +109,7 @@
       "slot": "pm",
       "publish_at": "2026-12-09T21:00:35+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "missed",
       "files": [
         "content/_stock-01/out/01.png",
         "content/_stock-01/out/02.png",
@@ -250,7 +250,7 @@
       "slot": "am",
       "publish_at": "2026-12-10T09:22:03+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-10-am/out/01.png",
         "content/2026-12-10-am/out/02.png",
@@ -267,7 +267,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "호환 폰·구매 전 체크리스트는 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://app.notion.com/p/43126d354fcd81a8833efa246b82d6ba",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18123655571091443",
+      "ig_permalink": "https://www.instagram.com/p/Dgv23NZmGXL/",
+      "threads_id": "17889316326511960",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgv26iIjw70",
+      "threads_reply_id": "18107430650378183",
+      "published_at": "2026-12-10T09:23:52+09:00"
     },
     {
       "id": "NB20261210-pm",
