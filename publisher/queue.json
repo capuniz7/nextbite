@@ -327,6 +327,31 @@
       "threads_reply_intro": "뮤즈에 맡기기 전 체크할 것과 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81548006e85eff0d1bc9",
       "pickle": null
+    },
+    {
+      "id": "NB20261211-pm",
+      "title": "캔바 새 AI 'Cora' 공개 — 가게 홍보물 복붙 요청문 3개",
+      "slot": "pm",
+      "publish_at": "2026-12-11T20:42:39+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-11-pm/out/01.png",
+        "content/2026-12-11-pm/out/02.png",
+        "content/2026-12-11-pm/out/03.png",
+        "content/2026-12-11-pm/out/04.png",
+        "content/2026-12-11-pm/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-11-pm/out/01.png",
+        "content/2026-12-11-pm/out/threads_summary.png"
+      ],
+      "caption": "캔바가 새 AI 도우미 'Cora'를 공개했습니다(12/8, 현지). 말로 설명하면 포스터·게시물 같은 디자인을 만들어 주는 도구예요. 가게에서 바로 쓸 요청문 3개를 직접 만들었습니다.\n\n① 홍보 게시물 — 알릴 것 하나, 제목 12자 이내. 적지 않은 할인·후기·숫자는 넣지 말라고 못 박기\n② 매장 안내문 — 휴무·가격 변경·주차. A4 세로, 날짜를 가장 크게\n③ 크기 바꾸기 — 스토리·정사각·A4. 글자와 가격은 그대로, 배치만\n※ Cora는 순차 적용 중입니다. 호주·뉴질랜드·캐나다·미국·영국부터라는 보도가 있고, 한국 시점은 확인되지 않았습니다. 안 보이면 지금 쓰는 AI 디자인 도구에 붙여 보세요(결과는 다를 수 있어요).\n\n가게에서 가장 자주 만드는 건? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '캔바' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI #캔바 #AI프롬프트 #가게홍보 #소상공인 #자영업 #nextbite",
+      "threads_text": "가게 안내문 만드느라 30분 쓴 적 있음?\n\n캔바가 말로 시키는 새 AI 'Cora'를 공개함 (12/8). 순차 적용이라 한국엔 아직 안 보일 수 있음.\n\n지금 쓰는 AI 디자인 도구에도 붙여 볼 요청문 3개 정리해 둠: 홍보 게시물, 안내문, 크기 바꾸기.\n\n제일 자주 만드는 건? 1 SNS 게시물 2 안내문 3 메뉴판",
+      "threads_topic": "AI",
+      "threads_reply_intro": "요청문 3개 전체와 올리기 전 체크할 것은 노션 자료실에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd812a8d44ec96a5b007f3",
+      "pickle": null
     }
   ]
 }
