@@ -228,13 +228,10 @@ def step_threads_reply(item, dry):
     if item.get("threads_reply_id"):
         return
     th = Api(TH, "THREADS_TOKEN_NEXTBITE", dry)
-    lines = [item.get("threads_reply_intro") or "오늘 자료 전체는 여기 있어요 👇"]
-    if item.get("ig_permalink"):
-        lines.append(f"📸 인스타 카드뉴스: {item['ig_permalink']}")
-    lines.append(f"📒 노션 실전 가이드: {item['notion_url']}")
-    if item.get("pickle"):
-        lines.append(f"🎟️ 제가 쓰는 AI 비서 피클 초대장: {item['pickle']}")
-    text = "\n".join(lines)
+    # 2026-12-10 사용자: 첫 답글은 그 뉴스의 노션 자료실 링크만(피클 초대·인스타 링크 X), 적당한 문구와 함께
+    intro = item.get("threads_reply_intro") or "원문 출처와 자세한 정리는 노션 자료실에 모아 뒀어요."
+    intro = intro.replace("자료 페이지", "노션 자료실").rstrip(" .")
+    text = f"{intro} 👇\n\n📒 {item['notion_url']}"
     if len(text) > 500:
         raise RuntimeError(f"쓰레드 답글이 500자를 넘습니다({len(text)}자)")
     cid = th.call("POST", "me/threads", media_type="TEXT", text=text, reply_to_id=item["threads_id"])["id"]

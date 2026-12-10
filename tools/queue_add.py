@@ -166,7 +166,7 @@ def main():
         "threads_topic": deck["threads"].get("topic_tag", "AI"),
         "threads_reply_intro": deck["threads"].get("reply_extra"),
         "notion_url": public_notion_url(a.notion_url),
-        "pickle": BRAND["pickle"]["invite_url"] if use_pickle else None,
+        "pickle": None,  # 2026-12-10 사용자: 피클 초대 링크는 어디에도 보내지 않음
     }
     q["items"].append(item)
     QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
