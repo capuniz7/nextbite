@@ -271,31 +271,6 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgv26iIjw70",
       "threads_reply_id": "18107430650378183",
       "published_at": "2026-12-10T09:23:52+09:00"
-    },
-    {
-      "id": "NB20261210-pm",
-      "title": "외국인 손님 응대, 구글 번역 앱 실시간 번역 3단계",
-      "slot": "pm",
-      "publish_at": "2026-12-10T21:05:38+09:00",
-      "approved": true,
-      "status": "pending",
-      "files": [
-        "content/2026-12-10-pm/out/01.png",
-        "content/2026-12-10-pm/out/02.png",
-        "content/2026-12-10-pm/out/03.png",
-        "content/2026-12-10-pm/out/04.png",
-        "content/2026-12-10-pm/out/05.png"
-      ],
-      "threads_files": [
-        "content/2026-12-10-pm/out/01.png",
-        "content/2026-12-10-pm/out/threads_summary.png"
-      ],
-      "caption": "외국인 손님이 왔을 때, 구글 번역 앱의 새 실시간 번역을 3단계로 따라 해 봤습니다. 구글이 12/2 발표한 내용입니다.\n\nSTEP 1 준비 — 구글 번역 앱(안드로이드·iOS)을 최신으로 두고 실시간 번역 기능을 찾습니다. 지원 언어는 70개 이상이라고 구글이 밝혔습니다.\nSTEP 2 사용 — 번역 시작까지 걸리는 시간이 이전 3초 넘게에서 2초 미만으로 줄었다고 합니다(구글 자체 평가). 이어폰 종류와 상관없이 쓸 수 있다고 안내했습니다.\nSTEP 3 주의 — 속도 수치는 구글이 직접 낸 결과이고 독립 검증은 확인하지 못했습니다. 가격·예약처럼 중요한 말은 숫자로 한 번 더 확인하세요. 구글 미트 음성 번역은 일부 구독자 대상이며 조건은 확인되지 않았습니다.\n\n외국인 손님 응대해 본 적 있나요? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '번역' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n👉 @nextbite.kr 팔로우하면 매일 아침 AI 한 입\n\n#AI #AI뉴스 #구글번역 #외국인손님 #소상공인 #nextbite",
-      "threads_text": "외국인 손님 오면 번역 앱부터.\n\n구글이 12/2 새 번역 모델 냈다. 70개+ 언어, 번역 시작 3초+ → 2초 미만(구글 자체 평가), 이어폰 종류 무관, 번역 앱 안드로이드·iOS 제공.\n\n단 속도는 구글 수치라 독립 검증은 못 봤다. 가격·예약 말은 숫자로 재확인.\n\n외국인 손님 응대해 봤어? 1 자주 2 가끔 3 거의 없음",
-      "threads_topic": "AI",
-      "threads_reply_intro": "쓰는 법과 주의점은 자료 페이지에 정리해 뒀어요.",
-      "notion_url": "https://app.notion.com/p/43126d354fcd817591b8d55a9ca0eca7",
-      "pickle": null
     }
   ]
 }
