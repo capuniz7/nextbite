@@ -271,6 +271,31 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgv26iIjw70",
       "threads_reply_id": "18107430650378183",
       "published_at": "2026-12-10T09:23:52+09:00"
+    },
+    {
+      "id": "NB20261210-pm",
+      "title": "사진 속 하나만 고치는 AI — 나노 바나나 3 · ChatGPT 대신 전화 시험 · 모두의 AI 14일 공개",
+      "slot": "pm",
+      "publish_at": "2026-12-10T21:02:30+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-10-pm/out/01.png",
+        "content/2026-12-10-pm/out/02.png",
+        "content/2026-12-10-pm/out/03.png",
+        "content/2026-12-10-pm/out/04.png",
+        "content/2026-12-10-pm/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-10-pm/out/01.png",
+        "content/2026-12-10-pm/out/threads_summary.png"
+      ],
+      "caption": "어제와 오늘 새벽에 나온 AI 소식 3개. 사진에서 딱 하나만 고치는 새 모델, ChatGPT의 대신 전화 시험, 무료 '모두의 AI' 공개 일정입니다.\n\n① 나노 바나나 3 — 구글이 12/8(미국) 새 이미지 모델을 내놨습니다. 탭·낙서·글로 물체 하나만 골라 바꾸고, 배경·사물·글자를 층으로 나눌 수 있습니다. 제미나이 앱에서 해 볼 수 있고(일부 서비스 18세 이상), 적용 시점과 한도는 다를 수 있습니다.\n② ChatGPT 대신 전화 — OpenAI가 닷츠(Dots) 에이전트의 발신 전화를 소수 이용자와 시험 중이라고 12/9~10 보도됐습니다. 통화 때 AI라고 밝힌다는 설명이며, 출시 일정과 한국 적용은 확인되지 않았습니다.\n③ 모두의 AI 14일 공개 — 과기정통부가 12/14 공개 행사를 열고 15일 정식 출시할 예정입니다. SK텔레콤 에이닷올, KT 이음큐브, 카카오 톡톡박사 3가지이고 무료입니다.\n\n셋 중 제일 먼저 써 보고 싶은 건? 댓글에 1·2·3으로 알려 주세요.\n\n📩 댓글에 '편집' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI #AI뉴스 #나노바나나 #챗GPT #모두의AI #nextbite",
+      "threads_text": "사진에서 하나만 고쳐 준다.\n\n① 구글 나노 바나나 3: 물체 하나만 골라 수정, 글자·배경 층 분리. 제미나이 앱\n② ChatGPT 대신 전화: 닷츠가 거는 전화 소수 시험 중. AI라고 밝힌다고 함. 출시 일정 미정\n③ 무료 '모두의 AI': 14일 첫 공개, 15일 출시 예정. 에이닷올·이음큐브·톡톡박사\n\n뭐부터 써 볼래? 1 사진 수정 2 대신 전화 3 모두의 AI",
+      "threads_topic": "AI",
+      "threads_reply_intro": "사진 부분 수정 따라 하기와 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81899a93d4bbbaeb2d9a",
+      "pickle": null
     }
   ]
 }
