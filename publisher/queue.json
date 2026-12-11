@@ -342,7 +342,7 @@
       "slot": "pm",
       "publish_at": "2026-12-11T20:38:12+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "missed",
       "files": [
         "content/2026-12-11-pm/out/01.png",
         "content/2026-12-11-pm/out/02.png",
