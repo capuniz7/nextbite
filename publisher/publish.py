@@ -43,7 +43,7 @@ TH = "https://graph.threads.net/v1.0"
 KST = timezone(timedelta(hours=9))
 MAX_LATE_HOURS = 3          # 아무 데도 못 올린 채 예정보다 3시간 넘게 밀리면 missed(아침·저녁 편이라서)
 RETRY_HOURS = 12            # 한쪽만 올라간 편은 남은 플랫폼을 이 시간까지 다시 시도
-STOCK_GRACE_MIN = 20        # 창이 열리고 이만큼 지나도 그 칸이 비어 있으면 비상 재고로 채움
+STOCK_GRACE_MIN = 12        # 창이 열리고 이만큼 지나도 그 칸이 비어 있으면 비상 재고로 채움
 MAX_WAIT_MIN = 150          # --wait로 기다리는 최대 시간
 MAX_WAIT_ONLY_MIN = 270     # --wait-only(이 PC가 미리 띄운 실행)로 기다리는 최대 시간 — 작업 제한 300분 안
 # 어느 플랫폼에 올릴지(brand.json platforms). 인스타 토큰 연결 전에는 instagram: false 로 쓰레드만 올린다.

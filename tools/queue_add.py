@@ -19,7 +19,7 @@ import json
 import random
 import re
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,6 +98,7 @@ def check(deck, deck_dir):
 
 
 SLOTS = BRAND["schedule"]["publish_windows_kst"]  # {"am": [시작, 끝], "pm": [...]}
+MAKE_WINDOWS = BRAND["schedule"]["make_windows_kst"]  # 대기열에 넣어도 되는 당일 시각(전날 제작 금지)
 
 
 def random_time(day, slot):
@@ -119,6 +120,7 @@ def main():
     ap.add_argument("--approve", action="store_true", help="자체 검사 통과 시 바로 승인")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--stock", action="store_true", help="비상 재고로 넣기(빈 칸이 생기면 자동으로 씀)")
+    ap.add_argument("--force-time", action="store_true", help="사용자가 직접 지시한 즉시 교체에만: 제작 시간 제한 무시")
     a = ap.parse_args()
 
     deck_path = Path(a.deck).resolve()
@@ -145,6 +147,13 @@ def main():
         slot = deck.get("slot", "am")
         if slot not in SLOTS:
             sys.exit(f"[중단] slot 은 {'/'.join(SLOTS)} 중 하나여야 합니다: {slot}")
+        # 2026-12-11 사용자: 전날 미리 제작 금지 — 당일 직전에만(아침 편 07시대, 저녁 편 18:30~19:30).
+        # 다른 PC·늦은 작업이 다음 날 칸을 미리 채우지 못하게 여기서 막는다.
+        now = datetime.now(timezone(timedelta(hours=9)))
+        lo, hi = MAKE_WINDOWS[slot]
+        if not a.force_time and (deck["date"] != f"{now:%Y-%m-%d}" or not (lo <= f"{now:%H:%M}" <= hi)):
+            sys.exit(f"[중단] {slot} 편은 게시 당일 {lo}~{hi}(KST)에만 대기열에 넣습니다 "
+                     f"(지금 {now:%m/%d %H:%M}, 편 날짜 {deck['date']}). 전날 미리 만들지 않습니다.")
         item_id = f"NB{deck['date'].replace('-', '')}-{slot}"
         key = f"{deck['date']}-{slot}"
         taken = [i["id"] for i in q["items"] if i["id"] == item_id or i.get("slot_key") == key]

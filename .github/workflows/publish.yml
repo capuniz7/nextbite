@@ -1,19 +1,24 @@
 name: nextbite-publish
 
-# 하루 2편(2026-12-07: 아침 9시대·저녁 9시대). 다른 채널 게시기와 같은 방식으로 30분마다 깨어나
+# 하루 2편(2026-12-11: 아침 09:10~09:30·저녁 20:30~21:00). 게시 창 안에서 10분마다 깨어나
 # "게시 시각이 지난 승인 항목"만 올린다(오래 기다리지 않음). GitHub 예약 실행은 늦거나 빠지기 쉬워서
 # 자주 깨우는 쪽이 안정적이다. 올릴 것이 없으면 몇 초 만에 끝난다.
 on:
   schedule:
     # 정각·00분은 GitHub 예약이 몰려 밀리거나 빠지는 시각이라 피한다.
     # 예약 실행은 cron을 마지막으로 고친 커밋 작성자 권한으로 뜬다 — 커밋 이메일이 저장소 주인(capuniz7) 것이어야 한다.
-    - cron: "11,41 23 * * *"     # 08:11·08:41 KST
-    - cron: "11,41 0-3 * * *"    # 09:11 ~ 12:41 KST (아침 편)
-    - cron: "11,41 11-15 * * *"  # 20:11 ~ 00:41 KST (저녁 편)
+    # 2026-12-11 사용자: 게시는 이 예약 실행으로만(로컬 Windows 작업의 깨우기·확인 실행은 끔).
+    # 게시 창 아침 09:10~09:30·저녁 20:30~21:00 KST — 창 안 10분마다 + 늦게 뜰 때를 위한 뒤 2~3시간.
+    - cron: "7,17,27,37,47,57 0 * * *"    # 09:07 ~ 09:57 KST (아침 편)
+    - cron: "17,47 1-2 * * *"             # 10:17 ~ 11:47 KST (아침 편 늦은 재시도)
+    - cron: "23 5,8 * * *"                # 14:23·17:23 KST (낮 점검 — 올릴 것 없으면 몇 초)
+    - cron: "27,37,47,57 11 * * *"        # 20:27 ~ 20:57 KST (저녁 편)
+    - cron: "7,17,27,37,47,57 12 * * *"   # 21:07 ~ 21:57 KST (저녁 편)
+    - cron: "17,47 13-14 * * *"           # 22:17 ~ 23:47 KST (저녁 편 늦은 재시도)
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / wait = 다음 게시 시각까지 기다렸다 게시(이 PC Windows 작업용) / item = ID 하나 바로 게시"
+        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / wait = 다음 게시 시각까지 기다렸다 게시(수동용, 로컬 자동 실행은 끔) / item = ID 하나 바로 게시"
         type: choice
         default: check
         options: [check, run, wait, item]
@@ -39,12 +44,15 @@ jobs:
       ITEM_ID: ${{ inputs.item_id }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # 줄 서 있던 실행도 시작할 때의 최신 대기열을 본다(12/10 저녁 편 중복 게시 원인: 옛 커밋으로 다시 게시)
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install requests
       - name: 게시
         run: |
+          git fetch -q origin main && git reset -q --hard origin/main   # 직전 실행이 남긴 게시 기록까지 반영
           case "$MODE" in
             check) python publisher/publish.py --check ;;
             item)  python publisher/publish.py --item "$ITEM_ID" ;;
