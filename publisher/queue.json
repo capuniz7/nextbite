@@ -309,7 +309,7 @@
       "slot": "am",
       "publish_at": "2026-12-11T09:21:37+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-11-am/out/01.png",
         "content/2026-12-11-am/out/02.png",
@@ -326,7 +326,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "뮤즈에 맡기기 전 체크할 것과 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81548006e85eff0d1bc9",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "17959661259322523",
+      "ig_permalink": "https://www.instagram.com/p/DgybjfQmuRv/",
+      "threads_id": "18461302759125835",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgybmn-lJCZ",
+      "threads_reply_id": "18104241677451153",
+      "published_at": "2026-12-11T09:22:56+09:00"
     },
     {
       "id": "NB20261211-pm",
