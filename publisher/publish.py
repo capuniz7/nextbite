@@ -168,6 +168,68 @@ def instagram(dry=False):
     return ig, me.get("user_id") or me["id"]
 
 
+# --- 중복 게시 방지(2026-12-11 사용자 「중복 업로드가 되지 않게」) ------------------------------
+# 12/8·12/10 저녁 편이 두 번씩 올라감: 옛 대기열을 본 실행(또는 다른 PC)이 "아직 안 올림"으로 알고 다시 게시.
+# 그래서 올리기 직전에 ① 저장소 최신 대기열 ② 실제 계정의 최근 게시물을 둘 다 보고, 이미 있으면 올리지 않고 그 기록을 가져온다.
+DUP_LOOKBACK_H = 48
+
+
+def norm(s):
+    return " ".join((s or "").split())[:80]
+
+
+def recent(ts):
+    try:
+        t = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z")
+    except (TypeError, ValueError):
+        return True
+    return now() - t <= timedelta(hours=DUP_LOOKBACK_H)
+
+
+def sync_from_origin(item):
+    """다른 실행이 이미 저장소에 올린 게시 기록을 가져온다(로컬 대기열이 옛것이어도 다시 올리지 않게)."""
+    import subprocess
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, timeout=60,
+                       check=True, capture_output=True)
+        raw = subprocess.run(["git", "show", "origin/main:publisher/queue.json"], cwd=ROOT, timeout=30,
+                             check=True, capture_output=True).stdout.decode("utf-8")
+    except Exception:
+        return  # git이 없거나 오프라인이면 계정 확인(아래)에 맡긴다
+    for o in json.loads(raw).get("items", []):
+        if o.get("id") != item["id"]:
+            continue
+        for k in ("ig_media_id", "ig_permalink", "threads_id", "threads_permalink", "threads_reply_id"):
+            if o.get(k) and not item.get(k):
+                item[k] = o[k]
+                log("dup_guard_synced", id=item["id"], field=k)
+                print(f"  저장소 최신 기록에 이미 있음 → {k} 가져옴(다시 올리지 않음)")
+
+
+def existing_ig(ig, uid, item):
+    want = norm(item["caption"])
+    for m in ig.call("GET", f"{uid}/media", fields="id,permalink,caption,timestamp", limit=15).get("data") or []:
+        if recent(m.get("timestamp")) and norm(m.get("caption")) == want:
+            return m
+    return None
+
+
+def existing_threads(th, item):
+    want = norm(item["threads_text"])
+    for m in th.call("GET", "me/threads", fields="id,permalink,text,timestamp", limit=15).get("data") or []:
+        if recent(m.get("timestamp")) and norm(m.get("text")) == want:
+            return m
+    return None
+
+
+def existing_reply(th, tid):
+    me = th.call("GET", "me", fields="username").get("username")
+    for m in th.call("GET", f"{tid}/replies", fields="id,username").get("data") or []:
+        if me and m.get("username") == me:
+            return m
+    return None
+
+
 # --- 단계 -------------------------------------------------------------------
 def step_instagram(item, dry):
     if item.get("ig_media_id"):
@@ -179,6 +241,12 @@ def step_instagram(item, dry):
             print("  인스타 건너뜀(brand.json platforms.instagram=false)")
         return
     ig, uid = instagram(dry)
+    dup = None if dry else existing_ig(ig, uid, item)
+    if dup:
+        item["ig_media_id"], item["ig_permalink"] = dup["id"], dup.get("permalink", "")
+        log("dup_guard_ig", id=item["id"], media=dup["id"])
+        print(f"  인스타에 같은 글이 이미 있음 → 다시 올리지 않음: {item['ig_permalink']}")
+        return
     urls = [media_url(f) for f in item["files"]]
     if not 2 <= len(urls) <= 10:
         raise RuntimeError(f"캐러셀은 2~10장 (지금 {len(urls)}장)")
@@ -205,6 +273,12 @@ def step_threads(item, dry):
     text = item["threads_text"]
     if "http" in text or "www." in text:
         raise RuntimeError("쓰레드 본문에 링크가 있습니다(본문 링크 금지)")
+    dup = None if dry else existing_threads(th, item)
+    if dup:
+        item["threads_id"], item["threads_permalink"] = dup["id"], dup.get("permalink", "")
+        log("dup_guard_threads", id=item["id"], media=dup["id"])
+        print(f"  쓰레드에 같은 글이 이미 있음 → 다시 올리지 않음: {item['threads_permalink']}")
+        return
     urls = [media_url(f) for f in item["threads_files"]]
     check_urls(urls, dry)
     children = []
@@ -228,6 +302,12 @@ def step_threads_reply(item, dry):
     if item.get("threads_reply_id"):
         return
     th = Api(TH, "THREADS_TOKEN_NEXTBITE", dry)
+    dup = None if dry else existing_reply(th, item["threads_id"])
+    if dup:
+        item["threads_reply_id"] = dup["id"]
+        log("dup_guard_reply", id=item["id"], reply=dup["id"])
+        print("  쓰레드 첫 답글이 이미 있음 → 다시 달지 않음")
+        return
     # 2026-12-10 사용자: 첫 답글은 그 뉴스의 노션 자료실 링크만(피클 초대·인스타 링크 X), 적당한 문구와 함께
     intro = item.get("threads_reply_intro") or "원문 출처와 자세한 정리는 노션 자료실에 모아 뒀어요."
     intro = intro.replace("자료 페이지", "노션 자료실").rstrip(" .")
@@ -250,6 +330,8 @@ def publish(item, q, dry):
     """인스타·쓰레드를 따로 시도한다. 하나가 실패해도 다른 쪽은 진행하고, 실패한 쪽만 다음 실행에서 다시 한다."""
     print(f"[{item['id']}] {item.get('title', '')}")
     errors = {}
+    if not dry:
+        sync_from_origin(item)
 
     def run(step):
         try:

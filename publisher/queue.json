@@ -210,10 +210,11 @@
       "pickle": null,
       "ig_media_id": "18156449689547112",
       "ig_permalink": "https://www.instagram.com/p/Dgr9eGiD9-b/",
-      "threads_id": "18653553769043224",
-      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgr9hnZEZec",
-      "threads_reply_id": "18081309743464943",
-      "published_at": "2026-12-08T21:04:35+09:00"
+      "threads_id": "18485791330113744",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dgr9r9YG5r7",
+      "threads_reply_id": "17965806125998965",
+      "published_at": "2026-12-08T21:04:35+09:00",
+      "dup_note": "12/8 쓰레드 중복: 반응(좋아요 2·외부 댓글) 있는 Dgr9r9YG5r7을 남기고 Dgr9hnZEZec는 삭제 대상"
     },
     {
       "id": "NB20261209-am",
@@ -296,12 +297,13 @@
       "threads_reply_intro": "사진 부분 수정 따라 하기와 세 소식의 조건·출처는 노션 자료실에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43226d354fcd81899a93d4bbbaeb2d9a",
       "pickle": null,
-      "ig_media_id": "18085123025433855",
-      "ig_permalink": "https://www.instagram.com/p/DgxG_c8D7oK/",
+      "ig_media_id": "18160756423525091",
+      "ig_permalink": "https://www.instagram.com/p/DgxHJhwDXYd/",
       "threads_id": "18115682549231535",
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DgxHDPYmxSv",
       "threads_reply_id": "18118237753854035",
-      "published_at": "2026-12-10T21:03:59+09:00"
+      "published_at": "2026-12-10T21:03:59+09:00",
+      "dup_note": "12/10 중복 게시: 인스타 원본 DgxG_c8D7oK는 지워져 남은 DgxHJhwDXYd로 기록. 쓰레드 중복 DgxHMv5kfDp는 삭제 대상"
     },
     {
       "id": "NB20261211-am",
