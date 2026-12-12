@@ -367,7 +367,7 @@
       "slot": "am",
       "publish_at": "2026-12-12T09:25:50+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-12-am/out/01.png",
         "content/2026-12-12-am/out/02.png",
@@ -384,7 +384,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 건 원문 링크와 숫자 정리는 자료 페이지에 모아 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43326d354fcd8152bcaedb501a5a8b7c",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "17986436433137960",
+      "ig_permalink": "https://www.instagram.com/p/Dg1A18hFVk0/",
+      "threads_id": "18103147745449813",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg1A5QUiUGE",
+      "threads_reply_id": "18083545337465994",
+      "published_at": "2026-12-12T09:27:16+09:00"
     }
   ]
 }
