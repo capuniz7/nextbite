@@ -106,10 +106,10 @@
     {
       "id": "NBSTOCK-01",
       "title": "리뷰 답글, 복붙 프롬프트 3개로 끝",
-      "slot": null,
-      "publish_at": null,
+      "slot": "pm",
+      "publish_at": "2026-12-12T20:50:14+09:00",
       "approved": true,
-      "status": "stock",
+      "status": "partial",
       "files": [
         "content/_stock-01/out/01.png",
         "content/_stock-01/out/02.png",
@@ -126,7 +126,12 @@
       "threads_topic": "AI",
       "threads_reply_intro": "프롬프트 3개 전체와 고쳐 쓰는 요령은 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/42f26d354fcd81229b91e290425ee3a3",
-      "pickle": null
+      "pickle": null,
+      "slot_key": "2026-12-12-pm",
+      "stock_used": true,
+      "ig_media_id": "17954738517349655",
+      "ig_permalink": "https://www.instagram.com/p/Dg2PNaJjtGE/",
+      "last_error": "step_threads: API 오류 400 me/threads_publish (code 24): The media with id 18122034191462912 cannot be found."
     },
     {
       "id": "NBSTOCK-02",
