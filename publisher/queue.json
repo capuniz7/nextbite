@@ -424,6 +424,31 @@
       "threads_reply_intro": "세 건 원문 링크와 모두의 AI 3종 쓰는 방법은 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43426d354fcd81f1aa9cf4b2b7863e3e",
       "pickle": null
+    },
+    {
+      "id": "NBSTOCK-03",
+      "title": "AI 답이 뻔할 때 붙이는 한 줄 3개",
+      "slot": null,
+      "publish_at": null,
+      "approved": true,
+      "status": "stock",
+      "files": [
+        "content/_stock-03/out/01.png",
+        "content/_stock-03/out/02.png",
+        "content/_stock-03/out/03.png",
+        "content/_stock-03/out/04.png",
+        "content/_stock-03/out/05.png"
+      ],
+      "threads_files": [
+        "content/_stock-03/out/01.png",
+        "content/_stock-03/out/threads_summary.png"
+      ],
+      "caption": "AI 답, 바로 복사해 쓰나요? 예/아니오\n\n① 먼저 묻게 하기 — 답하기 전에 확인할 것 3가지를 물어보게 하기\n② 고를 수 있게 — 방향이 다른 안 3개와 장단점 받기\n③ 틀린 곳 찾기 — 받은 답을 다시 검토시키고, 숫자는 원문 확인\n\nAI 답, 바로 복사해 쓰나요? 예/아니오\n\n📩 댓글에 '한줄' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI활용 #챗GPT #프롬프트 #AI팁 #업무팁 #nextbite",
+      "threads_text": "AI 답이 뻔할 땐 이 3줄 중 하나만 붙여 봐.\n\n① 답하기 전에 확인할 것 3가지 먼저 물어봐\n② 방향이 다른 안 3개로 나눠 줘\n③ 방금 답에서 틀렸을 수 있는 곳 찾아 줘\n\n너는 1번파야 3번파야?",
+      "threads_topic": "AI",
+      "threads_reply_intro": "복붙 문장 3개와 언제 쓰면 좋은지는 자료 페이지에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43426d354fcd817d827aeefd909d1f37",
+      "pickle": null
     }
   ]
 }
