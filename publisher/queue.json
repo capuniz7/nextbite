@@ -109,7 +109,7 @@
       "slot": "pm",
       "publish_at": "2026-12-12T20:50:14+09:00",
       "approved": true,
-      "status": "partial",
+      "status": "published",
       "files": [
         "content/_stock-01/out/01.png",
         "content/_stock-01/out/02.png",
@@ -131,7 +131,10 @@
       "stock_used": true,
       "ig_media_id": "17954738517349655",
       "ig_permalink": "https://www.instagram.com/p/Dg2PNaJjtGE/",
-      "last_error": "step_threads: API 오류 400 me/threads_publish (code 24): The media with id 18122034191462912 cannot be found."
+      "threads_id": "18477524077140325",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg2i0gOIS-d",
+      "threads_reply_id": "18125317603970095",
+      "published_at": "2026-12-12T23:42:58+09:00"
     },
     {
       "id": "NBSTOCK-02",
