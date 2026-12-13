@@ -462,7 +462,7 @@
       "slot": "pm",
       "publish_at": "2026-12-13T20:56:36+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-13-pm/out/01.png",
         "content/2026-12-13-pm/out/02.png",
@@ -479,7 +479,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "원문 링크와 AI 답을 확인하는 3가지 방법은 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43526d354fcd81e5916cdba62996e4da",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "17958353718320428",
+      "ig_permalink": "https://www.instagram.com/p/Dg49vahDZuv/",
+      "threads_id": "18122903111617312",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg49zK5ldCr",
+      "threads_reply_id": "17887713294528497",
+      "published_at": "2026-12-13T22:17:12+09:00"
     }
   ]
 }
