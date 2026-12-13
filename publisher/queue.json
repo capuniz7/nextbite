@@ -455,6 +455,31 @@
       "threads_reply_intro": "복붙 문장 3개와 언제 쓰면 좋은지는 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43426d354fcd817d827aeefd909d1f37",
       "pickle": null
+    },
+    {
+      "id": "NB20261213-pm",
+      "title": "100만 달러 난제, AI가 '증명' 주장 — 폰 대신 눌러주는 AI · AI 연구 제한 법안",
+      "slot": "pm",
+      "publish_at": "2026-12-13T20:56:36+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-13-pm/out/01.png",
+        "content/2026-12-13-pm/out/02.png",
+        "content/2026-12-13-pm/out/03.png",
+        "content/2026-12-13-pm/out/04.png",
+        "content/2026-12-13-pm/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-13-pm/out/01.png",
+        "content/2026-12-13-pm/out/threads_summary.png"
+      ],
+      "caption": "AI가 '증명했다'면 바로 믿나요? 예/아니오\n\n오늘 새벽~낮에 나온 AI 소식 3개입니다.\n① OpenAI가 수학 난제 증명 원고 12편을 공개했습니다. 리만 가설을 넓힌 문제와 abc 추측 등을 증명했다는 주장이며, 공개하지 않은 내부 모델이 썼습니다. 동료 심사 전이라 아직 검증되지 않았습니다.\n② 앱브릿지가 폰 앱을 대신 조작하는 AI 'Agentlas Mobile' 기능을 공개했습니다. 로그인·결제·전송·삭제는 사용자 승인이 필요합니다.\n③ 전직 OpenAI·앤트로픽 직원이 합류한 비영리단체 Encode가 AI 연구용 컴퓨터 사용량을 제한할 수 있게 하는 캘리포니아 법안(SB 27)을 함께 추진합니다.\n\nAI가 '증명했다'면 바로 믿나요? 예/아니오\n\n📩 댓글에 '증명' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI #AI뉴스 #오픈AI #챗GPT #리만가설 #AI에이전트 #nextbite",
+      "threads_text": "AI '난제 증명' 12편 나왔대.\n\n오늘 새벽 오픈AI 얘기야. 100만 달러 상금이 걸린 리만 가설까지 증명했다는 주장인데, 아직 검증 전이야.\n\n그리고 폰을 대신 눌러주는 AI 앱도 나왔고, 전직 AI 회사 직원들은 AI 연구를 제한하자는 법안을 밀고 있어.\n\n'AI가 풀었다', 바로 믿기 vs 검증까지 대기. 너는?",
+      "threads_topic": "AI",
+      "threads_reply_intro": "원문 링크와 AI 답을 확인하는 3가지 방법은 자료 페이지에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43526d354fcd81e5916cdba62996e4da",
+      "pickle": null
     }
   ]
 }

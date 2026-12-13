@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-13",
+  "date_label": "2026.12.13",
+  "slot": "pm",
+  "title": "100만 달러 난제, AI가 '증명' 주장 — 폰 대신 눌러주는 AI · AI 연구 제한 법안",
+  "tags": ["trend"],
+  "comment_keyword": "증명",
+  "topics": [
+    {"key": "OpenAI-수학난제증명원고12편-확장리만-abc-20261213", "source_urls": ["https://github.com/openai/math/blob/main/history.md", "https://www.aitimes.com/news/articleView.html?idxno=218380"]},
+    {"key": "앱브릿지-Agentlas-Mobile-폰조작AI에이전트-20261213", "source_urls": ["https://www.aitimes.kr/news/articleView.html?idxno=43204"]},
+    {"key": "전OpenAI-앤트로픽-직원-캘리포니아SB27-지지-20261213", "source_urls": ["https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"]}
+  ],
+  "slides": [
+    {"type": "hook", "kicker": "오늘 새벽 나온 AI 소식", "title": "100만 달러 난제,\n**AI가 '증명' 주장**", "sub": "아직 검증 전입니다. 어디까지 믿을지 정리했어요"},
+    {"type": "news", "num": "뉴스 01", "label": "난제", "title": "오픈AI, **증명 원고 12편** 공개", "source": "OpenAI 수학 저장소 · 2026.12.13 새벽(KST)", "stat": "12편", "stat_caption": "리만 가설을 넓힌 문제·abc 추측 등 '증명 주장'", "summary": "오픈AI 증명\n원고 12편", "big": "12편", "bullets": ["공개하지 않은 내부 AI 모델이 작성", "동료 심사 전, 수학계 검증이 남음", "OpenAI도 '논문보다 연구 원자료'라고 설명"], "why": "리만 가설은 상금 100만 달러가 걸린 난제입니다. '풀었다'가 아니라 '풀었다고 주장'으로 읽어야 정확합니다."},
+    {"type": "news", "num": "뉴스 02", "label": "새 앱", "title": "폰을 **대신 눌러주는** AI", "source": "AI타임스 2026.12.13 · 앱브릿지 발표", "stat": "308/400", "stat_caption": "처음 보는 앱에서 성공한 단계 (회사 자체 시험)", "summary": "폰 대신\n눌러주는 AI", "big": "대신 터치", "bullets": ["앱 실행·검색·화면 터치·글 입력", "로그인·결제·전송·삭제는 내가 승인", "'Agentlas Mobile' 무료 설치 · 유료 월 19달러부터"], "why": "폰 조작 권한을 주는 앱입니다. 처음에는 검색처럼 되돌리기 쉬운 일부터 맡겨 보세요."},
+    {"type": "news", "num": "뉴스 03", "label": "규제", "title": "AI 만들던 사람들이\n**'제한하자'**", "source": "테크크런치 2026.12.12(현지) 보도", "stat": "SB 27", "stat_caption": "캘리포니아 법안", "summary": "전직 연구원들\nAI 제한 법안 지지", "big": "SB 27", "bullets": ["전직 OpenAI·앤트로픽 직원이 합류한 비영리단체", "최첨단 AI 연구에 쓰는 컴퓨터 양을 주가 제한할 수 있게", "아직 법안 단계"], "why": "통과되면 AI 새 모델이 나오는 속도에 영향을 줄 수 있습니다. 확정된 규제는 아닙니다."},
+    {"type": "cta", "title": "AI가 '증명했다'면\n**바로 믿나요?**", "vote": ["예", "아니오"], "vote_ask": "댓글에 '예' 또는 '아니오'로 남겨 주세요", "actions": ["댓글에 '증명' → 원문 링크·AI 답 확인법 DM으로 받기", "저장해 두고 AI 답 확인할 때 보기", "팔로우하고 매일 아침·밤 9시 최신 AI 뉴스 받기 · 지난 자료는 프로필 링크"]}
+  ],
+  "summary_title": "증명·대신 터치·제한",
+  "caption": {
+    "hook": "AI가 '증명했다'면 바로 믿나요? 예/아니오",
+    "summary": [
+      "오늘 새벽~낮에 나온 AI 소식 3개입니다.",
+      "① OpenAI가 수학 난제 증명 원고 12편을 공개했습니다. 리만 가설을 넓힌 문제와 abc 추측 등을 증명했다는 주장이며, 공개하지 않은 내부 모델이 썼습니다. 동료 심사 전이라 아직 검증되지 않았습니다.",
+      "② 앱브릿지가 폰 앱을 대신 조작하는 AI 'Agentlas Mobile' 기능을 공개했습니다. 로그인·결제·전송·삭제는 사용자 승인이 필요합니다.",
+      "③ 전직 OpenAI·앤트로픽 직원이 합류한 비영리단체 Encode가 AI 연구용 컴퓨터 사용량을 제한할 수 있게 하는 캘리포니아 법안(SB 27)을 함께 추진합니다."
+    ],
+    "question": "AI가 '증명했다'면 바로 믿나요? 예/아니오",
+    "hashtags": ["#AI", "#AI뉴스", "#오픈AI", "#챗GPT", "#리만가설", "#AI에이전트", "#nextbite"]
+  },
+  "threads": {
+    "hook": "AI '난제 증명' 12편 나왔대.\n\n오늘 새벽 오픈AI 얘기야. 100만 달러 상금이 걸린 리만 가설까지 증명했다는 주장인데, 아직 검증 전이야.\n\n그리고 폰을 대신 눌러주는 AI 앱도 나왔고, 전직 AI 회사 직원들은 AI 연구를 제한하자는 법안을 밀고 있어.\n\n'AI가 풀었다', 바로 믿기 vs 검증까지 대기. 너는?",
+    "reply_extra": "원문 링크와 AI 답을 확인하는 3가지 방법은 자료 페이지에 정리해 뒀어요.",
+    "topic_tag": "AI"
+  },
+  "notion": {
+    "title": "2026.12.13 | 100만 달러 난제, AI '증명' 주장 — 폰 대신 눌러주는 AI · AI 연구 제한 법안",
+    "summary_line": "오픈AI 증명 원고 12편(검증 전), 폰 앱을 대신 조작하는 AI, 캘리포니아 SB 27 — 원문 링크와 AI 답 확인법"
+  }
+}
