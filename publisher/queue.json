@@ -406,7 +406,7 @@
       "slot": "am",
       "publish_at": "2026-12-13T09:25:39+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-13-am/out/01.png",
         "content/2026-12-13-am/out/02.png",
@@ -423,7 +423,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 건 원문 링크와 모두의 AI 3종 쓰는 방법은 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43426d354fcd81f1aa9cf4b2b7863e3e",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18363251581173988",
+      "ig_permalink": "https://www.instagram.com/p/Dg3loehjAWg/",
+      "threads_id": "18109105352641586",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg3lsUajRO8",
+      "threads_reply_id": "18052090079821762",
+      "published_at": "2026-12-13T09:27:19+09:00"
     },
     {
       "id": "NBSTOCK-03",
