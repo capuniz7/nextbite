@@ -7,7 +7,7 @@ on:
   schedule:
     # 정각·00분은 GitHub 예약이 몰려 밀리거나 빠지는 시각이라 피한다.
     # 예약 실행은 cron을 마지막으로 고친 커밋 작성자 권한으로 뜬다 — 커밋 이메일이 저장소 주인(capuniz7) 것이어야 한다.
-    # 2026-12-11 사용자: 게시는 이 예약 실행으로만(로컬 Windows 작업의 깨우기·확인 실행은 끔).
+    # 2026-12-11 사용자: 게시는 이 예약 실행으로만(PC의 깨우기 실행도 같은 대기 방식으로 동작).
     # 게시 창 아침 09:10~09:30·저녁 20:30~21:00 KST — 창 안 10분마다 + 늦게 뜰 때를 위한 뒤 2~3시간.
     - cron: "7,17,27,37,47,57 0 * * *"    # 09:07 ~ 09:57 KST (아침 편)
     - cron: "17,47 1-2 * * *"             # 10:17 ~ 11:47 KST (아침 편 늦은 재시도)
@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / wait = 다음 게시 시각까지 기다렸다 게시(수동용, 로컬 자동 실행은 끔) / item = ID 하나 바로 게시"
+        description: "check = 연결 점검 / run = 시각 지난 승인 항목 게시 / wait = 다음 게시 시각까지 기다렸다 게시(수동용, run과 같은 동작) / item = ID 하나 바로 게시"
         type: choice
         default: check
         options: [check, run, wait, item]
@@ -59,7 +59,6 @@ jobs:
           case "$MODE" in
             check) python publisher/publish.py --check ;;
             item)  python publisher/publish.py --item "$ITEM_ID" ;;
-            wait)  python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py ;;
             # 예약이 늦거나 빠져도 제시간에 나가게: 게시 시각(빈 칸은 비상 재고 시각)까지 기다린 뒤 최신 대기열로 올린다.
             # 두 번 기다리는 이유 — 첫 대기 중에 제작된 편의 게시 시각이 더 뒤일 수 있다.
             *)     python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py ;;
