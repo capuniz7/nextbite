@@ -519,7 +519,7 @@
       "slot": "pm",
       "publish_at": "2026-12-14T20:57:32+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-14-pm/out/01.png",
         "content/2026-12-14-pm/out/02.png",
@@ -536,7 +536,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 서비스 접속 방법과 할 수 있는 일은 자료 페이지에 표로 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43626d354fcd8153b8f2dbd8f02c3323",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "17918574777483462",
+      "ig_permalink": "https://www.instagram.com/p/Dg7ZlExJUwy/",
+      "threads_id": "18447620245180212",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg7ZoSBlRcf",
+      "threads_reply_id": "18083315606750700",
+      "published_at": "2026-12-14T20:58:52+09:00"
     }
   ]
 }
