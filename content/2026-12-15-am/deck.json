@@ -20,7 +20,7 @@
       "type": "hook",
       "kicker": "오늘 새벽 · OpenAI 발표",
       "big": "2분",
-      "big_caption": "기존 11분 걸리던 컴퓨터 작업 · OpenAI 자체 시험 평균",
+      "big_caption": "기존 ChatGPT 조작은 11분 · OpenAI 측정(OSWorld 2.1)",
       "title": "이제 말로\n**Mac을 씁니다**"
     },
     {
@@ -82,22 +82,22 @@
   ],
   "summary_title": "ChatGPT Skydive",
   "caption": {
-    "hook": "말로 Mac 쓰는 ChatGPT, 11분 일이 2분",
+    "hook": "ChatGPT의 Mac 조작, 11분에서 2분으로",
     "summary": [
       "OpenAI가 오늘 새벽(한국 시간) ChatGPT Mac 앱에 'Skydive'를 냈습니다. 말하거나 타자를 치면 화면을 보고 대신 클릭·입력합니다.",
-      "OpenAI 자체 시험(OSWorld 2.1)에서 작업당 평균 11분이 약 2분으로 줄었습니다. 지금은 Pro(유럽·영국·스위스 제외)와 Business Premium 좌석부터 순차 적용되고, Plus·무료 일정은 없습니다.",
+      "OpenAI가 OSWorld 2.1에서 잰 결과, 기존 ChatGPT 컴퓨터 조작이 11분 걸리던 작업을 약 2분에 했습니다. 지금은 Pro(유럽·영국·스위스 제외)와 Business Premium 좌석부터 순차 적용되고, Plus·무료 일정은 없습니다.",
       "화면을 보는 권한을 주는 기능입니다. 메시지를 보내기 전이나 민감한 정보가 있을 때는 직접 지켜보세요."
     ],
     "question": "말로 시키고 싶은 일은? ①파일 정리 ②메일 답장",
     "hashtags": ["#AI", "#AI뉴스", "#ChatGPT", "#OpenAI", "#Skydive", "#nextbite"]
   },
   "threads": {
-    "hook": "11분 걸리던 컴퓨터 일이 2분.\n\nOpenAI가 오늘 새벽 'Skydive'를 냈어. 말로 시키면 ChatGPT가 Mac 화면을 보고 대신 클릭해. 2분은 OpenAI 자체 시험 평균이고, 지금은 Pro·Business Premium부터야.\n\n말로 vs 타자로, 뭐로 시킬래?",
+    "hook": "ChatGPT의 컴퓨터 조작, 11분이 2분으로.\n\nOpenAI가 오늘 새벽 'Skydive'를 냈어. 말로 시키면 ChatGPT가 Mac 화면을 보고 대신 클릭해. 2분은 OpenAI가 잰 값이고, 지금은 Pro·Business Premium부터야.\n\n말로 vs 타자로, 뭐로 시킬래?",
     "reply_extra": "누가 쓸 수 있는지, 켜는 순서, 화면 권한에서 볼 점은 자료 페이지에 정리해 뒀어요.",
     "topic_tag": "AI"
   },
   "notion": {
     "title": "2026.12.15 | 말로 Mac을 조작하는 ChatGPT 'Skydive' 출시",
-    "summary_line": "11분 작업이 2분(OpenAI 시험) · 쓸 수 있는 요금제와 켜는 순서·주의점"
+    "summary_line": "조작 시간 11분→2분(OpenAI 측정) · 쓸 수 있는 요금제와 켜는 순서·주의점"
   }
 }
