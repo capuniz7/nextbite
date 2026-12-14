@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-15",
+  "date_label": "2026.12.15",
+  "slot": "am",
+  "title": "말로 Mac을 조작하는 ChatGPT 'Skydive' 출시",
+  "tags": ["trend", "tool"],
+  "comment_keyword": "음성",
+  "topics": [
+    {
+      "key": "OpenAI-Skydive-ChatGPT-Mac-음성컴퓨터조작-20261214",
+      "source_urls": [
+        "https://openai.com/index/meet-skydive/",
+        "https://help.openai.com/en/articles/20001745",
+        "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "type": "hook",
+      "kicker": "오늘 새벽 · OpenAI 발표",
+      "big": "2분",
+      "big_caption": "기존 11분 걸리던 컴퓨터 작업 · OpenAI 자체 시험 평균",
+      "title": "이제 말로\n**Mac을 씁니다**"
+    },
+    {
+      "type": "news",
+      "num": "무엇",
+      "label": "ChatGPT Skydive",
+      "title": "말하면 ChatGPT가\n**대신 클릭합니다**",
+      "source": "OpenAI·TechCrunch 2026.12.14(현지)",
+      "stat": "17배",
+      "stat_caption": "기존 ChatGPT 컴퓨터 조작보다 빠른 반응 (기본 등급)",
+      "summary": "ChatGPT Skydive\nMac에서 출시",
+      "big": "17배",
+      "bullets": [
+        "화면을 보고 클릭·입력·앱 이동",
+        "말로도, 타자로도 지시",
+        "Mac 먼저, Windows는 곧 지원 예정"
+      ],
+      "why": "OpenAI는 메시지 보내기나 파일 영구 삭제 같은 일부 동작 전에는 확인을 요청한다고 밝혔습니다."
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "label": "달라지는 것",
+      "big": "Pro",
+      "big_caption": "출시 시점 대상 · 순차 적용",
+      "title": "지금은 누가\n**쓸 수 있나**",
+      "summary": "Pro와 Business Premium 좌석부터",
+      "bullets": [
+        "Pro: 유럽·영국·스위스 외 지역부터",
+        "Business: Premium 좌석 사용자",
+        "Plus·무료는 일정 발표가 없습니다"
+      ]
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "label": "지금 해 볼 것",
+      "big": "1·2·3",
+      "big_caption": "Pro·Business Premium이라면",
+      "title": "Mac에서\n**켜는 순서**",
+      "summary": "사이드바 아래 Skydive부터",
+      "bullets": [
+        "1. ChatGPT Mac 앱 사이드바 아래 Skydive",
+        "2. 화면·조작 권한을 확인하고 허용",
+        "3. Control+Space로 불러 파일 정리부터"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "말로 시킨다면\n**무엇부터?**",
+      "vote": ["파일 정리", "메일 답장"],
+      "vote_ask": "댓글에 번호로 알려 주세요",
+      "actions": [
+        "댓글에 '음성' → 켜는 법·주의점 DM으로 받기",
+        "저장해 두고 열리면 따라 해 보기",
+        "매일 아침·밤 9시 AI 뉴스 · 지난 자료는 프로필 링크"
+      ]
+    }
+  ],
+  "summary_title": "ChatGPT Skydive",
+  "caption": {
+    "hook": "말로 Mac 쓰는 ChatGPT, 11분 일이 2분",
+    "summary": [
+      "OpenAI가 오늘 새벽(한국 시간) ChatGPT Mac 앱에 'Skydive'를 냈습니다. 말하거나 타자를 치면 화면을 보고 대신 클릭·입력합니다.",
+      "OpenAI 자체 시험(OSWorld 2.1)에서 작업당 평균 11분이 약 2분으로 줄었습니다. 지금은 Pro(유럽·영국·스위스 제외)와 Business Premium 좌석부터 순차 적용되고, Plus·무료 일정은 없습니다.",
+      "화면을 보는 권한을 주는 기능입니다. 메시지를 보내기 전이나 민감한 정보가 있을 때는 직접 지켜보세요."
+    ],
+    "question": "말로 시키고 싶은 일은? ①파일 정리 ②메일 답장",
+    "hashtags": ["#AI", "#AI뉴스", "#ChatGPT", "#OpenAI", "#Skydive", "#nextbite"]
+  },
+  "threads": {
+    "hook": "11분 걸리던 컴퓨터 일이 2분.\n\nOpenAI가 오늘 새벽 'Skydive'를 냈어. 말로 시키면 ChatGPT가 Mac 화면을 보고 대신 클릭해. 2분은 OpenAI 자체 시험 평균이고, 지금은 Pro·Business Premium부터야.\n\n말로 vs 타자로, 뭐로 시킬래?",
+    "reply_extra": "누가 쓸 수 있는지, 켜는 순서, 화면 권한에서 볼 점은 자료 페이지에 정리해 뒀어요.",
+    "topic_tag": "AI"
+  },
+  "notion": {
+    "title": "2026.12.15 | 말로 Mac을 조작하는 ChatGPT 'Skydive' 출시",
+    "summary_line": "11분 작업이 2분(OpenAI 시험) · 쓸 수 있는 요금제와 켜는 순서·주의점"
+  }
+}

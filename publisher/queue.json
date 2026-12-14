@@ -543,6 +543,31 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg7ZoSBlRcf",
       "threads_reply_id": "18083315606750700",
       "published_at": "2026-12-14T20:58:52+09:00"
+    },
+    {
+      "id": "NB20261215-am",
+      "title": "말로 Mac을 조작하는 ChatGPT 'Skydive' 출시",
+      "slot": "am",
+      "publish_at": "2026-12-15T09:20:52+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-15-am/out/01.png",
+        "content/2026-12-15-am/out/02.png",
+        "content/2026-12-15-am/out/03.png",
+        "content/2026-12-15-am/out/04.png",
+        "content/2026-12-15-am/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-15-am/out/01.png",
+        "content/2026-12-15-am/out/threads_summary.png"
+      ],
+      "caption": "말로 Mac 쓰는 ChatGPT, 11분 일이 2분\n\nOpenAI가 오늘 새벽(한국 시간) ChatGPT Mac 앱에 'Skydive'를 냈습니다. 말하거나 타자를 치면 화면을 보고 대신 클릭·입력합니다.\nOpenAI 자체 시험(OSWorld 2.1)에서 작업당 평균 11분이 약 2분으로 줄었습니다. 지금은 Pro(유럽·영국·스위스 제외)와 Business Premium 좌석부터 순차 적용되고, Plus·무료 일정은 없습니다.\n화면을 보는 권한을 주는 기능입니다. 메시지를 보내기 전이나 민감한 정보가 있을 때는 직접 지켜보세요.\n\n말로 시키고 싶은 일은? ①파일 정리 ②메일 답장\n\n📩 댓글에 '음성' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI #AI뉴스 #ChatGPT #OpenAI #Skydive #nextbite",
+      "threads_text": "11분 걸리던 컴퓨터 일이 2분.\n\nOpenAI가 오늘 새벽 'Skydive'를 냈어. 말로 시키면 ChatGPT가 Mac 화면을 보고 대신 클릭해. 2분은 OpenAI 자체 시험 평균이고, 지금은 Pro·Business Premium부터야.\n\n말로 vs 타자로, 뭐로 시킬래?",
+      "threads_topic": "AI",
+      "threads_reply_intro": "누가 쓸 수 있는지, 켜는 순서, 화면 권한에서 볼 점은 자료 페이지에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43626d354fcd819b8c98fe560c503111",
+      "pickle": null
     }
   ]
 }
