@@ -11,7 +11,10 @@ on:
     # 게시 창 아침 09:10~09:30·저녁 20:30~21:00 KST — 창 안 10분마다 + 늦게 뜰 때를 위한 뒤 2~3시간.
     - cron: "7,17,27,37,47,57 0 * * *"    # 09:07 ~ 09:57 KST (아침 편)
     - cron: "17,47 1-2 * * *"             # 10:17 ~ 11:47 KST (아침 편 늦은 재시도)
-    - cron: "23 5,8 * * *"                # 14:23·17:23 KST (낮 점검 — 올릴 것 없으면 몇 초)
+    - cron: "23 5,8 * * *"                # 14:23·17:23 KST (낮 점검 — 게시 시각이 4시간 30분 안이면 기다렸다 올림)
+    # 2026-12-14: 게시 창 안 예약이 통째로 빠져 12/12 저녁 편이 173분, 12/13 저녁 편이 81분 늦었다 → 창 전에 떠서 기다리는 예약을 더 둔다.
+    - cron: "37 22,23 * * *"              # 07:37·08:37 KST (아침 편 대기)
+    - cron: "17,47 10 * * *"              # 19:17·19:47 KST (저녁 편 대기)
     - cron: "27,37,47,57 11 * * *"        # 20:27 ~ 20:57 KST (저녁 편)
     - cron: "7,17,27,37,47,57 12 * * *"   # 21:07 ~ 21:57 KST (저녁 편)
     - cron: "17,47 13-14 * * *"           # 22:17 ~ 23:47 KST (저녁 편 늦은 재시도)
@@ -35,7 +38,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 300   # wait 모드는 최대 4.5시간 기다림
+    timeout-minutes: 340   # 대기(최대 4.5시간)를 두 번까지 함
     env:
       IG_TOKEN_NEXTBITE: ${{ secrets.IG_TOKEN_NEXTBITE }}
       THREADS_TOKEN_NEXTBITE: ${{ secrets.THREADS_TOKEN_NEXTBITE }}
@@ -57,7 +60,9 @@ jobs:
             check) python publisher/publish.py --check ;;
             item)  python publisher/publish.py --item "$ITEM_ID" ;;
             wait)  python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py ;;
-            *)     python publisher/publish.py ;;
+            # 예약이 늦거나 빠져도 제시간에 나가게: 게시 시각(빈 칸은 비상 재고 시각)까지 기다린 뒤 최신 대기열로 올린다.
+            # 두 번 기다리는 이유 — 첫 대기 중에 제작된 편의 게시 시각이 더 뒤일 수 있다.
+            *)     python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py --wait-only && git pull -q --rebase && python publisher/publish.py ;;
           esac
       - name: 게시 기록 저장
         if: always() && env.MODE != 'check'

@@ -185,6 +185,13 @@ def slide_hook(deck, s, n, total):
         d.rounded_rectangle([PAD, y, PAD + tw + 48, y + 66], radius=33, fill=C["accent"])
         d.text((PAD + 24, y + 10), s["kicker"], font=f, fill=C["bg"])
         y += 120
+    if s.get("big"):  # 표지 큰 숫자(2026-12-14 지시서 v1: 한 편 = 한 소식)
+        y = draw_text(d, (PAD, y + 40), s["big"], 220, 900, color=C["accent"], max_lines=1,
+                      label="1장 큰 숫자", line_gap=1.34)
+        if s.get("big_caption"):
+            y = draw_text(d, (PAD, y), s["big_caption"], 36, 500, color=C["muted"], max_lines=2,
+                          label="1장 숫자 설명")
+        y += 60
     y = draw_text(d, (PAD, y), s["title"], 92, 900, max_lines=5, label="1장 제목", line_gap=1.22)
     if s.get("sub"):
         y = draw_text(d, (PAD, y + 40), s["sub"], 40, 500, color=C["muted"], max_lines=3, label="1장 부제")
