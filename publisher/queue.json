@@ -550,7 +550,7 @@
       "slot": "am",
       "publish_at": "2026-12-15T09:20:52+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-15-am/out/01.png",
         "content/2026-12-15-am/out/02.png",
@@ -567,7 +567,13 @@
       "threads_topic": "AI",
       "threads_reply_intro": "누가 쓸 수 있는지, 켜는 순서, 화면 권한에서 볼 점은 자료 페이지에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43626d354fcd819b8c98fe560c503111",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18123009614277661",
+      "ig_permalink": "https://www.instagram.com/p/Dg8ur58lwb6/",
+      "threads_id": "17981801492931008",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg8uwGDGXMF",
+      "threads_reply_id": "18078871283595907",
+      "published_at": "2026-12-15T09:22:43+09:00"
     }
   ]
 }
