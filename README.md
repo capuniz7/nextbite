@@ -1,15 +1,15 @@
 # Nextbite 자동 운영 (@nextbite.kr)
 
-최신 AI 뉴스를 가장 빠르게 — 인스타그램·쓰레드 카드뉴스 자동 게시 도구(하루 2편).
+어제오늘 나온 AI 소식을 한국 기준으로 — 인스타그램·쓰레드 카드뉴스 게시 도구(하루 1건, 아침 9시, 운영자 승인 후 게시).
 이 저장소는 카드 이미지를 공개 주소로 넘기기 위해 공개되어 있다. 토큰은 GitHub Secrets에만 있다.
 
 ## 하루 흐름
 | 시각 | 누가 | 무엇 |
 |---|---|---|
-| 이틀마다 10시대 | 로컬 기획 작업 | 다음 2일 × 하루 2편 = 4칸(형식·독자 고민)만 노션 보드에 |
-| 저녁 편 당일 13시대 · 아침 편 전날 17시대 | 로컬 제작 작업(편마다 1번) | 최근 24시간 AI 소식으로 주제 확정 → 노션 가이드 페이지 → deck.json → 카드 렌더·검사 → 대기열 → push |
-| 08:40~09:30 / 20:40~21:30 무작위 | GitHub Actions `publish.yml`(30분마다 확인) | 인스타 캐러셀 5장·쓰레드(표지·요약 2장 + 훅)를 따로 시도 → 쓰레드 첫 답글(인스타·노션 링크). 칸이 비면 창 시작 20분 뒤 비상 재고(`content/_stock-NN`, status stock)로 대체. 3시간 넘게 못 올리면 missed |
-| 하루 3회 이상 불규칙 | 모바일 비서(사람 확인) | 댓글·DM 자료 링크·쓰레드 답글 / 광고·협찬·항의는 답하지 않고 보고 |
+| 게시 당일 아침(05:00~09:05) | 제작 작업 | 어제~오늘 AI 소식으로 초안(deck.json·카드 렌더·검사) → 운영자에게 제출. 대기열에는 승인 전 상태로만(`queue_add.py`, `--approve` 금지) |
+| 승인 즉시 | 운영자 채팅 승인 → `tools/approve.py ID --note …` → push | 승인 지문(문구·이미지) 기록. 승인 뒤 바뀐 편은 게시되지 않음(재승인 필요) |
+| 09:03~09:18 무작위 | GitHub Actions `publish.yml` | 승인된 편만 인스타 캐러셀 5장·쓰레드(표지·요약 2장 + 본문) → 쓰레드 첫 답글(노션 자료 링크). 비상 재고도 승인된 것만. 3시간 넘게 못 올리면 missed |
+| 하루 3회 이상 불규칙 | 모바일 비서(사람 확인) | 댓글 키워드 '가이드' → DM 자료 링크·쓰레드 답글 / 광고·협찬·항의는 답하지 않고 보고 |
 | 매주 월·목 12:40 | 이 PC Windows 작업 「Nextbite 토큰 연장」 → `tools/token_sync.py --refresh` | 인스타·쓰레드 60일 토큰 연장 → `.env`·GitHub Secrets 갱신(gh 대신 git 자격 증명 capuniz7). 결과 `logs/token-sync.log` |
 
 ## 폴더
@@ -24,7 +24,7 @@ publisher/publish.py       게시 (--check / --dry-run / --wait / --item)
 publisher/engage.py        댓글·DM 받기(sync)·보내기(send)
 publisher/queue.json       게시 대기열 (단계별 결과 기록 → 실패해도 남은 단계만 재시도)
 history/topics.json        다룬 주제(30일 중복 금지)
-content/YYYY-MM-DD-am|pm/  deck.json(slot: am|pm) + out/*.png  (_sample_1202 = 디자인 확인용)
+content/YYYY-MM-DD-am/  deck.json(slot: am) + out/*.png  (_sample_1202 = 디자인 확인용)
 ```
 로컬 전용(커밋하지 않음): `.env`, `brand.private.json`(금지어), `prompts/`, `engage/`, `reports/`.
 

@@ -1,6 +1,7 @@
 """Nextbite 자동 게시: 인스타 캐러셀 → 쓰레드 글(이미지 2장) → 쓰레드 첫 답글(인스타·노션 링크).
 
-queue.json에서 승인됐고 게시 시각이 지난 항목 하나를 올린다(하루 2편: 아침 am · 저녁 pm, 실행 1회에 1편).
+queue.json에서 운영자가 승인했고(tools/approve.py, 승인 뒤 바뀌지 않음) 게시 시각이 지난 항목 하나를 올린다.
+2026-12-15 사용자 제작 기준: 하루 1건 아침 9시, 승인 전에는 게시·답글 자동 실행 금지.
 단계별로 결과를 queue.json에 적어 두므로, 중간에 실패해도 다음 실행은 남은 단계만 한다.
 
 안정화(2026-12-07, 다른 채널 게시기와 같은 방식):
@@ -80,6 +81,35 @@ def log(event, **detail):
     row = {"ts": now().isoformat(timespec="seconds"), "event": event, **detail}
     with (LOGS / f"runs-{now():%Y-%m}.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def content_hash(item):
+    """승인한 그대로인지 보는 지문: 캡션·쓰레드 글·첫 답글·자료 링크·이미지 파일 내용.
+    2026-12-15 사용자: 승인된 문구·이미지는 임의 변경 금지, 수정하면 재승인."""
+    import hashlib
+    h = hashlib.sha256()
+    for k in ("caption", "threads_text", "threads_reply_intro", "notion_url"):
+        h.update(f"{k}\0{item.get(k) or ''}\0".encode("utf-8"))
+    for rel in list(item.get("files") or []) + list(item.get("threads_files") or []):
+        h.update(rel.encode("utf-8") + b"\0")
+        p = ROOT / rel
+        h.update(p.read_bytes() if p.exists() else b"<missing>")
+    return h.hexdigest()
+
+
+def approval_ok(item):
+    """운영자 승인(tools/approve.py)이 있고, 승인 뒤 문구·이미지가 바뀌지 않았는지."""
+    if not item.get("approved"):
+        return False
+    if not item.get("approved_hash"):
+        return False   # 2026-12-15 이후 승인 지문 없는 편은 게시하지 않음(운영자 승인 전)
+    if item["approved_hash"] != content_hash(item):
+        if item.get("last_error") != "승인 뒤 문구·이미지가 바뀜 — 재승인 필요":
+            item["last_error"] = "승인 뒤 문구·이미지가 바뀜 — 재승인 필요"
+            log("approval_mismatch", id=item["id"])
+            print(f"[보류] {item['id']} 승인 뒤 문구·이미지가 바뀌어 올리지 않습니다(재승인 필요)")
+        return False
+    return True
 
 
 def load_queue():
@@ -400,13 +430,13 @@ def fill_from_stock(q, dry):
         key = f"{t:%Y-%m-%d}-{slot}"
         if any(slot_key(i) == key for i in q["items"]):
             return None  # 제작된 편(또는 수동 처리 중인 편)이 있으면 손대지 않음
-        stock = [i for i in q["items"] if i.get("status") == "stock"]
+        stock = [i for i in q["items"] if i.get("status") == "stock" and approval_ok(i)]
         if not stock:
             log("stock_empty", slot=key)
-            print(f"[경고] {key} 칸이 비었는데 비상 재고가 없습니다")
+            print(f"[경고] {key} 칸이 비었는데 승인된 비상 재고가 없습니다")
             return None
         it = stock[0]
-        it.update(status="pending", approved=True, slot_key=key, slot=slot, stock_used=True,
+        it.update(status="pending", slot_key=key, slot=slot, stock_used=True,
                   publish_at=t.replace(microsecond=0).isoformat())
         log("stock_used", id=it["id"], slot=key)
         print(f"{key} 칸이 비어 비상 재고 {it['id']}로 채웁니다")
@@ -420,7 +450,7 @@ def due_items(q):
     t = now()
     out = []
     for it in q["items"]:
-        if it.get("status") not in ("pending", "partial") or not it.get("approved"):
+        if it.get("status") not in ("pending", "partial") or not approval_ok(it):
             continue
         at = datetime.fromisoformat(it["publish_at"])
         if at <= t:
@@ -445,7 +475,7 @@ def sleep_until_next(q):
     t = now()
     today = f"{t:%Y-%m-%d}"
     targets = [datetime.fromisoformat(i["publish_at"]) for i in q["items"]
-               if i.get("status") == "pending" and i.get("approved")
+               if i.get("status") == "pending" and approval_ok(i)
                and i.get("publish_at", "")[:10] == today]
     for slot, (lo, _hi) in SLOTS.items():
         key = f"{today}-{slot}"
@@ -501,14 +531,14 @@ def main():
         return
     if a.item:
         items = [i for i in q["items"] if i["id"] == a.item]
-        if not items or not items[0].get("approved"):
-            sys.exit(f"[중단] {a.item} 항목이 없거나 승인 전입니다")
+        if not items or not approval_ok(items[0]):
+            sys.exit(f"[중단] {a.item} 항목이 없거나 운영자 승인 전(또는 승인 뒤 바뀜)입니다")
     else:
         if a.wait and not due_items(q):
             # 지금 올릴 것이 없을 때만, 오늘 아직 오지 않은 가장 이른 시각까지 기다린다
             # (실패로 남은 지난 항목 때문에 안 기다리고 끝나서 저녁 편을 놓치는 일 방지)
             later = [datetime.fromisoformat(i["publish_at"]) for i in q["items"]
-                     if i.get("status") == "pending" and i.get("approved")
+                     if i.get("status") == "pending" and approval_ok(i)
                      and i["publish_at"][:10] == now().strftime("%Y-%m-%d")
                      and datetime.fromisoformat(i["publish_at"]) > now()]
             if later:

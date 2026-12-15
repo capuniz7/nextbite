@@ -1,19 +1,21 @@
-"""deck.json 한 편을 검사하고 게시 대기열(publisher/queue.json)에 넣는다.
+"""deck.json 한 편을 검사하고 게시 대기열(publisher/queue.json)에 승인 전 상태로 넣는다.
 
-- 카드 5장 + 쓰레드 이미지 2장(표지=01.png, 요약=threads_summary.png)이 있는지
-- 금지어(회사 브랜드) 없는지, 쓰레드 본문에 링크 없는지, 해시태그 수
-- 최근 30일 주제와 겹치지 않는지(history/topics.json)
-- 게시 시각을 deck의 slot 창(brand.json publish_windows_kst, 2026-12-07부터 am 08:40~09:30 / pm 20:40~21:30) 안에서 무작위로 정함
-- 대기열 ID: NB{날짜}-{slot}  (예: NB20261204-am). 그 칸이 이미 차 있으면(비상 재고로 채운 경우 포함) 넣지 않음
-- --stock: 비상 재고로 넣기(ID NBSTOCK-NN, status stock, 게시 시각 없음). 빈 칸이 생기면 publish.py가 그 칸으로 돌림
+2026-12-15 사용자 제작 기준(노션 운영실 「제작 기준」):
+- 하루 1건, 아침 9시(brand.json publish_windows_kst 창 안 무작위). 저녁 편 없음
+- 카드 5장: 1 후킹(결론+숫자) / 2 메인 사실관계(news) / 3 달라지는 점(point) / 4 주의점·제한(point) / 5 보조 소식+CTA(cta, side)
+  저장형(주 2회, deck format "save")은 hook / 3장 / cta
+- CTA 1개, 댓글 키워드 '가이드' 고정. 캡션: 첫 줄 결론 / ①②③ 소식별 + 출처 / CTA / 해시태그 6~8개 / 팔로우 1줄
+- 쓰레드: 캡션 복사 금지, 첫 줄 검색 키워드, 4~6문단, CTA 없음
+- 승인 흐름: 여기서는 승인하지 않는다. 운영자가 채팅에서 승인하면 tools/approve.py 가 승인하고,
+  publish.py는 승인 뒤 바뀐 편(문구·이미지)을 올리지 않는다
+
+그 밖의 검사: 카드 이미지, 금지어, 쓰레드 본문 링크·500자, 최근 30일 주제 중복, 게시 당일 아침에만 등록
 
 사용법
-  python tools/queue_add.py content/2026-12-04-am/deck.json --notion-url https://app.notion.com/p/...
-  python tools/queue_add.py content/2026-12-04-pm/deck.json --notion-url ... --approve
-  python tools/queue_add.py content/2026-12-04-am/deck.json --check-only
-  python tools/queue_add.py content/_stock-01/deck.json --notion-url ... --stock
+  python tools/queue_add.py content/2026-12-16-am/deck.json --check-only
+  python tools/queue_add.py content/2026-12-16-am/deck.json --notion-url https://app.notion.com/p/...
+  python tools/queue_add.py content/_stock-04/deck.json --notion-url ... --stock
 """
-
 import argparse
 import json
 import random
@@ -33,20 +35,19 @@ QUEUE = ROOT / "publisher" / "queue.json"
 HISTORY = ROOT / "history" / "topics.json"
 
 
+CTA = BRAND["cta"]          # 2026-12-15 제작 기준: CTA 1개('가이드' 고정) + 팔로우 유도는 캡션 마지막 1줄
+FIXED_TAGS = BRAND["hashtags_base"]
+MARKS = "①②③④⑤"
+
+
 def build_caption(deck):
+    """첫 줄 = 1장 결론 / 소식별 ①②③(각 2~3줄 + 출처) / CTA 1줄 / 해시태그 / 팔로우 1줄(마지막)."""
     c = deck["caption"]
-    tags = c.get("hashtags") or BRAND["hashtags_base"]
-    kw = deck.get("comment_keyword")
-    if c.get("cta"):  # deck에서 직접 정한 안내 문구가 있으면 그대로
-        cta = list(c["cta"])
-    elif kw:  # 댓글 키워드 → DM 자료 발송(피클 응대) + 팔로우 유도
-        cta = [f"📩 댓글에 '{kw}' 남겨 주시면 실전 가이드를 DM으로 보내드려요",
-               "📌 저장해 두고 필요할 때 꺼내 보세요",
-               "📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)",
-               f"👉 {BRAND['handle']} 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스"]
-    else:
-        cta = ["📌 저장해 두고 필요할 때 꺼내 보세요", "📒 가입 방법·주의점 전체는 프로필 링크 자료실"]
-    parts = [c["hook"], "", *c["summary"], "", c["question"], "", *cta, "", " ".join(tags)]
+    tags = c.get("hashtags") or FIXED_TAGS
+    body = []
+    for i, it in enumerate(c["items"]):
+        body += [f"{MARKS[i]} {it['text'].strip()}", f"(출처: {it['source']})", ""]
+    parts = [c["hook"], "", *body, CTA["caption_line"], "", " ".join(tags), "", CTA["follow_line"]]
     return "\n".join(parts)
 
 
@@ -59,6 +60,60 @@ def public_notion_url(url):
 
 def all_text(deck):
     return json.dumps(deck, ensure_ascii=False)
+
+
+def spec_errors(deck):
+    """2026-12-15 사용자 제작 기준(노션 운영실 「제작 기준」) 검사. 통과 못 하면 대기열에 넣지 않는다."""
+    e = []
+    kw = CTA["keyword"]
+    if deck.get("comment_keyword", kw) != kw:
+        e.append(f"댓글 키워드는 '{kw}' 고정입니다(지금 '{deck.get('comment_keyword')}')")
+    deck["comment_keyword"] = kw
+    slides = deck["slides"]
+    kinds = [s["type"] for s in slides]
+    if deck.get("format", "news") == "save":   # 저장형(주 2회): 출시 일정표·가격 비교표·도구 모음·체크리스트
+        ok = len(kinds) == 5 and kinds[0] == "hook" and kinds[4] == "cta" and all(
+            k in ("point", "prompt", "news") for k in kinds[1:4])
+        shape = "hook / (point·prompt·news)×3 / cta"
+    else:   # 뉴스형: 1 후킹 · 2 메인 사실관계 · 3 달라지는 점 · 4 주의점·제한 · 5 보조 소식 + CTA
+        ok = kinds == ["hook", "news", "point", "point", "cta"]
+        shape = "hook / news(사실관계) / point(달라지는 점) / point(주의점) / cta(보조 소식+CTA)"
+        if ok and not slides[4].get("side"):
+            e.append("5장에 보조 소식 1건(side: label·title·body·source)이 있어야 합니다")
+    if not ok:
+        e.append(f"장 구성이 기준과 다릅니다: {shape} (지금 {' / '.join(kinds)})")
+    for n, s in enumerate(slides, 1):
+        if n > 1 and "\n" in s.get("title", ""):
+            e.append(f"{n}장 제목은 1줄입니다(줄바꿈 없이)")
+        if len(s.get("bullets", [])) > 3:
+            e.append(f"{n}장 본문은 최대 3줄입니다")
+        for k in ("vote", "vote_ask", "actions", "why"):
+            if k in s:
+                e.append(f"{n}장 '{k}'는 쓰지 않습니다(투표 금지·CTA는 1개·긴 설명은 캡션으로)")
+    c = deck["caption"]
+    if c.get("question") or c.get("cta"):
+        e.append("캡션에 질문·별도 안내 문구를 넣지 않습니다(CTA는 '가이드' 1개, 자동으로 붙음)")
+    items = c.get("items") or []
+    if not 1 <= len(items) <= 3 or any(not it.get("text") or not it.get("source") for it in items):
+        e.append("캡션 items는 소식별 1~3개, 각각 text(2~3줄)와 source(매체명)가 있어야 합니다")
+    tags = c.get("hashtags") or []
+    if not 6 <= len(tags) <= 8 or any(t not in tags for t in FIXED_TAGS):
+        e.append(f"해시태그는 6~8개, {' '.join(FIXED_TAGS)} 고정 + 고유명사 태그(지금 {len(tags)}개)")
+    th = deck["threads"]
+    text = th["hook"]
+    first = text.strip().split("\n", 1)[0]
+    if not th.get("keyword") or th["keyword"] not in first:
+        e.append("쓰레드 첫 줄에 검색 키워드(서비스명·제품명, threads.keyword)를 넣어야 합니다")
+    paras = [p for p in text.split("\n\n") if p.strip()]
+    if not 4 <= len(paras) <= 6:
+        e.append(f"쓰레드는 4~6문단입니다(지금 {len(paras)}문단, 빈 줄로 구분)")
+    if any(w in text for w in ("댓글에", "팔로우", "DM")):
+        e.append("쓰레드에는 CTA(댓글·DM·팔로우 유도)를 넣지 않습니다")
+    for it in items:
+        if it["text"].strip()[:30] in text:
+            e.append("쓰레드는 캡션을 복사하지 말고 다시 씁니다")
+            break
+    return e
 
 
 def check(deck, deck_dir):
@@ -78,15 +133,11 @@ def check(deck, deck_dir):
         errors.append("쓰레드 본문에 링크가 있습니다(링크는 첫 답글에만)")
     if len(hook) > 500:
         errors.append(f"쓰레드 본문 {len(hook)}자 (500자 이하)")
-    tags = deck["caption"].get("hashtags", [])
-    if not 3 <= len(tags) <= 10:
-        notes.append(f"해시태그 {len(tags)}개 (권장 5~8개)")
-    cap = build_caption(deck)
-    if len(cap) > 2200:
-        errors.append(f"인스타 캡션 {len(cap)}자 (2,200자 이하)")
-    kinds = [s["type"] for s in deck["slides"]]
-    if len(kinds) != 5 or kinds[0] != "hook" or kinds[4] != "cta" or any(k not in ("point", "prompt", "news") for k in kinds[1:4]):
-        errors.append("장 구성은 hook / (point·prompt·news)×3 / cta 이어야 합니다")
+    errors += spec_errors(deck)
+    if not errors:
+        cap = build_caption(deck)
+        if len(cap) > 2200:
+            errors.append(f"인스타 캡션 {len(cap)}자 (2,200자 이하)")
     # 주제 중복
     hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
     since = (date.fromisoformat(deck["date"]) - timedelta(days=30)).isoformat()
@@ -117,7 +168,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("deck")
     ap.add_argument("--notion-url")
-    ap.add_argument("--approve", action="store_true", help="자체 검사 통과 시 바로 승인")
+    ap.add_argument("--approve", action="store_true", help="(쓰지 않음 — 2026-12-15부터 운영자 승인은 tools/approve.py)")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--stock", action="store_true", help="비상 재고로 넣기(빈 칸이 생기면 자동으로 씀)")
     ap.add_argument("--force-time", action="store_true", help="사용자가 직접 지시한 즉시 교체에만: 제작 시간 제한 무시")
@@ -136,6 +187,10 @@ def main():
     print("검사 통과")
     if a.check_only:
         return
+    if a.approve:
+        # 2026-12-15 사용자: 초안 제출 → 운영자 승인 → 게시. 제작 작업은 스스로 승인하지 않는다.
+        sys.exit("[중단] --approve 는 쓰지 않습니다. 승인 없이 넣은 뒤, 운영자가 채팅에서 승인하면 "
+                 "tools/approve.py 로 승인합니다(노션 운영실 「제작 기준」).")
     if not a.notion_url:
         sys.exit("[중단] --notion-url 이 필요합니다(노션 가이드 페이지를 먼저 만드세요)")
 
@@ -166,7 +221,7 @@ def main():
         "title": deck["title"],
         "slot": slot,
         "publish_at": None if a.stock else random_time(deck["date"], slot),
-        "approved": bool(a.approve) or a.stock,
+        "approved": False,   # 운영자 승인 전(tools/approve.py). 비상 재고도 승인된 것만 쓴다
         "status": "stock" if a.stock else "pending",
         "files": [rel(f) for f in files],
         "threads_files": [rel(f) for f in tfiles],
@@ -187,7 +242,7 @@ def main():
     if a.stock:
         print(f"비상 재고 추가: {item_id} (빈 칸이 생기면 자동 사용)")
     else:
-        print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 {'예' if a.approve else '아니오'}")
+        print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 전(운영자 승인 뒤 tools/approve.py)")
 
 
 if __name__ == "__main__":

@@ -224,14 +224,19 @@ def slide_point(deck, s, n, total):
             y = draw_text(d, (PAD, y), s["big_caption"], 36, 500, color=C["muted"], max_lines=2,
                           label=f"{n}장 숫자 설명")
         y += 44
-    y = draw_text(d, (PAD, y), s["title"], 62, 800, max_lines=3, label=f"{n}장 제목", line_gap=1.25)
+    one = "\n" not in s["title"]   # 2026-12-15 제작 기준: 제목 1줄 + 본문(번호 목록) 최대 3줄
+    y = draw_text(d, (PAD, y), s["title"], 62, 800, max_lines=1 if one else 3, label=f"{n}장 제목",
+                  line_gap=1.25)
     y += 36
     d.line([(PAD, y), (PAD + 80, y)], fill=C["accent"], width=6)
     y += 44
-    for i, b in enumerate(s.get("bullets", [])[:3], 1):
-        d.ellipse([PAD, y + 20, PAD + 14, y + 34], fill=C["accent"])
-        y = draw_text(d, (PAD + 40, y), b, 40, 500, max_w=W - 2 * PAD - 40, max_lines=3,
-                      label=f"{n}장 항목 {i}", line_gap=1.4) + 22
+    if one:
+        y = numbered(d, y, s.get("bullets", []), 40, n, "본문")
+    else:
+        for i, b in enumerate(s.get("bullets", [])[:3], 1):
+            d.ellipse([PAD, y + 20, PAD + 14, y + 34], fill=C["accent"])
+            y = draw_text(d, (PAD + 40, y), b, 40, 500, max_w=W - 2 * PAD - 40, max_lines=3,
+                          label=f"{n}장 항목 {i}", line_gap=1.4) + 22
     check_bottom(y - 22, H - 150, f"{n}장")
     footer(d, deck, f"출처: {s['source']}" if s.get("source") else None)
     return img
@@ -246,7 +251,9 @@ def slide_news(deck, s, n, total):
     if label:
         d.text((PAD, y), label, font=font(34, 700), fill=C["accent"])
         y += 64
-    y = draw_text(d, (PAD, y), s["title"], 64, 800, max_lines=3, label=f"{n}장 제목", line_gap=1.24)
+    one = "\n" not in s["title"]
+    y = draw_text(d, (PAD, y), s["title"], 64, 800, max_lines=1 if one else 3, label=f"{n}장 제목",
+                  line_gap=1.24)
     if s.get("source"):
         y = draw_text(d, (PAD, y + 14), s["source"], 28, 500, color=C["muted"], max_lines=1,
                       label=f"{n}장 출처줄")
@@ -260,10 +267,13 @@ def slide_news(deck, s, n, total):
             y = draw_text(d, (PAD, y + 6), s["stat_caption"], 32, 500, color=C["muted"], max_lines=2,
                           label=f"{n}장 숫자 설명")
         y += 26
-    for i, b in enumerate(s.get("bullets", [])[:3], 1):
-        d.ellipse([PAD, y + 20, PAD + 13, y + 33], fill=C["accent"])
-        y = draw_text(d, (PAD + 40, y), b, 36, 500, max_w=W - 2 * PAD - 40, max_lines=2,
-                      label=f"{n}장 항목 {i}", line_gap=1.4) + 18
+    if one:
+        y = numbered(d, y, s.get("bullets", []), 36, n, "본문") - 4
+    else:
+        for i, b in enumerate(s.get("bullets", [])[:3], 1):
+            d.ellipse([PAD, y + 20, PAD + 13, y + 33], fill=C["accent"])
+            y = draw_text(d, (PAD + 40, y), b, 36, 500, max_w=W - 2 * PAD - 40, max_lines=2,
+                          label=f"{n}장 항목 {i}", line_gap=1.4) + 18
     bottom = H - 148
     if s.get("why"):
         inner_w = W - 2 * PAD - 72
@@ -316,7 +326,46 @@ def slide_prompt(deck, s, n, total):
     return img
 
 
+def numbered(d, y, items, size, n, label):
+    """라임 번호 목록(2026-12-15 제작 기준). 본문은 항목당 1줄, 최대 3줄."""
+    for i, b in enumerate(items[:3], 1):
+        d.text((PAD, y), str(i), font=font(size + 4, 900), fill=C["accent"])
+        y = draw_text(d, (PAD + 56, y), b, size, 500, max_w=W - 2 * PAD - 56, max_lines=1,
+                      label=f"{n}장 {label} {i}", line_gap=1.4) + 22
+    return y
+
+
+def slide_cta_side(deck, s, n, total):
+    """5장(2026-12-15 제작 기준): 보조 소식 1건 + CTA 1개('가이드' 고정)."""
+    img, d = canvas()
+    header(d, deck, n, total)
+    side = s["side"]
+    y = 196
+    f = font(32, 700)
+    tag = side.get("label", "함께 볼 소식")
+    d.rounded_rectangle([PAD, y, PAD + f.getlength(tag) + 44, y + 58], radius=29, fill=C["accent"])
+    d.text((PAD + 22, y + 9), tag, font=f, fill=C["bg"])
+    y += 100
+    y = draw_text(d, (PAD, y), side["title"], 60, 800, max_lines=1, label=f"{n}장 보조 소식 제목")
+    y += 18
+    y = draw_text(d, (PAD, y), side["body"], 38, 500, color=C["text"], max_lines=3,
+                  label=f"{n}장 보조 소식 본문", line_gap=1.42)
+    if side.get("source"):
+        y = draw_text(d, (PAD, y + 10), f"출처: {side['source']}", 28, 500, color=C["muted"], max_lines=1,
+                      label=f"{n}장 보조 소식 출처")
+    check_bottom(y, 860, f"{n}장 보조 소식")
+    top, bottom = 900, H - 160
+    d.rounded_rectangle([PAD, top, W - PAD, bottom], radius=28, fill=C["bg2"], outline=C["accent"], width=3)
+    draw_text(d, (PAD + 48, top + 56), BRAND["cta"]["card_line"].replace(f"'{BRAND['cta']['keyword']}'",
+              f"**'{BRAND['cta']['keyword']}'**"), 46, 800, max_w=W - 2 * PAD - 96, max_lines=2,
+              label=f"{n}장 CTA", line_gap=1.3)
+    footer(d, deck)
+    return img
+
+
 def slide_cta(deck, s, n, total):
+    if s.get("side"):
+        return slide_cta_side(deck, s, n, total)
     img, d = canvas()
     header(d, deck, n, total)
     y = 200
