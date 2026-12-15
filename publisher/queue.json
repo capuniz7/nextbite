@@ -581,7 +581,7 @@
       "slot": "pm",
       "publish_at": "2026-12-15T20:34:47+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "partial",
       "files": [
         "content/2026-12-15-pm/out/01.png",
         "content/2026-12-15-pm/out/02.png",
@@ -598,7 +598,12 @@
       "threads_topic": "AI",
       "threads_reply_intro": "세 서비스 접속 방법과 무료 범위는 노션 자료실에 정리해 뒀어요.",
       "notion_url": "https://jumbled-forsythia-1b5.notion.site/43726d354fcd81b19d79c7af71336f6a",
-      "pickle": null
+      "pickle": null,
+      "ig_media_id": "18205294066385003",
+      "ig_permalink": "https://www.instagram.com/p/Dg98r_kFydw/",
+      "threads_id": "18101738378244522",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg98vWNFGrT",
+      "last_error": "step_threads_reply: API 오류 400 me/threads_publish (code -1): The post you're trying to publish has an invalid link attachment."
     }
   ]
 }
