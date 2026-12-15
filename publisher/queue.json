@@ -574,6 +574,31 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg8uwGDGXMF",
       "threads_reply_id": "18078871283595907",
       "published_at": "2026-12-15T09:22:43+09:00"
+    },
+    {
+      "id": "NB20261215-pm",
+      "title": "모두의 AI 오늘 출시 — 에이닷올·톡톡박사·이음큐브, 무료로 전화·카톡·TV에서",
+      "slot": "pm",
+      "publish_at": "2026-12-15T20:34:47+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-15-pm/out/01.png",
+        "content/2026-12-15-pm/out/02.png",
+        "content/2026-12-15-pm/out/03.png",
+        "content/2026-12-15-pm/out/04.png",
+        "content/2026-12-15-pm/out/05.png"
+      ],
+      "threads_files": [
+        "content/2026-12-15-pm/out/01.png",
+        "content/2026-12-15-pm/out/threads_summary.png"
+      ],
+      "caption": "2,500억 들인 무료 AI 비서, 오늘 출시\n\n오늘 오전 10시 정부 지원 '모두의 AI'가 정식 출시됐습니다. SKT 에이닷올, 카카오 톡톡박사, KT 이음큐브 3종입니다.\n범용 챗봇과 공공서비스는 이용량 제한 없이 무료가 원칙이고, 정부는 2030년까지 지원 구조 유지를 협의했다고 합니다. 민간 특화 서비스는 초기 대부분 무료이며 이후 점진적 유료화 가능성이 있습니다. 2027년 사업 예산은 2,500억 원입니다.\n앱 없이도 쓸 수 있습니다. 에이닷올은 전화·문자(1532-1000), 톡톡박사는 카카오톡, 이음큐브는 100번 전화·지니TV·다음에서 이용합니다. 성능 수치는 각 기업 자체 평가 기준입니다.\n\n셋 중 가장 먼저 써 볼 건? ①에이닷올 ②톡톡박사 ③이음큐브\n\n📩 댓글에 '모두AI' 남겨 주시면 실전 가이드를 DM으로 보내드려요\n📌 저장해 두고 필요할 때 꺼내 보세요\n📒 지난 AI 뉴스·다가오는 일정은 프로필 링크(노션 자료실)\n👉 @nextbite.kr 팔로우하면 매일 아침·밤 9시 최신 AI 뉴스\n\n#AI #AI뉴스 #모두의AI #에이닷올 #톡톡박사 #이음큐브 #nextbite",
+      "threads_text": "2,500억짜리 무료 AI 비서가 오늘 오전 10시에 열렸어.\n\n정부 지원 '모두의 AI' 3종이야. SKT 에이닷올은 앱 없이 전화·문자(1532-1000), 카카오 톡톡박사는 카톡 안에서 KTX 조회·예매, KT 이음큐브는 100번 전화·지니TV로 쓰면 돼.\n\n챗봇·공공서비스는 이용량 제한 없이 무료가 원칙이고, 민간 특화 서비스는 나중에 유료가 될 수 있대. 성능 수치는 각 기업 자체 평가 기준이고.\n\n셋 중 하나만 써 본다면 카톡이야, 전화야?",
+      "threads_topic": "AI",
+      "threads_reply_intro": "세 서비스 접속 방법과 무료 범위는 노션 자료실에 정리해 뒀어요.",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43726d354fcd81b19d79c7af71336f6a",
+      "pickle": null
     }
   ]
 }
