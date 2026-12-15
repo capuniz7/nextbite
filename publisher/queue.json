@@ -581,7 +581,7 @@
       "slot": "pm",
       "publish_at": "2026-12-15T20:34:47+09:00",
       "approved": true,
-      "status": "partial",
+      "status": "published",
       "files": [
         "content/2026-12-15-pm/out/01.png",
         "content/2026-12-15-pm/out/02.png",
@@ -603,7 +603,8 @@
       "ig_permalink": "https://www.instagram.com/p/Dg98r_kFydw/",
       "threads_id": "18101738378244522",
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/Dg98vWNFGrT",
-      "last_error": "step_threads_reply: API 오류 400 me/threads_publish (code -1): The post you're trying to publish has an invalid link attachment."
+      "threads_reply_id": "18086130152358316",
+      "published_at": "2026-12-15T20:44:28+09:00"
     }
   ]
 }
