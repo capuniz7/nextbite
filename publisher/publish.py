@@ -1,6 +1,6 @@
 """Nextbite 자동 게시: 인스타 캐러셀 → 쓰레드 글(이미지 2장) → 쓰레드 첫 답글(인스타·노션 링크).
 
-queue.json에서 운영자가 승인했고(tools/approve.py, 승인 뒤 바뀌지 않음) 게시 시각이 지난 항목 하나를 올린다.
+queue.json에서 승인됐고(tools/approve.py — 2026-12-16부터 제작 작업이 자체 점검 뒤 승인, 승인 뒤 바뀌지 않음) 게시 시각이 지난 항목 하나를 올린다.
 2026-12-15 사용자 제작 기준: 하루 1건 아침 9시, 승인 전에는 게시·답글 자동 실행 금지.
 단계별로 결과를 queue.json에 적어 두므로, 중간에 실패해도 다음 실행은 남은 단계만 한다.
 
@@ -98,11 +98,11 @@ def content_hash(item):
 
 
 def approval_ok(item):
-    """운영자 승인(tools/approve.py)이 있고, 승인 뒤 문구·이미지가 바뀌지 않았는지."""
+    """승인(tools/approve.py)이 있고, 승인 뒤 문구·이미지가 바뀌지 않았는지."""
     if not item.get("approved"):
         return False
     if not item.get("approved_hash"):
-        return False   # 2026-12-15 이후 승인 지문 없는 편은 게시하지 않음(운영자 승인 전)
+        return False   # 2026-12-15 이후 승인 지문 없는 편은 게시하지 않음(승인 전)
     if item["approved_hash"] != content_hash(item):
         if item.get("last_error") != "승인 뒤 문구·이미지가 바뀜 — 재승인 필요":
             item["last_error"] = "승인 뒤 문구·이미지가 바뀜 — 재승인 필요"
@@ -532,7 +532,7 @@ def main():
     if a.item:
         items = [i for i in q["items"] if i["id"] == a.item]
         if not items or not approval_ok(items[0]):
-            sys.exit(f"[중단] {a.item} 항목이 없거나 운영자 승인 전(또는 승인 뒤 바뀜)입니다")
+            sys.exit(f"[중단] {a.item} 항목이 없거나 승인 전(또는 승인 뒤 바뀜)입니다")
     else:
         if a.wait and not due_items(q):
             # 지금 올릴 것이 없을 때만, 오늘 아직 오지 않은 가장 이른 시각까지 기다린다

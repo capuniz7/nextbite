@@ -427,8 +427,8 @@ def render(deck_path, out_dir=None):
     out = Path(out_dir) if out_dir else deck_path.parent / "out"
     out.mkdir(parents=True, exist_ok=True)
     slides = deck["slides"]
-    if len(slides) != 5:
-        warnings.append(f"장 수 {len(slides)} — 5장이어야 합니다")
+    if not 5 <= len(slides) <= 10:
+        warnings.append(f"장 수 {len(slides)} — 5~10장이어야 합니다(2026-12-16 사용자)")
     files = []
     for i, s in enumerate(slides, 1):
         img = RENDER[s["type"]](deck, s, i, len(slides))

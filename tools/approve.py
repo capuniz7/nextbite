@@ -1,12 +1,14 @@
-"""운영자 승인 기록(2026-12-15 사용자 제작 기준: 초안 제출 → 운영자 승인 → 게시).
+"""승인 기록.
 
-운영자(사용자)가 채팅에서 그 편을 승인한다고 말한 뒤에만 실행한다. 제작 작업이 스스로 실행하지 않는다.
+2026-12-15 사용자 제작 기준은 「초안 제출 → 운영자 승인 → 게시」였다.
+2026-12-16 사용자: 「넥스트바이트는 너가 알아서 승인해서 게시해, 내 승인 필요 없어」
+→ 제작 작업(Claude)이 queue_add 검사와 자체 점검(prompts/produce.md)을 통과한 뒤 스스로 실행한다.
 승인할 때 문구·이미지의 지문(approved_hash)을 남기고, publish.py는 지문이 맞는 편만 올린다.
 승인 뒤 문구·이미지를 고치면 지문이 달라져 게시되지 않으므로 다시 승인받아야 한다.
 
 사용법
   python tools/approve.py                                   승인 기다리는 편 목록
-  python tools/approve.py NB20261216-am --note "12/16 07:40 채팅 승인"   승인
+  python tools/approve.py NB20261216-am --note "자체 승인 12/17 07:30 · 검사 통과·넘침 없음·출처 3"   승인
   python tools/approve.py NB20261216-am --revoke            승인 취소
 승인·취소 뒤 queue.json을 commit·push 해야 게시 작업(GitHub)이 본다.
 """
@@ -29,7 +31,7 @@ KST = timezone(timedelta(hours=9))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("item", nargs="?")
-    ap.add_argument("--note", help="운영자가 승인한 말과 시각(기록용, 필수)")
+    ap.add_argument("--note", help="누가·언제·무엇을 확인하고 승인했는지(기록용, 필수)")
     ap.add_argument("--revoke", action="store_true")
     a = ap.parse_args()
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
@@ -55,7 +57,7 @@ def main():
         print(f"{a.item} 승인 취소")
     else:
         if not a.note:
-            sys.exit("[중단] --note 에 운영자가 승인한 말과 시각을 적으세요(운영자 승인 없이는 실행하지 않습니다)")
+            sys.exit("[중단] --note 에 누가·언제·무엇을 확인하고 승인했는지 적으세요")
         missing = [f for f in it.get("files", []) + it.get("threads_files", []) if not (ROOT / f).exists()]
         if missing:
             sys.exit(f"[중단] 이미지 없음: {', '.join(missing)}")

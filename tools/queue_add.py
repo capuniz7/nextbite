@@ -2,12 +2,13 @@
 
 2026-12-15 사용자 제작 기준(노션 운영실 「제작 기준」):
 - 하루 1건, 아침 9시(brand.json publish_windows_kst 창 안 무작위). 저녁 편 없음
-- 카드 5장: 1 후킹(결론+숫자) / 2 메인 사실관계(news) / 3 달라지는 점(point) / 4 주의점·제한(point) / 5 보조 소식+CTA(cta, side)
-  저장형(주 2회, deck format "save")은 hook / 3장 / cta
+- 카드 5~10장(2026-12-16 사용자: 5장 고정 아님, 조회·팔로우에 맞으면 10장까지):
+  첫 장 후킹(hook) / 가운데 3~8장 news·point·prompt(뉴스형은 news 1장 이상) / 마지막 장 cta(뉴스형은 보조 소식 side 포함)
+  기본은 5장: 1 후킹 / 2 사실관계(news) / 3 달라지는 점(point) / 4 주의점(point) / 5 보조 소식+CTA
 - CTA 1개, 댓글 키워드 '가이드' 고정. 캡션: 첫 줄 결론 / ①②③ 소식별 + 출처 / CTA / 해시태그 6~8개 / 팔로우 1줄
 - 쓰레드: 캡션 복사 금지, 첫 줄 검색 키워드, 4~6문단, CTA 없음
-- 승인 흐름: 여기서는 승인하지 않는다. 운영자가 채팅에서 승인하면 tools/approve.py 가 승인하고,
-  publish.py는 승인 뒤 바뀐 편(문구·이미지)을 올리지 않는다
+- 승인 흐름: 여기서는 승인하지 않는다. 2026-12-16 사용자부터 제작 작업(Claude)이 검사·자체 점검을 통과한 뒤
+  tools/approve.py 로 스스로 승인한다(사람 승인 필요 없음). publish.py는 승인 뒤 바뀐 편(문구·이미지)을 올리지 않는다
 
 그 밖의 검사: 카드 이미지, 금지어, 쓰레드 본문 링크·500자, 최근 30일 주제 중복, 게시 당일 아침에만 등록
 
@@ -71,15 +72,17 @@ def spec_errors(deck):
     deck["comment_keyword"] = kw
     slides = deck["slides"]
     kinds = [s["type"] for s in slides]
-    if deck.get("format", "news") == "save":   # 저장형(주 2회): 출시 일정표·가격 비교표·도구 모음·체크리스트
-        ok = len(kinds) == 5 and kinds[0] == "hook" and kinds[4] == "cta" and all(
-            k in ("point", "prompt", "news") for k in kinds[1:4])
-        shape = "hook / (point·prompt·news)×3 / cta"
-    else:   # 뉴스형: 1 후킹 · 2 메인 사실관계 · 3 달라지는 점 · 4 주의점·제한 · 5 보조 소식 + CTA
-        ok = kinds == ["hook", "news", "point", "point", "cta"]
-        shape = "hook / news(사실관계) / point(달라지는 점) / point(주의점) / cta(보조 소식+CTA)"
-        if ok and not slides[4].get("side"):
-            e.append("5장에 보조 소식 1건(side: label·title·body·source)이 있어야 합니다")
+    # 2026-12-16 사용자: 5장 고정 아님 — 조회·팔로우 목표에 맞으면 10장까지(인스타 캐러셀 API 상한 10)
+    mid = kinds[1:-1]
+    ok = (5 <= len(kinds) <= 10 and kinds[0] == "hook" and kinds[-1] == "cta"
+          and all(k in ("point", "prompt", "news") for k in mid))
+    if deck.get("format", "news") == "save":   # 저장형: 출시 일정표·가격 비교표·도구 모음·체크리스트
+        shape = "5~10장: hook / (point·prompt·news)×3~8 / cta"
+    else:   # 뉴스형: 후킹 · 사실관계(news) · 달라지는 점·주의점(point) … · 보조 소식 + CTA
+        ok = ok and "news" in mid
+        shape = "5~10장: hook / news(사실관계) 포함 point·prompt·news ×3~8 / cta(보조 소식+CTA)"
+        if ok and not slides[-1].get("side"):
+            e.append("마지막 장(cta)에 보조 소식 1건(side: label·title·body·source)이 있어야 합니다")
     if not ok:
         e.append(f"장 구성이 기준과 다릅니다: {shape} (지금 {' / '.join(kinds)})")
     for n, s in enumerate(slides, 1):
@@ -168,7 +171,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("deck")
     ap.add_argument("--notion-url")
-    ap.add_argument("--approve", action="store_true", help="(쓰지 않음 — 2026-12-15부터 운영자 승인은 tools/approve.py)")
+    ap.add_argument("--approve", action="store_true", help="(쓰지 않음 — 승인은 자체 점검 뒤 tools/approve.py, 2026-12-16 사용자)")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--stock", action="store_true", help="비상 재고로 넣기(빈 칸이 생기면 자동으로 씀)")
     ap.add_argument("--force-time", action="store_true", help="사용자가 직접 지시한 즉시 교체에만: 제작 시간 제한 무시")
@@ -188,9 +191,9 @@ def main():
     if a.check_only:
         return
     if a.approve:
-        # 2026-12-15 사용자: 초안 제출 → 운영자 승인 → 게시. 제작 작업은 스스로 승인하지 않는다.
-        sys.exit("[중단] --approve 는 쓰지 않습니다. 승인 없이 넣은 뒤, 운영자가 채팅에서 승인하면 "
-                 "tools/approve.py 로 승인합니다(노션 운영실 「제작 기준」).")
+        # 승인은 대기열에 넣은 뒤 자체 점검을 거쳐 tools/approve.py 로 따로 한다(2026-12-16 사용자: 사람 승인 필요 없음).
+        sys.exit("[중단] --approve 는 쓰지 않습니다. 승인 없이 넣은 뒤, 자체 점검(prompts/produce.md)을 통과하면 "
+                 "tools/approve.py ID --note … 로 승인합니다.")
     if not a.notion_url:
         sys.exit("[중단] --notion-url 이 필요합니다(노션 가이드 페이지를 먼저 만드세요)")
 
@@ -221,7 +224,7 @@ def main():
         "title": deck["title"],
         "slot": slot,
         "publish_at": None if a.stock else random_time(deck["date"], slot),
-        "approved": False,   # 운영자 승인 전(tools/approve.py). 비상 재고도 승인된 것만 쓴다
+        "approved": False,   # 승인 전(자체 점검 뒤 tools/approve.py). 비상 재고도 승인된 것만 쓴다
         "status": "stock" if a.stock else "pending",
         "files": [rel(f) for f in files],
         "threads_files": [rel(f) for f in tfiles],
@@ -242,7 +245,7 @@ def main():
     if a.stock:
         print(f"비상 재고 추가: {item_id} (빈 칸이 생기면 자동 사용)")
     else:
-        print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 전(운영자 승인 뒤 tools/approve.py)")
+        print(f"대기열 추가: {item_id} · 게시 예정 {item['publish_at'][11:19]} · 승인 전(자체 점검 뒤 tools/approve.py)")
 
 
 if __name__ == "__main__":
