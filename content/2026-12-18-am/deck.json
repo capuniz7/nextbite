@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-18",
+ "date_label": "2026.12.18",
+ "slot": "am",
+ "format": "news",
+ "title": "메타 영상 AI 2, 최대 30초 소리 포함",
+ "tags": [
+  "news",
+  "tool"
+ ],
+ "comment_keyword": "가이드",
+ "topics": [
+  {
+   "key": "메타-MuseVideo2-30초-소리포함-인스타Edits-20261217",
+   "source_urls": [
+    "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
+    "https://www.digitaltoday.co.kr/en/view/140750/meta-launches-next-generation-ai-muse-video-2-muse-image-2",
+    "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+   ]
+  },
+  {
+   "key": "미국4개주-AI기업9곳-고위험모델-금지소송-20261217",
+   "source_urls": [
+    "https://axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai",
+    "https://www.abc.net.au/news/2026-12-17/us-states-sue-ai-giants-over-high-risk-models/107509656"
+   ]
+  }
+ ],
+ "slides": [
+  {
+   "type": "hook",
+   "kicker": "메타 공식 발표 · 어젯밤 소식",
+   "big": "30초",
+   "big_caption": "영상 1개 길이 최대 · 소리 포함\n(메타 Muse Video 2 · 720p)",
+   "title": "메타 영상 AI\n**소리까지** 한 번에"
+  },
+  {
+   "type": "news",
+   "num": "01",
+   "label": "무슨 일",
+   "title": "메타 'Muse Video 2' 공개",
+   "source": "Engadget 2026.12.16(현지)",
+   "stat": "12/16",
+   "stat_caption": "Muse 앱과 메타 API부터 순차 적용",
+   "summary": "메타 영상 AI 2세대\n최대 30초 · 소리 포함",
+   "big": "12/16 공개",
+   "bullets": [
+    "4~30초 영상, 720p, 소리 포함",
+    "여러 장면을 이어 한 편으로",
+    "만든 영상 수정·이어 만들기 지원"
+   ]
+  },
+  {
+   "type": "point",
+   "num": "02",
+   "label": "달라지는 점",
+   "title": "인스타·Edits에도",
+   "summary": "사진을 움직이는 스토리로\nEdits엔 새 효과",
+   "bullets": [
+    "인스타 스토리: 사진을 영상으로",
+    "Edits 앱에 새 영상 효과 추가",
+    "왓츠앱 AI 이미지 편집도 개선"
+   ]
+  },
+  {
+   "type": "point",
+   "num": "03",
+   "label": "쓰기 전에",
+   "title": "확인할 것 3가지",
+   "summary": "한국 제공 여부 미확인\nAPI는 초당 0.08달러",
+   "bullets": [
+    "한국 제공 시점은 기사에 없음",
+    "API 30초 한 편 약 2.4달러",
+    "순차 적용이라 계정마다 다를 수 있음"
+   ]
+  },
+  {
+   "type": "cta",
+   "side": {
+    "label": "함께 볼 소식",
+    "title": "미국 4개 주, AI 기업 소송",
+    "body": "오픈AI·구글 등 9곳이 대상. 고위험 모델의 훈련·출시를 막아 달라는 신청이며, 아직 법원 결정은 없고 주장은 소장 내용입니다",
+    "source": "Axios 2026.12.16(현지)"
+   }
+  }
+ ],
+ "summary_title": "메타 영상 AI, 30초·소리 포함",
+ "caption": {
+  "hook": "메타 영상 AI, 한 번에 최대 30초·소리 포함",
+  "items": [
+   {
+    "text": "메타가 12/16(현지) 영상 AI 'Muse Video 2'와 이미지 AI 'Muse Image 2'를 공개했습니다. 영상은 4~30초, 720p에 소리가 함께 만들어지고, 여러 장면을 이어 한 편으로 만들거나 만든 영상을 고칠 수 있습니다.",
+    "source": "Engadget · 디지털투데이"
+   },
+   {
+    "text": "인스타 스토리에서는 사진을 영상으로 바꾸는 효과가, Edits 앱에는 새 영상 효과가 들어옵니다. 순차 적용이고 한국 제공 시점은 기사에서 확인되지 않았습니다. 개발자용 API는 초당 0.08달러(디지털투데이 보도)입니다.",
+    "source": "Engadget · 디지털투데이"
+   },
+   {
+    "text": "함께 볼 소식: 미국 4개 주 법무장관이 오픈AI·구글 등 9곳을 상대로 고위험 AI 모델의 훈련·출시를 막아 달라고 소송했습니다. 법원 결정은 아직 없습니다.",
+    "source": "Axios"
+   }
+  ],
+  "hashtags": [
+   "#AI",
+   "#AI뉴스",
+   "#nextbite",
+   "#메타AI",
+   "#영상AI",
+   "#인스타그램",
+   "#릴스"
+  ]
+ },
+ "threads": {
+  "keyword": "메타 영상 AI",
+  "hook": "메타 영상 AI가 한 번에 최대 30초, 소리까지 만들어. 12/16 공개했어.\n\n720p라 화질은 아쉽지만, 여러 장면을 이어 한 편으로 만들고 만든 뒤에 고칠 수도 있대.\n\n인스타 스토리엔 사진을 영상으로 바꾸는 효과, Edits엔 새 효과가 붙었고 순차 적용이야. 한국에서 언제부터 되는지는 아직 확인이 안 돼.\n\n너라면 사진 한 장 움직이기부터 해 볼래, 30초 영상 통째로 만들어 볼래?",
+  "reply_extra": "기능이 어디까지 열렸는지, API 가격, 쓰기 전에 확인할 점은 자료 페이지에 정리해 뒀어요.",
+  "topic_tag": "AI"
+ },
+ "notion": {
+  "title": "2026.12.18 | 메타 영상 AI 'Muse Video 2', 인스타에서 달라지는 것",
+  "summary_line": "30초·소리 포함 · 인스타·Edits 변화 · API 가격 · 한국 제공 미확인"
+ }
+}
