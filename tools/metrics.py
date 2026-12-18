@@ -32,17 +32,7 @@ def insights(ig, mid, reel):
             out[d["name"]] = v
     except RuntimeError as e:
         out["error"] = str(e)[:120]
-    # 처음 보는 사람(팔로워 아님) 비율: 지원 안 되면 비워 둔다
-    try:
-        d = ig.call("GET", f"{mid}/insights", metric="reach", breakdown="follow_type",
-                    metric_type="total_value").get("data", [])
-        res = d[0]["total_value"]["breakdowns"][0]["results"] if d else []
-        nf = sum(r["value"] for r in res if "NON" in "".join(r.get("dimension_values", [])).upper())
-        tot = sum(r["value"] for r in res)
-        if tot:
-            out["new_ratio"] = round(nf / tot, 2)
-    except (RuntimeError, KeyError, IndexError, TypeError):
-        pass
+    # 게시물별 처음 보는 비율(follow_type)은 API 미지원(code 100, 2026-12-18 확인) → 표에 「못 잼」
     return out
 
 
@@ -75,7 +65,7 @@ def daily():
         avg = r.get("ig_reels_avg_watch_time")
         lines.append(f"| {r['when']:%m/%d %H:%M} | {int(r['age_h'])}시간{' (72h 안 됨)' if r['age_h'] < 72 else ''} | "
                      f"{'릴스' if r['reel'] else '캐러셀'} | {r['first']} | {r.get('reach', '—')} | "
-                     f"{r.get('new_ratio', '—')} | {r.get('views', '—')} | {fmt(avg) if avg else '—'} | "
+                     f"못 잼 | {r.get('views', '—')} | {fmt(avg) if avg else '—'} | "
                      f"{r.get('saved', '—')} | {r.get('shares', '—')} | {r.get('comments', '—')} | {r.get('likes', '—')} |")
     last3 = [r for r in rows if r["age_h"] <= 72]
     reach = [r["reach"] for r in rows[:3] if isinstance(r.get("reach"), int)]
