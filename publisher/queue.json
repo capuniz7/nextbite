@@ -715,7 +715,7 @@
       "slot": "reel",
       "publish_at": "2026-12-18T20:43:55+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-18-reel/out/reel.mp4"
       ],
@@ -725,7 +725,10 @@
       "pickle": null,
       "approved_hash": "77a49bc74e22790b4d800ca736f17e7c4bb30cb5082b37a29607cc042194f9a8",
       "approved_at": "2026-12-18T19:27:49+09:00",
-      "approved_note": "자체 승인 12/18 19:28 · 검사 통과 · 넘침 없음 · 출처 2건 · 첫 릴스 12.8초"
+      "approved_note": "자체 승인 12/18 19:28 · 검사 통과 · 넘침 없음 · 출처 2건 · 첫 릴스 12.8초",
+      "ig_media_id": "18447976081183801",
+      "ig_permalink": "https://www.instagram.com/reel/DhFrWODBzH4/",
+      "published_at": "2026-12-18T20:46:17+09:00"
     }
   ]
 }
