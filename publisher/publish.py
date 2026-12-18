@@ -511,9 +511,7 @@ def sleep_until_next(q):
     targets = [datetime.fromisoformat(i["publish_at"]) for i in q["items"]
                if i.get("status") == "pending" and approval_ok(i)
                and i.get("publish_at", "")[:10] == today]
-    for slot, (lo, _hi) in SLOTS.items():
-        if slot not in STOCK_SLOTS:
-            continue
+    for slot, (lo, _hi) in SLOTS.items():   # 빈 칸(릴스 포함)도 창 시작까지 기다려, 그 사이 제작된 편을 깬 뒤 올린다
         key = f"{today}-{slot}"
         if not any(slot_key(i) == key for i in q["items"]):
             targets.append(datetime.fromisoformat(f"{today}T{lo}:00+09:00")

@@ -380,6 +380,13 @@ def main():
             sys.exit(f"[중단] {slot} 편은 게시 당일 {lo}~{hi}(KST)에만 대기열에 넣습니다 "
                      f"(지금 {now:%m/%d %H:%M}, 편 날짜 {deck['date']}). 전날 미리 만들지 않습니다.")
         item_id = f"NB{deck['date'].replace('-', '')}-{slot}"
+        if slot == "am":   # 2026-12-18 오너: 캐러셀은 주 2~3편(저장할 이유가 있는 날만) — 문서가 아니라 여기서 막는다
+            d0 = date.fromisoformat(deck["date"])
+            mon = d0 - timedelta(days=d0.weekday())
+            week = [f"NB{(mon + timedelta(days=k)):%Y%m%d}-am" for k in range(7)]
+            used = [i["id"] for i in q["items"] if i["id"] in week and i.get("status") not in ("missed",)]
+            if len(used) >= 3:
+                sys.exit(f"[중단] 이번 주 캐러셀이 이미 {len(used)}편입니다(주 2~3편, 운영기준 0-1): {', '.join(used)}")
         key = f"{deck['date']}-{slot}"
         taken = [i["id"] for i in q["items"] if i["id"] == item_id or i.get("slot_key") == key]
         if taken:

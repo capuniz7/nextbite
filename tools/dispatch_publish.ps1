@@ -16,7 +16,7 @@ function Write-Log([string]$m) {
     Write-Output $line
 }
 
-$slot = if ((Get-Date).Hour -lt 14) { 'am' } else { 'pm' }
+$slot = if ((Get-Date).Hour -lt 14) { 'am' } else { 'reel' }   # 2026-12-18: 저녁 칸은 릴스(reel)
 $id   = 'NB{0}-{1}' -f (Get-Date -Format 'yyyyMMdd'), $slot
 
 Set-Location $ch
