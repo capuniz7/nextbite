@@ -1,0 +1,9 @@
+{
+  "name": "nextbite-render",
+  "private": true,
+  "type": "module",
+  "description": "Nextbite 릴스 렌더(HTML 장면 → 프레임 → ffmpeg). 로컬 Chrome을 쓰는 puppeteer-core",
+  "dependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

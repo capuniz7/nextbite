@@ -261,6 +261,23 @@ def existing_reply(th, tid):
 
 
 # --- 단계 -------------------------------------------------------------------
+def reel_container(ig, uid, item, dry):
+    """릴스 컨테이너를 만들고 처리가 끝날 때까지 기다린다(게시는 하지 않음)."""
+    if len(item["files"]) != 1 or not item["files"][0].endswith(".mp4"):
+        raise RuntimeError(f"릴스는 mp4 1개입니다(지금 {item['files']})")
+    url = media_url(item["files"][0])
+    check_urls([url], dry)
+    cid = ig.call("POST", f"{uid}/media", media_type="REELS", video_url=url, caption=item["caption"],
+                  share_to_feed="true")["id"]
+    ig.wait_ready(cid, 600)   # 영상 처리는 수십 초~몇 분
+    return cid
+
+
+def publish_reel(ig, uid, item, dry):
+    cid = reel_container(ig, uid, item, dry)
+    return ig.call("POST", f"{uid}/media_publish", creation_id=cid)["id"]
+
+
 def step_instagram(item, dry):
     if item.get("ig_media_id"):
         return
@@ -276,6 +293,13 @@ def step_instagram(item, dry):
         item["ig_media_id"], item["ig_permalink"] = dup["id"], dup.get("permalink", "")
         log("dup_guard_ig", id=item["id"], media=dup["id"])
         print(f"  인스타에 같은 글이 이미 있음 → 다시 올리지 않음: {item['ig_permalink']}")
+        return
+    if item.get("kind") == "reel":   # 2026-12-18 오너 직접 지시: 릴스 주력(운영기준 0-1)
+        mid = publish_reel(ig, uid, item, dry)
+        item["ig_media_id"] = mid
+        item["ig_permalink"] = ig.call("GET", mid, fields="permalink").get("permalink", "")
+        log("ig_published", id=item["id"], media=mid, url=item["ig_permalink"], kind="reel")
+        print(f"  인스타 릴스 게시: {item['ig_permalink']}")
         return
     urls = [media_url(f) for f in item["files"]]
     if not 2 <= len(urls) <= 10:
@@ -311,12 +335,15 @@ def step_threads(item, dry):
         return
     urls = [media_url(f) for f in item["threads_files"]]
     check_urls(urls, dry)
-    children = []
-    for u in urls:
-        cid = th.call("POST", "me/threads", media_type="IMAGE", image_url=u, is_carousel_item="true")["id"]
-        th.wait_ready(cid, 120, field="status")
-        children.append(cid)
-    params = {"media_type": "CAROUSEL", "children": ",".join(children), "text": text}
+    if len(urls) == 1:   # 릴스 편: 첫 화면 이미지 1장 + 글
+        params = {"media_type": "IMAGE", "image_url": urls[0], "text": text}
+    else:
+        children = []
+        for u in urls:
+            cid = th.call("POST", "me/threads", media_type="IMAGE", image_url=u, is_carousel_item="true")["id"]
+            th.wait_ready(cid, 120, field="status")
+            children.append(cid)
+        params = {"media_type": "CAROUSEL", "children": ",".join(children), "text": text}
     if item.get("threads_topic"):
         params["topic_tag"] = item["threads_topic"]
     cid = th.call("POST", "me/threads", **params)["id"]
@@ -330,6 +357,9 @@ def step_threads(item, dry):
 
 def step_threads_reply(item, dry):
     if item.get("threads_reply_id"):
+        return
+    if not item.get("notion_url"):   # 노션 자료 없는 릴스 편은 답글 없이 끝
+        item["threads_reply_id"] = "none"
         return
     th = Api(TH, "THREADS_TOKEN_NEXTBITE", dry)
     dup = None if dry else existing_reply(th, item["threads_id"])
@@ -377,7 +407,8 @@ def publish(item, q, dry):
                 save_queue(q)
 
     run(step_instagram)
-    if enabled("threads"):
+    wants_threads = enabled("threads") and bool(item.get("threads_text"))   # 릴스 편은 쓰레드 글이 있을 때만
+    if wants_threads:
         if run(step_threads):
             ig_done = (not enabled("instagram")) or item.get("ig_media_id") or item.get("ig_skipped")
             ig_gave_up = late_hours(item) >= RETRY_HOURS
@@ -388,7 +419,7 @@ def publish(item, q, dry):
                 print("  쓰레드 첫 답글은 인스타 게시 뒤에 달기로 미룸")
 
     ig_ok = (not enabled("instagram")) or bool(item.get("ig_media_id") or item.get("ig_skipped"))
-    th_ok = (not enabled("threads")) or bool(item.get("threads_id") and item.get("threads_reply_id"))
+    th_ok = (not wants_threads) or bool(item.get("threads_id") and item.get("threads_reply_id"))
     if ig_ok and th_ok:
         item["status"] = "published"
         item.pop("last_error", None)
@@ -407,6 +438,7 @@ def late_hours(item):
 
 
 SLOTS = json.loads((ROOT / "brand.json").read_text(encoding="utf-8"))["schedule"]["publish_windows_kst"]
+STOCK_SLOTS = ("am",)   # 비상 재고(캐러셀)는 아침 칸만 메운다. 릴스 칸은 비면 빈 채로 둔다(2026-12-18)
 
 
 def slot_key(item):
@@ -423,6 +455,8 @@ def fill_from_stock(q, dry):
     """지금 열린 창(am/pm)의 칸이 대기열에 아예 없으면 비상 재고 한 편을 그 칸으로 돌린다."""
     t = now()
     for slot, (lo, hi) in SLOTS.items():
+        if slot not in STOCK_SLOTS:
+            continue
         start = datetime.fromisoformat(f"{t:%Y-%m-%d}T{lo}:00+09:00")
         end = datetime.fromisoformat(f"{t:%Y-%m-%d}T{hi}:00+09:00")
         if not (start + timedelta(minutes=STOCK_GRACE_MIN) <= t <= end + timedelta(hours=MAX_LATE_HOURS)):
@@ -478,6 +512,8 @@ def sleep_until_next(q):
                if i.get("status") == "pending" and approval_ok(i)
                and i.get("publish_at", "")[:10] == today]
     for slot, (lo, _hi) in SLOTS.items():
+        if slot not in STOCK_SLOTS:
+            continue
         key = f"{today}-{slot}"
         if not any(slot_key(i) == key for i in q["items"]):
             targets.append(datetime.fromisoformat(f"{today}T{lo}:00+09:00")
@@ -502,6 +538,7 @@ def main():
     ap.add_argument("--wait-only", action="store_true",
                     help="다음 게시 시각(또는 빈 칸을 비상 재고로 채울 시각)까지 기다리기만 하고 끝냄")
     ap.add_argument("--item")
+    ap.add_argument("--probe-reel", help="릴스 항목 ID 또는 저장소 안 mp4 경로: 영상 처리만 시험하고 게시하지 않음")
     a = ap.parse_args()
     load_env_file()
 
@@ -526,6 +563,16 @@ def main():
         sys.exit(0 if ok and base_url else 1)
 
     q = load_queue()
+    if a.probe_reel:   # 릴스 영상 주소가 인스타에서 처리되는지 시험(컨테이너만 만들고 게시하지 않음)
+        it = next((i for i in q["items"] if i["id"] == a.probe_reel), None)
+        if it is None and a.probe_reel.endswith(".mp4"):   # 저장소에 올라간 영상 경로로도 시험 가능
+            it = {"id": "probe", "kind": "reel", "files": [a.probe_reel], "caption": "시험(게시 안 함)"}
+        if not it or it.get("kind") != "reel":
+            sys.exit(f"[중단] 릴스 항목 {a.probe_reel} 없음")
+        ig, uid = instagram()
+        cid = reel_container(ig, uid, it, False)
+        print(f"릴스 처리 완료(게시 안 함): 컨테이너 {cid} — 24시간 뒤 자동 만료")
+        return
     if a.wait_only:
         sleep_until_next(q)
         return

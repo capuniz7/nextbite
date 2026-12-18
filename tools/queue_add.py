@@ -11,6 +11,10 @@
 - 승인 흐름: 여기서는 승인하지 않는다. 2026-12-16 사용자부터 제작 작업(Claude)이 검사·자체 점검을 통과한 뒤
   tools/approve.py 로 스스로 승인한다(사람 승인 필요 없음). publish.py는 승인 뒤 바뀐 편(문구·이미지)을 올리지 않는다
 
+2026-12-18 오너 직접 지시(prompts/운영기준.md 0-1): 릴스(칸 reel, 20:30~21:00)가 주력. content/DATE-reel/reel.json 을 넣으면
+릴스 검사(check_reel)를 한다 — 10~15초, 장면 0.5~2초, 첫 장면 결과(result·compare), 마지막 장면만 CTA, 고정 제목 2줄·강조 한 덩어리,
+영상 1080×1920·소리 있음·길이 일치, 캡션 마지막 줄 = 영상 CTA, 정책·소송 소식 금지, 목적·훅 3채널 기록.
+
 그 밖의 검사: 카드 이미지, 금지어, 쓰레드 본문 링크·500자, 최근 30일 주제 중복, 게시 당일 아침에만 등록
 
 사용법
@@ -121,6 +125,8 @@ def spec_errors(deck):
 
 
 def shape(deck):
+    if deck.get("slot") == "reel":
+        return ("reel", tuple(s["type"] for s in deck["scenes"]))
     return (deck.get("format", "news"), tuple(s["type"] for s in deck["slides"]))
 
 
@@ -129,17 +135,147 @@ def repeat_errors(deck, deck_dir):
     if deck_dir.name.startswith("_"):      # 비상 재고·샘플은 제외
         return []
     prev = []
-    for d in sorted((ROOT / "content").glob("20??-??-??-*"), reverse=True):
-        if d == deck_dir or d.name[:10] >= deck["date"] or not (d / "deck.json").exists():
+    slot = deck.get("slot", "am")
+    fname = "reel.json" if slot == "reel" else "deck.json"
+    for d in sorted((ROOT / "content").glob(f"20??-??-??-{slot}"), reverse=True):
+        if d == deck_dir or d.name[:10] >= deck["date"] or not (d / fname).exists():
             continue
-        prev.append(json.loads((d / "deck.json").read_text(encoding="utf-8")))
+        prev.append(json.loads((d / fname).read_text(encoding="utf-8")))
         if len(prev) == 3:
             break
     if len(prev) == 3 and all(shape(p) == shape(deck) for p in prev):
         f, kinds = shape(deck)
-        return [f"직전 3편과 같은 틀입니다({f} · {len(kinds)}장 · {' / '.join(kinds)}). "
-                "형식(news↔save)·장 수·장 구성 중 하나 이상을 바꾸세요(같은 틀 4편 연속 금지)"]
+        return [f"직전 3편과 같은 틀입니다({f} · {len(kinds)}개 · {' / '.join(kinds)}). "
+                "형식·장(장면) 수·구성 중 하나 이상을 바꾸세요(같은 틀 4편 연속 금지)"]
     return []
+
+
+REEL_SCENES = ("result", "compare", "step", "prompt", "note", "cta")
+POLICY_TAGS = {"policy", "lawsuit", "regulation", "정책", "소송", "규제"}
+
+
+def reel_cta_line(reel):
+    cta = reel["scenes"][-1]
+    return CTA["caption_line"] if cta.get("cta", "keyword") == "keyword" else CTA["reel_follow_line"]
+
+
+def build_reel_caption(reel):
+    """첫 줄 결론 / ①②③ 소식(출처) / 해시태그 / 마지막 줄 = 영상 마지막 화면 CTA와 같은 말(2026-12-18 오너)."""
+    c = reel["caption"]
+    body = []
+    for i, it in enumerate(c["items"]):
+        body += [f"{MARKS[i]} {it['text'].strip()}", f"(출처: {it['source']})", ""]
+    return "\n".join([c["hook"], "", *body, " ".join(c["hashtags"]), "", reel_cta_line(reel)])
+
+
+def probe(video):
+    import subprocess
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height",
+                        "-show_entries", "format=duration", "-of", "json", str(video)], capture_output=True, text=True)
+    return json.loads(r.stdout or "{}")
+
+
+def check_reel(reel, reel_dir):
+    """2026-12-18 오너 직접 지시(운영기준 0-1) 릴스 규칙. 문서가 아니라 여기서 거절해 강제한다."""
+    e = []
+    sc = reel.get("scenes") or []
+    kinds = [x.get("type") for x in sc]
+    durs = [float(x.get("dur", 0)) for x in sc]
+    total = sum(durs)
+    if not 10 <= total <= 15:
+        e.append(f"릴스 길이는 10~15초입니다(지금 {total:.1f}초)")
+    for n, (k, d) in enumerate(zip(kinds, durs), 1):
+        if k not in REEL_SCENES:
+            e.append(f"{n}번째 장면 종류 '{k}'는 없습니다({'/'.join(REEL_SCENES)})")
+        if not 0.5 <= d <= 2.0:
+            e.append(f"{n}번째 장면 {d}초 — 화면은 0.5~2초마다 바뀌어야 합니다")
+    if kinds[:1] and kinds[0] not in ("result", "compare"):
+        e.append("첫 장면(0~2초)은 결과(result: 숫자, compare: 전후)여야 합니다 — 인사·로고·시리즈 띠로 시작 금지")
+    if kinds.count("cta") != 1 or kinds[-1:] != ["cta"]:
+        e.append("CTA는 정확히 1개, 마지막 장면에만 둡니다")
+    elif sc[-1].get("cta", "keyword") not in ("keyword", "follow"):
+        e.append("마지막 장면 cta는 keyword('가이드') 또는 follow 중 하나입니다")
+    ft = reel.get("fixed_title", "")
+    if len([l for l in ft.split("\n") if l.strip()]) != 2:
+        e.append("고정 제목은 2줄입니다(줄바꿈 1번)")
+    if ft.count("**") != 2:
+        e.append("고정 제목의 강조(**…**)는 한 덩어리만 둡니다")
+    if ft.rstrip().endswith("?"):
+        e.append("고정 제목은 질문형이 아니라 결과·단정형으로 씁니다")
+    if reel.get("purpose") not in ("인지", "신뢰", "전환"):
+        e.append("purpose(목적)는 인지·신뢰·전환 중 하나로 적습니다")
+    hook = reel.get("hook") or {}
+    if not all(hook.get(k) for k in ("screen", "sound", "first_line")):
+        e.append("hook에 3채널(screen 화면 글자 · sound 소리 · first_line 첫 문장)을 적습니다")
+    if not reel.get("usable_today"):
+        e.append("릴스는 「오늘 바로 써 볼 수 있는 기능」만 만듭니다(usable_today: true). 정책·소송 소식은 릴스 금지")
+    if set(reel.get("tags", [])) & POLICY_TAGS:
+        e.append("정책·소송 소식은 릴스로 만들지 않습니다")
+    if not reel.get("source"):
+        e.append("화면 출처(source)를 적습니다")
+    c = reel.get("caption") or {}
+    items = c.get("items") or []
+    if not 1 <= len(items) <= 3 or any(not it.get("text") or not it.get("source") for it in items):
+        e.append("캡션 items는 1~3개, 각각 text와 source(매체명)가 있어야 합니다")
+    if c.get("question") or c.get("cta"):
+        e.append("캡션에 질문·별도 안내 문구를 넣지 않습니다(마지막 줄은 영상 CTA와 같은 말, 자동으로 붙음)")
+    tags = c.get("hashtags") or []
+    if not 6 <= len(tags) <= 8 or any(t not in tags for t in FIXED_TAGS):
+        e.append(f"해시태그는 6~8개, {' '.join(FIXED_TAGS)} 고정 + 고유명사 태그(지금 {len(tags)}개)")
+    if len(c.get("hook", "")) > 40:
+        e.append(f"캡션 첫 줄은 40자 이하입니다(지금 {len(c.get('hook', ''))}자)")
+    if reel.get("comment_keyword", CTA["keyword"]) != CTA["keyword"]:
+        e.append(f"댓글 키워드는 '{CTA['keyword']}' 고정입니다")
+    # 영상 실물
+    video = reel_dir / "out" / "reel.mp4"
+    if not video.exists():
+        e.append("영상 없음: out/reel.mp4 (node render/reel_render.mjs 먼저)")
+    else:
+        info = probe(video)
+        streams = info.get("streams", [])
+        v = [x for x in streams if x.get("codec_type") == "video"]
+        if not v or (v[0].get("width"), v[0].get("height")) != (1080, 1920):
+            e.append("영상은 1080×1920이어야 합니다")
+        if not any(x.get("codec_type") == "audio" for x in streams):
+            e.append("영상에 소리가 없습니다(0초부터 소리)")
+        dur = float(info.get("format", {}).get("duration", 0))
+        if abs(dur - total) > 0.4:
+            e.append(f"영상 길이 {dur:.1f}초가 장면 합 {total:.1f}초와 다릅니다(reel.json을 고친 뒤 다시 렌더)")
+        meta = reel_dir / "out" / "reel_meta.json"
+        if meta.exists():
+            m = json.loads(meta.read_text(encoding="utf-8"))
+            if m.get("first_half_sec_peak_db", -99) < -20:
+                e.append(f"첫 0.5초 소리가 너무 작습니다(최대 {m.get('first_half_sec_peak_db')}dB)")
+            if video.stat().st_mtime < reel_dir.joinpath("reel.json").stat().st_mtime - 1:
+                e.append("reel.json이 영상보다 나중에 바뀌었습니다 — 다시 렌더하세요")
+    if reel.get("threads"):
+        th = reel["threads"]
+        first = th["hook"].strip().split("\n", 1)[0]
+        if not th.get("keyword") or th["keyword"] not in first:
+            e.append("쓰레드 첫 줄에 검색 키워드(threads.keyword)를 넣어야 합니다")
+        paras = [x for x in th["hook"].split("\n\n") if x.strip()]
+        if not 4 <= len(paras) <= 6:
+            e.append(f"쓰레드는 4~6문단입니다(지금 {len(paras)}문단)")
+        if any(w in th["hook"] for w in ("댓글에", "팔로우", "DM", "http", "www.")):
+            e.append("쓰레드 본문에는 링크·CTA를 넣지 않습니다")
+        if len(th["hook"]) > 500:
+            e.append(f"쓰레드 본문 {len(th['hook'])}자 (500자 이하)")
+        if not (reel_dir / "out" / "cover.png").exists():
+            e.append("쓰레드용 첫 화면 이미지 out/cover.png 없음")
+    low = all_text(reel).lower()
+    for w in BANNED:
+        if w.lower() in low:
+            e.append(f"금지어 '{w}' 포함 — Nextbite는 회사 브랜드와 섞지 않습니다")
+    e += repeat_errors(reel, reel_dir)
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
+    since = (date.fromisoformat(reel["date"]) - timedelta(days=30)).isoformat()
+    recent = {(t["key"], t.get("slot", "")) for t in hist["topics"] if t["date"] >= since and t["date"] != reel["date"]}
+    for t in reel.get("topics", []):
+        if (t["key"], "reel") in recent:
+            e.append(f"최근 30일에 릴스로 다룬 주제: {t['key']}")
+    files = [video]
+    tfiles = [reel_dir / "out" / "cover.png"] if reel.get("threads") else []
+    return e, [], files, tfiles
 
 
 def check(deck, deck_dir):
@@ -204,7 +340,12 @@ def main():
 
     deck_path = Path(a.deck).resolve()
     deck = json.loads(deck_path.read_text(encoding="utf-8"))
-    errors, notes, files, tfiles = check(deck, deck_path.parent)
+    is_reel = deck_path.name == "reel.json"
+    if is_reel:
+        deck["slot"] = "reel"
+        errors, notes, files, tfiles = check_reel(deck, deck_path.parent)
+    else:
+        errors, notes, files, tfiles = check(deck, deck_path.parent)
     for n in notes:
         print("[참고]", n)
     if errors:
@@ -219,7 +360,8 @@ def main():
         # 승인은 대기열에 넣은 뒤 자체 점검을 거쳐 tools/approve.py 로 따로 한다(2026-12-16 사용자: 사람 승인 필요 없음).
         sys.exit("[중단] --approve 는 쓰지 않습니다. 승인 없이 넣은 뒤, 자체 점검(prompts/produce.md)을 통과하면 "
                  "tools/approve.py ID --note … 로 승인합니다.")
-    if not a.notion_url:
+    needs_notion = (not is_reel) or deck["scenes"][-1].get("cta", "keyword") == "keyword" or bool(deck.get("threads"))
+    if needs_notion and not a.notion_url:
         sys.exit("[중단] --notion-url 이 필요합니다(노션 가이드 페이지를 먼저 만드세요)")
 
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
@@ -244,6 +386,33 @@ def main():
             sys.exit(f"[중단] {key} 칸은 이미 대기열에 있습니다({', '.join(taken)})")
     rel = lambda p: p.relative_to(ROOT).as_posix()
     use_pickle = bool(set(deck.get("tags", [])) & set(BRAND["pickle"]["use_when_tags"]))
+    if is_reel:
+        item = {
+            "id": item_id,
+            "kind": "reel",
+            "title": deck["title"],
+            "slot": slot,
+            "publish_at": None if a.stock else random_time(deck["date"], slot),
+            "approved": False,
+            "status": "stock" if a.stock else "pending",
+            "files": [rel(f) for f in files],
+            "threads_files": [rel(f) for f in tfiles],
+            "caption": build_reel_caption(deck),
+            "notion_url": public_notion_url(a.notion_url) if a.notion_url else None,
+            "pickle": None,
+        }
+        if deck.get("threads"):
+            item.update(threads_text=deck["threads"]["hook"], threads_topic=deck["threads"].get("topic_tag", "AI"),
+                        threads_reply_intro=deck["threads"].get("reply_extra"))
+        q["items"].append(item)
+        QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"topics": []}
+        for t in deck.get("topics", []):
+            hist["topics"].append({"date": deck["date"], "key": t["key"], "title": deck["title"], "slot": "reel"})
+        HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"대기열 추가(승인 전): {item_id} · 게시 예정 {item['publish_at']} · 릴스 {files[0].name}")
+        print(f"→ 자체 점검 통과 후: python tools/approve.py {item_id} --note \"자체 승인 …\"")
+        return
     item = {
         "id": item_id,
         "title": deck["title"],

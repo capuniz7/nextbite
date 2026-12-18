@@ -10,7 +10,10 @@
     "muted": "#8593A8",
     "line": "#2A313B"
   },
-  "size": { "w": 1080, "h": 1350 },
+  "size": {
+    "w": 1080,
+    "h": 1350
+  },
   "fonts": {
     "candidates": [
       "fonts/Pretendard-ExtraBold.otf",
@@ -37,21 +40,45 @@
     "threads": true
   },
   "schedule": {
-    "_note": "2026-12-15 사용자 제작 기준: 하루 1건, 아침 9시(창 안에서 분·초까지 무작위). 저녁 편 없음. 승인 전에는 게시하지 않음(tools/approve.py) — 2026-12-16 사용자: 제작 작업이 검사·자체 점검 후 스스로 승인, 사람 승인 필요 없음. 카드 5~10장(5장 고정 아님). 대기열 등록은 당일 아침만(전날 미리 등록 금지, 12/11 결정 유지)",
-    "publish_windows_kst": {"am": ["09:03", "09:18"]},
-    "make_windows_kst": {"am": ["05:00", "09:05"]},
+    "_note": "2026-12-18 오너 직접 지시(prompts/운영기준.md 0-1): 릴스 하루 1편 20:30~21:00(칸 reel)이 주력, 캐러셀은 주 2~3편 아침 9시(칸 am, 저장할 이유가 있는 날만). 게시는 제작 작업이 검사·자체 점검 후 스스로 승인(12/16). 대기열 등록은 게시 당일 그 칸 제작 시간대에만. 비상 재고는 am 칸만 메운다",
+    "publish_windows_kst": {
+      "am": [
+        "09:03",
+        "09:18"
+      ],
+      "reel": [
+        "20:33",
+        "20:57"
+      ]
+    },
+    "make_windows_kst": {
+      "am": [
+        "05:00",
+        "09:05"
+      ],
+      "reel": [
+        "15:00",
+        "20:40"
+      ]
+    },
     "engage_checks_per_day": 3,
     "follow_limit_per_day": 10
   },
   "_banned_words_note": "금지어 목록은 공개하지 않는다. 로컬 전용 brand.private.json의 banned_words를 tools/queue_add.py가 합쳐 읽는다.",
   "banned_words": [],
   "_color_note": "2026-12-15 제작 기준: 배경 진한 네이비-검정(#0A0E15), 포인트 라임 #C6F135, 노란색 금지. 12/04의 밝은 남색(#0F172A) 톤은 폐기 상태 유지.",
-  "hashtags_base": ["#AI", "#AI뉴스", "#nextbite"],
+  "hashtags_base": [
+    "#AI",
+    "#AI뉴스",
+    "#nextbite"
+  ],
   "cta": {
     "_note": "2026-12-15 사용자: CTA는 게시물당 1개, 키워드 '가이드' 고정. 팔로우 유도는 캡션 마지막 1줄만",
     "keyword": "가이드",
     "caption_line": "📩 댓글에 '가이드' 남기면 이용법 정리 DM으로 보내드려요",
     "card_line": "댓글에 '가이드' 남기면\n이용법 정리 DM으로 보내드려요",
-    "follow_line": "👉 @nextbite.kr 팔로우하면 매일 아침 9시, 어제오늘 AI 소식을 한국 기준으로"
+    "follow_line": "👉 @nextbite.kr 팔로우하면 매일 아침 9시, 어제오늘 AI 소식을 한국 기준으로",
+    "reel_follow_line": "👉 @nextbite.kr 팔로우하면 매일 밤 9시, 오늘 나온 AI 15초 사용법",
+    "reel_follow_card": "팔로우하면 매일 밤 9시\n오늘 나온 AI 15초 사용법"
   }
 }

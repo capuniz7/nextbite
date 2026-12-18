@@ -1,0 +1,182 @@
+// Nextbite 릴스 렌더: reel.json → HTML 장면 → 프레임(로컬 Chrome, puppeteer-core) → ffmpeg(직접 만든 소리) → out/reel.mp4
+// 2026-12-18 운영 기준: 10~15초, 위쪽 고정 제목 2줄(강조 한 덩어리), 0~2초 안에 결과, 0.5~2초마다 전환,
+// 0초부터 소리, 마지막 화면 CTA 1개, 1080×1920, 위 250px·아래 340px에는 글자 없음.
+//
+// 사용법: node render/reel_render.mjs content/2026-12-19-reel/reel.json [--fps 30]
+// 결과: out/reel.mp4, out/cover.png(첫 장면, 쓰레드 이미지용), out/reel_meta.json(길이·전환 시각·첫 0.5초 음량)
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const BRAND = JSON.parse(fs.readFileSync(path.join(ROOT, "brand.json"), "utf8"));
+const C = BRAND.colors;
+const W = 1080, H = 1920, SAFE_TOP = 250, SAFE_BOTTOM = 340;
+
+const args = process.argv.slice(2);
+const reelPath = path.resolve(args[0] || "");
+if (!args[0] || !fs.existsSync(reelPath)) { console.error("사용법: node render/reel_render.mjs content/DATE-reel/reel.json"); process.exit(1); }
+const fps = Number(args[args.indexOf("--fps") + 1]) || 30;
+const reel = JSON.parse(fs.readFileSync(reelPath, "utf8"));
+const outDir = path.join(path.dirname(reelPath), "out");
+fs.mkdirSync(outDir, { recursive: true });
+
+function findChrome() {
+  const c = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"];
+  for (const p of c) if (p && fs.existsSync(p)) return p;
+  console.error("[중단] Chrome을 찾지 못했습니다(CHROME_PATH로 지정)"); process.exit(1);
+}
+function fontFile() {
+  for (const cand of BRAND.fonts.candidates) {
+    const p = path.isAbsolute(cand) ? cand : path.join(ROOT, cand);
+    if (fs.existsSync(p) && !p.endsWith(".ttc")) return p;
+  }
+  return null;
+}
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// **강조** → 라임, [바꿀 곳] → 라임 밑줄, 줄바꿈 → <br>
+const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>')
+  .replace(/\[([^\]\n]+)\]/g, '<span class="slot">[$1]</span>').replace(/\n/g, "<br>");
+
+function sceneHTML(s, i) {
+  const t = s.type;
+  let inner = "";
+  if (t === "result") {
+    inner = `<div class="kicker">${esc(s.kicker || "")}</div><div class="big">${rich(s.big)}</div>
+      <div class="txt">${rich(s.text || "")}</div>${s.sub ? `<div class="sub">${rich(s.sub)}</div>` : ""}`;
+  } else if (t === "compare") {
+    inner = `<div class="cmp"><div class="card before"><div class="lab">${esc(s.before.label)}</div><div class="ctext">${rich(s.before.text)}</div></div>
+      <div class="arrow">↓</div><div class="card after"><div class="lab">${esc(s.after.label)}</div><div class="ctext">${rich(s.after.text)}</div></div></div>`;
+  } else if (t === "step") {
+    inner = `<div class="stephead"><span class="num">${esc(s.n)}</span><span class="steptxt">${rich(s.text)}</span></div>
+      ${s.box ? `<div class="box">${rich(s.box)}</div>` : ""}`;
+  } else if (t === "prompt") {
+    inner = `<div class="plab">${esc(s.label || "복사해서 쓰기")}</div><div class="box pbox">${rich(s.prompt)}</div>
+      ${s.how ? `<div class="sub">${rich(s.how)}</div>` : ""}`;
+  } else if (t === "note") {
+    inner = `<div class="note">⚠ ${rich(s.text)}</div>${s.sub ? `<div class="sub">${rich(s.sub)}</div>` : ""}`;
+  } else if (t === "cta") {
+    const kw = BRAND.cta.keyword;
+    // 캡션 마지막 줄과 같은 말이 되도록 문구는 brand.json에서만 가져온다(2026-12-18 운영기준)
+    inner = s.cta === "follow"
+      ? `<div class="ctabig">@nextbite.kr</div><div class="txt">${rich(BRAND.cta.reel_follow_card)}</div>`
+      : `<div class="ctabig">댓글에 <b class="hl">'${esc(kw)}'</b></div><div class="txt">${rich(BRAND.cta.card_line.replace(/^댓글에 '[^']*'\s*/, ""))}</div>`;
+  } else {
+    throw new Error(`장면 종류 모름: ${t}`);
+  }
+  return `<section class="scene" id="s${i}">${inner}</section>`;
+}
+
+const font = fontFile();
+const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+${font ? `@font-face{font-family:NB;src:url('${pathToFileURL(font).href}');font-weight:100 900;}` : ""}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-family:NB,'Noto Sans KR','Malgun Gothic',sans-serif;color:${C.text};word-break:keep-all}
+.title{position:absolute;left:84px;right:84px;top:${SAFE_TOP + 20}px;font-size:78px;font-weight:900;line-height:1.22;letter-spacing:-1px}
+.hl{color:${C.accent};font-weight:900}
+.slot{color:${C.accent};text-decoration:underline;text-underline-offset:8px}
+.rule{position:absolute;left:84px;right:84px;top:${SAFE_TOP + 228}px;height:4px;background:${C.line}}
+.bar{position:absolute;left:84px;top:${SAFE_TOP + 228}px;height:4px;background:${C.accent};width:0}
+.stage{position:absolute;left:84px;right:84px;top:${SAFE_TOP + 300}px;bottom:${SAFE_BOTTOM + 150}px;display:flex;align-items:center}
+.scene{display:none;width:100%}
+.kicker{font-size:40px;color:${C.muted};font-weight:700;margin-bottom:16px}
+.big{font-size:230px;font-weight:900;color:${C.accent};line-height:1;letter-spacing:-6px}
+.txt{font-size:62px;font-weight:800;line-height:1.3;margin-top:30px}
+.sub{font-size:44px;font-weight:600;color:${C.muted};line-height:1.35;margin-top:26px}
+.cmp{display:flex;flex-direction:column;gap:18px}
+.card{background:${C.bg2};border:3px solid ${C.line};border-radius:28px;padding:34px 40px}
+.card.after{border-color:${C.accent}}
+.lab{font-size:38px;color:${C.muted};font-weight:700;margin-bottom:10px}
+.after .lab{color:${C.accent}}
+.ctext{font-size:58px;font-weight:800;line-height:1.28}
+.arrow{font-size:64px;color:${C.accent};text-align:center;line-height:1}
+.stephead{display:flex;align-items:flex-start;gap:30px}
+.num{flex:none;width:120px;height:120px;border-radius:60px;background:${C.accent};color:${C.bg};font-size:72px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steptxt{font-size:66px;font-weight:800;line-height:1.25;padding-top:12px}
+.box{margin-top:40px;background:${C.bg2};border:3px solid ${C.line};border-radius:28px;padding:36px 40px;font-size:50px;font-weight:600;line-height:1.4}
+.plab{font-size:42px;font-weight:800;color:${C.accent}}
+.pbox{margin-top:22px}
+.note{font-size:62px;font-weight:800;line-height:1.3}
+.ctabig{font-size:96px;font-weight:900;line-height:1.15}
+.src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
+</style></head><body>
+<div class="title">${rich(reel.fixed_title)}</div><div class="rule"></div><div class="bar" id="bar"></div>
+<div class="stage">${reel.scenes.map(sceneHTML).join("")}</div>
+<div class="src">${reel.source ? "출처: " + esc(reel.source) : ""}</div>
+<script>
+const D=${JSON.stringify(reel.scenes.map((s) => s.dur))}, T=D.reduce((a,b)=>a+b,0);
+window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+D[i]){idx=i;break}acc+=D[i]}
+ const u=Math.max(0,t-acc), p=Math.min(1,u/0.18), e=1-Math.pow(1-p,3);
+ document.querySelectorAll('.scene').forEach((el,i)=>{el.style.display=i===idx?'block':'none'});
+ const el=document.getElementById('s'+idx);
+ el.style.opacity=e; el.style.transform='translateY('+((1-e)*46)+'px) scale('+(0.95+0.05*e+0.025*Math.min(1,u/D[idx]))+')';
+ el.style.transformOrigin='left center';
+ document.getElementById('bar').style.width=(912*Math.min(1,t/T))+'px';};
+</script></body></html>`;
+
+const total = reel.scenes.reduce((a, s) => a + s.dur, 0);
+const cuts = []; { let acc = 0; for (const s of reel.scenes.slice(0, -1)) { acc += s.dur; cuts.push(+acc.toFixed(3)); } }
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nbreel-"));
+const htmlFile = path.join(tmp, "reel.html");
+fs.writeFileSync(htmlFile, html, "utf8");
+
+const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true,
+  args: ["--allow-file-access-from-files", "--disable-gpu", "--hide-scrollbars"] });
+const page = await browser.newPage();
+await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
+await page.goto(pathToFileURL(htmlFile).href, { waitUntil: "load" });
+await page.evaluate(() => document.fonts.ready);
+
+// 넘침 검사: 장면 내용이 무대 밖(아래 안전 영역 포함)으로 나가면 멈춘다
+const over = await page.evaluate((n) => {
+  const bad = []; const stage = document.querySelector(".stage").getBoundingClientRect();
+  const title = document.querySelector(".title").getBoundingClientRect();
+  const lines = Math.round(title.height / parseFloat(getComputedStyle(document.querySelector(".title")).lineHeight));
+  if (lines > 2) bad.push(`고정 제목이 ${lines}줄(2줄까지)`);
+  for (let i = 0; i < n; i++) { window.setT(-1); document.querySelectorAll(".scene").forEach((e, j) => { e.style.display = j === i ? "block" : "none"; e.style.transform = "none"; });
+    const r = document.getElementById("s" + i).getBoundingClientRect();
+    if (r.bottom > stage.bottom + 1 || r.top < stage.top - 1 || r.right > stage.right + 1) bad.push(`${i + 1}번째 장면이 무대 밖으로 넘침`); }
+  return bad;
+}, reel.scenes.length);
+if (over.length) { await browser.close(); console.error("[넘침] " + over.join(" / ")); process.exit(2); }
+
+const frames = Math.round(total * fps);
+const fdir = path.join(tmp, "frames"); fs.mkdirSync(fdir);
+for (let f = 0; f < frames; f++) {
+  await page.evaluate((t) => window.setT(t), f / fps);
+  await page.screenshot({ path: path.join(fdir, String(f).padStart(4, "0") + ".jpg"), type: "jpeg", quality: 92 });
+}
+await page.evaluate((t) => window.setT(t), Math.min(0.9, reel.scenes[0].dur - 0.05));
+await page.screenshot({ path: path.join(outDir, "cover.png") });
+await browser.close();
+
+// 소리: 직접 만든 음원(0초 킥, 0.5초 박자, 엇박 하이햇, 잔잔한 화음, 전환마다 짧은 틱), 마지막 0.3초 줄임
+const tick = cuts.map((c) => `0.35*sin(2*PI*1700*(t-${c}))*exp(-(t-${c})*45)*gte(t,${c})`).join("+") || "0";
+const expr = [
+  "0.85*sin(2*PI*(48+110*exp(-mod(t,0.5)*26))*mod(t,0.5))*exp(-mod(t,0.5)*9)",
+  "0.10*(random(0)*2-1)*exp(-mod(t+0.25,0.5)*70)",
+  "0.05*(sin(2*PI*220*t)+sin(2*PI*277.18*t)+sin(2*PI*329.63*t))",
+  tick,
+].join("+");
+const wav = path.join(tmp, "a.wav");
+const run = (cmd, a) => { const r = spawnSync(cmd, a, { encoding: "utf8" }); if (r.status !== 0) { console.error(r.stderr?.slice(-1500)); process.exit(1); } return r; };
+run("ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", `aevalsrc='${expr}':s=48000:d=${total}`,
+  "-af", `afade=t=out:st=${Math.max(0, total - 0.3)}:d=0.3,volume=0.9`, "-ac", "2", wav]);
+const mp4 = path.join(outDir, "reel.mp4");
+run("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(fps), "-i", path.join(fdir, "%04d.jpg"), "-i", wav,
+  "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-preset", "medium", "-crf", "20", "-r", String(fps),
+  "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart", mp4]);
+// 첫 0.5초 음량 확인
+const vd = spawnSync("ffmpeg", ["-hide_banner", "-t", "0.5", "-i", mp4, "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
+const mean = Number((vd.stderr.match(/mean_volume: (-?[\d.]+) dB/) || [])[1]);
+const peak = Number((vd.stderr.match(/max_volume: (-?[\d.]+) dB/) || [])[1]);
+fs.rmSync(tmp, { recursive: true, force: true });
+const meta = { duration: +total.toFixed(2), fps, frames, scenes: reel.scenes.length, cuts,
+  first_half_sec_mean_db: mean, first_half_sec_peak_db: peak, made_at: new Date().toISOString() };
+fs.writeFileSync(path.join(outDir, "reel_meta.json"), JSON.stringify(meta, null, 1) + "\n");
+console.log(`만듦 ${path.relative(ROOT, mp4)} · ${meta.duration}초 · 장면 ${meta.scenes}개 · 첫 0.5초 음량 평균 ${mean}dB/최대 ${peak}dB`);

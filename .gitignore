@@ -14,3 +14,7 @@ prompts/
 logs/
 메타_개발자_세팅_가이드.md
 개인PC_정리_프롬프트.md
+
+# 릴스 렌더용 노드 패키지
+node_modules/
+content/*/frames/
