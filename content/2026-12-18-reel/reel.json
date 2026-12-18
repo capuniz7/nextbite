@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-18",
+ "slot": "reel",
+ "format": "reel",
+ "purpose": "인지",
+ "title": "말 한 줄로 수식 든 가계부 표 — Claude Sheets 무료 포함",
+ "tags": ["tool"],
+ "usable_today": true,
+ "fixed_title": "말 한 줄이면 가계부가\n**수식 든 표**로 완성",
+ "source": "Anthropic 공식 변경 기록 · Claude 도움말 2026.12.17(현지)",
+ "hook": {
+  "screen": "채팅 한 줄 → 합계 수식이 든 가계부 표",
+  "sound": "0초 킥 박자",
+  "first_line": "가계부, 말 한 줄로 수식 든 표가 됩니다"
+ },
+ "scenes": [
+  {
+   "type": "screen",
+   "dur": 1.8,
+   "app": "AI 채팅 (예시)",
+   "rows": [
+    {"text": "이번 달 가계부 표 만들어 줘", "me": true},
+    {"text": "식비 300,000"},
+    {"text": "교통 100,000"},
+    {"text": "합계 =SUM → 400,000"}
+   ],
+   "result": "수식 든 표 완성"
+  },
+  {
+   "type": "compare",
+   "dur": 1.6,
+   "before": {"label": "전", "text": "빈 표 열고\n수식 검색"},
+   "after": {"label": "후", "text": "말 한 줄로\n수식 든 표"}
+  },
+  {
+   "type": "step",
+   "dur": 1.4,
+   "n": "1",
+   "text": "클로드에 말하기",
+   "box": "이번 달 가계부 표 만들어 줘"
+  },
+  {
+   "type": "prompt",
+   "dur": 2.0,
+   "label": "복사해서 쓰기",
+   "prompt": "[항목]별 예산 표를 만들고 합계와 남은 돈 수식을 넣어 줘"
+  },
+  {
+   "type": "step",
+   "dur": 1.5,
+   "n": "2",
+   "text": "칸에 = 치고 말로 설명",
+   "box": "Write this formula 누르기"
+  },
+  {
+   "type": "step",
+   "dur": 1.3,
+   "n": "3",
+   "text": "엑셀 파일로 받기",
+   "box": ".xlsx · CSV 내려받기"
+  },
+  {
+   "type": "note",
+   "dur": 1.4,
+   "text": "무료 요금제 포함\n순차 적용 중",
+   "sub": "안 보이면 아직 적용 전"
+  },
+  {"type": "cta", "dur": 1.8, "cta": "follow", "text": ""}
+ ],
+ "topics": [
+  {
+   "key": "Anthropic-ClaudeSheets-정식출시-무료포함-20261217",
+   "source_urls": [
+    "https://claude.com/changelog/claude-sheets-is-generally-available",
+    "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+   ]
+  }
+ ],
+ "caption": {
+  "hook": "가계부, 말 한 줄로 수식 든 표가 됩니다",
+  "items": [
+   {"text": "앤트로픽이 12/17(현지) 'Claude Sheets'를 정식 출시했습니다. 무료 요금제 포함, 순차 적용 중입니다.", "source": "Anthropic 변경 기록"},
+   {"text": "만든 표는 .xlsx·CSV로 내려받을 수 있습니다. 엑셀 매크로는 지원하지 않습니다.", "source": "Claude 도움말"}
+  ],
+  "hashtags": ["#AI", "#AI뉴스", "#nextbite", "#클로드", "#가계부", "#엑셀", "#업무팁"]
+ }
+}
