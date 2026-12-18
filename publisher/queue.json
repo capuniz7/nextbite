@@ -680,7 +680,7 @@
       "slot": "am",
       "publish_at": "2026-12-18T09:08:48+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-18-am/out/01.png",
         "content/2026-12-18-am/out/02.png",
@@ -700,7 +700,13 @@
       "pickle": null,
       "approved_hash": "84b0e35e723c08dc4b4b94ba91741114423d608a2348dc63ce681bc789a1730c",
       "approved_at": "2026-12-18T07:10:00+09:00",
-      "approved_note": "자체 승인 12/18 07:09 · 검사 통과 · 넘침 없음 · 출처 5건 · 5장"
+      "approved_note": "자체 승인 12/18 07:09 · 검사 통과 · 넘침 없음 · 출처 5건 · 5장",
+      "ig_media_id": "18042005165851094",
+      "ig_permalink": "https://www.instagram.com/p/DhEbskmjec8/",
+      "threads_id": "18509028769105974",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DhEbwe9EUDc",
+      "threads_reply_id": "17970065133217911",
+      "published_at": "2026-12-18T09:10:42+09:00"
     }
   ]
 }
