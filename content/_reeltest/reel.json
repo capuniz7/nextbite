@@ -8,7 +8,7 @@
   "tool"
  ],
  "usable_today": true,
- "fixed_title": "사진 한 장이\n**소리 있는 30초 영상**으로",
+ "fixed_title": "사진첩 사진 한 장이\n**소리 있는 영상**으로",
  "source": "메타 공식 발표 · Engadget 2026.12.16",
  "hook": {
   "screen": "큰 숫자 30초 + 사진→영상",
@@ -17,11 +17,19 @@
  },
  "scenes": [
   {
-   "type": "result",
-   "dur": 1.6,
-   "kicker": "메타 Muse Video 2",
-   "big": "30초",
-   "text": "소리까지 한 번에"
+   "type": "screen",
+   "dur": 1.8,
+   "app": "사진첩",
+   "rows": [
+    {
+     "text": "여행 사진 1장"
+    },
+    {
+     "text": "이걸 5초 영상으로 만들어 줘",
+     "me": true
+    }
+   ],
+   "result": "▶ 소리 있는 영상 완성"
   },
   {
    "type": "compare",
@@ -68,8 +76,8 @@
   {
    "type": "cta",
    "dur": 1.8,
-   "cta": "keyword",
-   "text": "이용법 정리 DM으로 보내드려요"
+   "cta": "follow",
+   "text": ""
   }
  ],
  "topics": [

@@ -51,6 +51,11 @@ function sceneHTML(s, i) {
   } else if (t === "compare") {
     inner = `<div class="cmp"><div class="card before"><div class="lab">${esc(s.before.label)}</div><div class="ctext">${rich(s.before.text)}</div></div>
       <div class="arrow">↓</div><div class="card after"><div class="lab">${esc(s.after.label)}</div><div class="ctext">${rich(s.after.text)}</div></div></div>`;
+  } else if (t === "screen") {
+    // 익숙한 화면(채팅·사진첩·문서 등 일반 모양) 위에 결과를 보여 준다 — 특정 앱 로고·고유 디자인은 그리지 않는다
+    const rows = (s.rows || []).map((r) => `<div class="row ${r.me ? "me" : ""}">${rich(r.text)}</div>`).join("");
+    inner = `<div class="phone"><div class="pbar"><span class="dot"></span>${esc(s.app || "")}</div>${rows}
+      ${s.result ? `<div class="res">${rich(s.result)}</div>` : ""}</div>`;
   } else if (t === "step") {
     inner = `<div class="stephead"><span class="num">${esc(s.n)}</span><span class="steptxt">${rich(s.text)}</span></div>
       ${s.box ? `<div class="box">${rich(s.box)}</div>` : ""}`;
@@ -102,6 +107,12 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .pbox{margin-top:22px}
 .note{font-size:62px;font-weight:800;line-height:1.3}
 .ctabig{font-size:96px;font-weight:900;line-height:1.15}
+.phone{background:${C.bg2};border:3px solid ${C.line};border-radius:36px;padding:28px 34px 36px}
+.pbar{font-size:36px;color:${C.muted};font-weight:700;display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:2px solid ${C.line};margin-bottom:22px}
+.dot{width:18px;height:18px;border-radius:9px;background:${C.accent};display:inline-block}
+.row{font-size:46px;font-weight:600;line-height:1.35;background:${C.bg};border-radius:24px;padding:18px 26px;margin:14px 0;max-width:88%}
+.row.me{margin-left:auto;background:#1d2530}
+.res{margin-top:22px;font-size:58px;font-weight:900;color:${C.accent};line-height:1.25}
 .src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
 </style></head><body>
 <div class="title">${rich(reel.fixed_title)}</div><div class="rule"></div><div class="bar" id="bar"></div>
