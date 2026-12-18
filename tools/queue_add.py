@@ -195,6 +195,9 @@ def check_reel(reel, reel_dir):
         e.append("CTA는 정확히 1개, 마지막 장면에만 둡니다")
     elif sc[-1].get("cta", "keyword") not in ("keyword", "follow"):
         e.append("마지막 장면 cta는 keyword('가이드') 또는 follow 중 하나입니다")
+    elif reel.get("date", "") <= "2026-12-22" and sc[-1].get("cta", "keyword") != "follow":
+        # 2026-12-18 튄 이유 벤치마크: 시험 1(첫 릴스 3편)은 도달이 목적 → CTA는 팔로우 1개, 키워드는 캐러셀에서만
+        e.append("12/22까지(시험 1) 릴스 CTA는 팔로우(\"cta\": \"follow\")만 씁니다 — 운영기준 0-1 벤치마크 반영")
     ft = reel.get("fixed_title", "")
     if len([l for l in ft.split("\n") if l.strip()]) != 2:
         e.append("고정 제목은 2줄입니다(줄바꿈 1번)")
