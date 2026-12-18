@@ -4,7 +4,8 @@
 - 하루 1건, 아침 9시(brand.json publish_windows_kst 창 안 무작위). 저녁 편 없음
 - 카드 5~10장(2026-12-16 사용자: 5장 고정 아님, 조회·팔로우에 맞으면 10장까지):
   첫 장 후킹(hook) / 가운데 3~8장 news·point·prompt(뉴스형은 news 1장 이상) / 마지막 장 cta(뉴스형은 보조 소식 side 포함)
-  기본은 5장: 1 후킹 / 2 사실관계(news) / 3 달라지는 점(point) / 4 주의점(point) / 5 보조 소식+CTA
+  「기본 5장」은 없다. 장 수·형식은 최근 터진 게시물과 성과를 보고 정한다(2026-12-18 사용자: 같은 틀 반복 금지)
+- 같은 틀 4편 연속 금지(2026-12-18): 직전 3편과 형식·장 구성(장 종류 순서)이 모두 같으면 대기열에 넣지 않는다
 - CTA 1개, 댓글 키워드 '가이드' 고정. 캡션: 첫 줄 결론 / ①②③ 소식별 + 출처 / CTA / 해시태그 6~8개 / 팔로우 1줄
 - 쓰레드: 캡션 복사 금지, 첫 줄 검색 키워드, 4~6문단, CTA 없음
 - 승인 흐름: 여기서는 승인하지 않는다. 2026-12-16 사용자부터 제작 작업(Claude)이 검사·자체 점검을 통과한 뒤
@@ -119,10 +120,33 @@ def spec_errors(deck):
     return e
 
 
+def shape(deck):
+    return (deck.get("format", "news"), tuple(s["type"] for s in deck["slides"]))
+
+
+def repeat_errors(deck, deck_dir):
+    """2026-12-18 사용자: 성과 없는 같은 형식이 계속 자동 발행됨 → 직전 3편과 틀이 모두 같으면 막는다."""
+    if deck_dir.name.startswith("_"):      # 비상 재고·샘플은 제외
+        return []
+    prev = []
+    for d in sorted((ROOT / "content").glob("20??-??-??-*"), reverse=True):
+        if d == deck_dir or d.name[:10] >= deck["date"] or not (d / "deck.json").exists():
+            continue
+        prev.append(json.loads((d / "deck.json").read_text(encoding="utf-8")))
+        if len(prev) == 3:
+            break
+    if len(prev) == 3 and all(shape(p) == shape(deck) for p in prev):
+        f, kinds = shape(deck)
+        return [f"직전 3편과 같은 틀입니다({f} · {len(kinds)}장 · {' / '.join(kinds)}). "
+                "형식(news↔save)·장 수·장 구성 중 하나 이상을 바꾸세요(같은 틀 4편 연속 금지)"]
+    return []
+
+
 def check(deck, deck_dir):
     errors, notes = [], []
     out = deck_dir / "out"
-    files = [out / f"{i:02d}.png" for i in range(1, 6)]
+    # 2026-12-18: 장 수만큼 올린다(예전엔 01~05만 넣어서 6장 이상이 잘렸음)
+    files = [out / f"{i:02d}.png" for i in range(1, len(deck["slides"]) + 1)]
     tfiles = [out / "01.png", out / "threads_summary.png"]
     for f in files + tfiles:
         if not f.exists():
@@ -137,6 +161,7 @@ def check(deck, deck_dir):
     if len(hook) > 500:
         errors.append(f"쓰레드 본문 {len(hook)}자 (500자 이하)")
     errors += spec_errors(deck)
+    errors += repeat_errors(deck, deck_dir)
     if not errors:
         cap = build_caption(deck)
         if len(cap) > 2200:
