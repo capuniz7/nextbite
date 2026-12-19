@@ -121,7 +121,7 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 <script>
 const D=${JSON.stringify(reel.scenes.map((s) => s.dur))}, T=D.reduce((a,b)=>a+b,0);
 window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+D[i]){idx=i;break}acc+=D[i]}
- const u=Math.max(0,t-acc), p=Math.min(1,u/0.18), e=1-Math.pow(1-p,3);
+ const u=Math.max(0,t-acc), p=Math.min(1,u/0.18), e=idx===0?1:1-Math.pow(1-p,3); // 첫 장면은 0프레임부터 다 보인다(릴스 썸네일·0초 결과)
  document.querySelectorAll('.scene').forEach((el,i)=>{el.style.display=i===idx?'block':'none'});
  const el=document.getElementById('s'+idx);
  el.style.opacity=e; el.style.transform='translateY('+((1-e)*46)+'px) scale('+(0.95+0.05*e+0.025*Math.min(1,u/D[idx]))+')';
