@@ -56,6 +56,13 @@ function sceneHTML(s, i) {
     const rows = (s.rows || []).map((r) => `<div class="row ${r.me ? "me" : ""}">${rich(r.text)}</div>`).join("");
     inner = `<div class="phone"><div class="pbar"><span class="dot"></span>${esc(s.app || "")}</div>${rows}
       ${s.result ? `<div class="res">${rich(s.result)}</div>` : ""}</div>`;
+  } else if (t === "receipt") {
+    // 종이 영수증 → 표: 0초부터 둘 다 보이고, 스캔 줄이 내려가며 해당 줄이 켜진다(2026-12-22, 첫 릴스 평균 시청 1.9초 → 첫 화면에 움직임)
+    const it = s.items || [];
+    inner = `<div class="rc ${s.only ? "only-" + s.only : ""}"><div class="paper"><div class="ph">${esc(s.shop || "영수증 (예시)")}</div>${it.map((r) => `<div class="pl"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}
+      <div class="pl tot"><span>${esc(s.total[0])}</span><span>${esc(s.total[1])}</span></div><div class="scan"></div></div>
+      <div class="sheet"><div class="sh"><span class="dot"></span>${esc(s.file || "영수증.xlsx")}</div>${it.map((r) => `<div class="sl"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}
+      <div class="sl tot"><span>${esc(s.total[0])}</span><span>${esc(s.total[1])}</span></div></div></div>${s.text ? `<div class="txt rct">${rich(s.text)}</div>` : ""}`;
   } else if (t === "step") {
     inner = `<div class="stephead"><span class="num">${esc(s.n)}</span><span class="steptxt">${rich(s.text)}</span></div>
       ${s.box ? `<div class="box">${rich(s.box)}</div>` : ""}`;
@@ -113,6 +120,21 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .row{font-size:46px;font-weight:600;line-height:1.35;background:${C.bg};border-radius:24px;padding:18px 26px;margin:14px 0;max-width:88%}
 .row.me{margin-left:auto;background:#1d2530}
 .res{margin-top:22px;font-size:58px;font-weight:900;color:${C.accent};line-height:1.25}
+.rc{display:flex;gap:26px;align-items:stretch}
+.paper{position:relative;overflow:hidden;flex:0 0 420px;background:#fbfaf5;color:#16181c;padding:34px 28px 44px;transform:rotate(-2.5deg);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.ph{font-size:36px;font-weight:900;text-align:center;padding-bottom:20px;border-bottom:4px dashed #999;margin-bottom:12px}
+.pl,.sl{display:flex;justify-content:space-between;font-size:46px;font-weight:700;height:104px;align-items:center;white-space:nowrap}
+.pl.tot{border-top:4px dashed #999;font-weight:900}
+.scan{position:absolute;left:0;right:0;top:0;height:10px;background:${C.accent};box-shadow:0 0 40px 18px ${C.accent}}
+.sheet{flex:1;background:${C.bg2};border:4px solid ${C.accent};border-radius:22px;overflow:hidden}
+.sh{height:92px;padding:0 24px;font-size:36px;font-weight:800;display:flex;align-items:center;gap:14px;background:#1d2530}
+.sl{padding:0 24px;border-top:2px solid ${C.line}}
+.sl.on{background:${C.accent};color:${C.bg}}
+.sl.tot{font-weight:900;color:${C.accent}}
+.sl.tot.on{color:${C.bg}}
+.rct{margin-top:44px}
+.only-paper .sheet,.only-sheet .paper{display:none}
+.only-paper .paper{flex:0 0 640px;margin:0 auto}
 .src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
 </style></head><body>
 <div class="title">${rich(reel.fixed_title)}</div><div class="rule"></div><div class="bar" id="bar"></div>
@@ -126,6 +148,8 @@ window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+
  const el=document.getElementById('s'+idx);
  el.style.opacity=e; el.style.transform='translateY('+((1-e)*46)+'px) scale('+(0.95+0.05*e+0.025*Math.min(1,u/D[idx]))+')';
  el.style.transformOrigin='left center';
+ const sc=el.querySelector('.scan'); if(sc){const q=Math.min(1,(u/D[idx])*1.15), pp=sc.parentElement; sc.style.top=(q*(pp.clientHeight-10))+'px';
+  const L=el.querySelectorAll('.sl'); const k=Math.min(L.length-1,Math.floor(q*L.length)); L.forEach((x,j)=>x.classList.toggle('on',j===k));}
  document.getElementById('bar').style.width=(912*Math.min(1,t/T))+'px';};
 </script></body></html>`;
 

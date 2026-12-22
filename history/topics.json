@@ -280,6 +280,12 @@
       "key": "Anthropic-ClaudeSheets-정식출시-무료포함-20261217",
       "title": "말 한 줄로 수식 든 가계부 표 — Claude Sheets 무료 포함",
       "slot": "reel"
+    },
+    {
+      "date": "2026-12-22",
+      "key": "Anthropic-Sonnet5.6-무료기본-영수증엑셀-20261221",
+      "title": "영수증 사진 한 장을 엑셀 파일로 — 무료 클로드 기본 모델 Sonnet 5.6",
+      "slot": "reel"
     }
   ]
 }

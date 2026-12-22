@@ -1,0 +1,17 @@
+{
+ "duration": 11.3,
+ "fps": 30,
+ "frames": 339,
+ "scenes": 7,
+ "cuts": [
+  2,
+  3.4,
+  5.3,
+  6.7,
+  8.2,
+  9.7
+ ],
+ "first_half_sec_mean_db": -17.5,
+ "first_half_sec_peak_db": -4.7,
+ "made_at": "2026-12-22T05:48:56.592Z"
+}

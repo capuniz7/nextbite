@@ -729,6 +729,30 @@
       "ig_media_id": "18447976081183801",
       "ig_permalink": "https://www.instagram.com/reel/DhFrWODBzH4/",
       "published_at": "2026-12-18T20:46:17+09:00"
+    },
+    {
+      "id": "NB20261222-reel",
+      "kind": "reel",
+      "title": "영수증 사진 한 장을 엑셀 파일로 — 무료 클로드 기본 모델 Sonnet 5.6",
+      "slot": "reel",
+      "publish_at": "2026-12-22T20:34:27+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-22-reel/out/reel.mp4"
+      ],
+      "threads_files": [
+        "content/2026-12-22-reel/out/cover.png"
+      ],
+      "caption": "영수증 손으로 적던 총무님, 사진 한 장이면 됩니다\n\n① 클로드 채팅창에서 +를 눌러 사진을 넣고 「엑셀 파일로 만들어 줘」라고 쓰면 됩니다. 파일 만들기는 무료 요금제에서도 됩니다.\n(출처: Claude 도움말)\n\n② 무료 요금제의 기본 모델이 12/21(현지) Sonnet 5.6으로 바뀌었습니다. 유료 전용 Opus 5.6은 무료에서 쓸 수 없습니다.\n(출처: Anthropic 발표)\n\n③ 무료는 사용 한도가 있고 5시간마다 초기화됩니다. 금액은 영수증과 꼭 대조하세요. 화면 속 영수증은 예시입니다.\n(출처: Claude 도움말)\n\n#AI #AI뉴스 #nextbite #클로드 #엑셀 #영수증정리 #업무팁\n\n👉 @nextbite.kr 팔로우하면 매일 밤 9시, 오늘 나온 AI 15초 사용법",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43d26d354fcd814e962afeff7ad7d651",
+      "pickle": null,
+      "threads_text": "클로드 무료 버전 기본 모델이 바뀌었어. 12/21(현지)부터 Sonnet 5.6이야.\n\n바뀐 김에 하나 해 봐. 영수증 사진을 올리고 「엑셀 파일로 만들어 줘」라고 쓰면 표로 정리된 파일을 받을 수 있어.\n\n사진은 채팅창 + 버튼으로 넣고, 파일은 대화창에서 바로 내려받으면 돼.\n\n대신 글자를 잘못 읽을 수 있으니까 금액은 영수증이랑 한 번 맞춰 봐.\n\n무료는 사용 한도가 있고 5시간마다 초기화돼.",
+      "threads_topic": "AI",
+      "threads_reply_intro": "무료로 되는 것, 유료 한도 혜택 기간, 출처는 자료 페이지에 정리해 뒀어요.",
+      "approved_hash": "81336519211b9a1885ba9090c0ea3d6f78c5728eea7ff5807f6dcb87be173611",
+      "approved_at": "2026-12-22T15:01:36+09:00",
+      "approved_note": "자체 승인 12/22 15:0x · 검사 통과 · 넘침 없음 · 출처 4건 · 릴스 11.3초"
     }
   ]
 }
