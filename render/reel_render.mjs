@@ -63,6 +63,11 @@ function sceneHTML(s, i) {
       <div class="pl tot"><span>${esc(s.total[0])}</span><span>${esc(s.total[1])}</span></div><div class="scan"></div></div>
       <div class="sheet"><div class="sh"><span class="dot"></span>${esc(s.file || "영수증.xlsx")}</div>${it.map((r) => `<div class="sl"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")}
       <div class="sl tot"><span>${esc(s.total[0])}</span><span>${esc(s.total[1])}</span></div></div></div>${s.text ? `<div class="txt rct">${rich(s.text)}</div>` : ""}`;
+  } else if (t === "relay") {
+    // 창 두 개 사이를 메시지 카드가 건너간다. 0프레임부터 두 창이 보이고 카드가 도착하면 받는 창이 켜진다(2026-12-23, 첫 장면에 움직임)
+    const win = (w, k) => `<div class="win ${k}"><div class="wh"><span class="dot"></span>${rich(w.name)}</div><div class="wm">${rich(w.msg)}</div></div>`;
+    inner = `<div class="relay ${s.back ? "back" : ""}">${win(s.from, "wa")}<div class="lane"><div class="fly">✉ ${rich(s.card)}</div></div>${win(s.to, "wb")}</div>
+      ${s.text ? `<div class="txt rct">${rich(s.text)}</div>` : ""}`;
   } else if (t === "step") {
     inner = `<div class="stephead"><span class="num">${esc(s.n)}</span><span class="steptxt">${rich(s.text)}</span></div>
       ${s.box ? `<div class="box">${rich(s.box)}</div>` : ""}`;
@@ -133,6 +138,15 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .sl.tot{font-weight:900;color:${C.accent}}
 .sl.tot.on{color:${C.bg}}
 .rct{margin-top:44px}
+.relay{display:flex;flex-direction:column}
+.win{background:${C.bg2};border:4px solid ${C.line};border-radius:28px;padding:22px 34px 28px}
+.wh{font-size:36px;font-weight:800;color:${C.muted};display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.wm{font-size:48px;font-weight:800;line-height:1.3;min-height:64px}
+.lane{position:relative;height:150px}
+.fly{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;background:${C.accent};color:${C.bg};font-size:40px;font-weight:900;border-radius:20px;padding:16px 28px;z-index:2}
+.win.on{border-color:${C.accent};background:#1f2a14}
+.win.on .wh{color:${C.accent}}
+.wait .wm{opacity:.28}
 .only-paper .sheet,.only-sheet .paper{display:none}
 .only-paper .paper{flex:0 0 640px;margin:0 auto}
 .src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
@@ -150,6 +164,9 @@ window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+
  el.style.transformOrigin='left center';
  const sc=el.querySelector('.scan'); if(sc){const q=Math.min(1,(u/D[idx])*1.15), pp=sc.parentElement; sc.style.top=(q*(pp.clientHeight-10))+'px';
   const L=el.querySelectorAll('.sl'); const k=Math.min(L.length-1,Math.floor(q*L.length)); L.forEach((x,j)=>x.classList.toggle('on',j===k));}
+ const fl=el.querySelector('.fly'); if(fl){const q=Math.min(1,(u/D[idx])/0.6), back=el.querySelector('.relay').classList.contains('back');
+  const lane=fl.parentElement, span=lane.clientHeight-fl.offsetHeight; fl.style.top=((back?1-q:q)*span)+'px';
+  const dst=el.querySelector(back?'.wa':'.wb'); dst.classList.toggle('wait',q<1); dst.classList.toggle('on',q>=1);}
  document.getElementById('bar').style.width=(912*Math.min(1,t/T))+'px';};
 </script></body></html>`;
 

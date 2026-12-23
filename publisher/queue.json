@@ -759,6 +759,30 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DhP9XVmHnUM",
       "threads_reply_id": "18000864738022373",
       "published_at": "2026-12-22T20:35:57+09:00"
+    },
+    {
+      "id": "NB20261223-reel",
+      "kind": "reel",
+      "title": "클로드 프로젝트끼리 메시지 보내기 (Pro·Max·Ultra 베타)",
+      "slot": "reel",
+      "publish_at": "2026-12-23T20:53:42+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-23-reel/out/reel.mp4"
+      ],
+      "threads_files": [
+        "content/2026-12-23-reel/out/cover.png"
+      ],
+      "caption": "설명 또 복붙하던 분, 클로드 프로젝트끼리 말이 갑니다\n\n① 한 프로젝트에서 다른 내 프로젝트로 메시지를 보낼 수 있어요. 12/22(현지) 공개, Pro·Max·Ultra 베타입니다.\n(출처: Claude 변경 기록)\n\n② 대화창에 상대 프로젝트 이름과 전할 내용을 말하면 됩니다. 처음에는 보낼지 먼저 묻고, 답장은 보낸 대화에 표시돼요.\n(출처: Claude Code 도움말)\n\n③ 베타라 바뀔 수 있고, 프로젝트 설정에서 메시지 기능을 끌 수 있어요. 화면 속 프로젝트는 예시입니다.\n(출처: Claude Code 도움말)\n\n#AI #AI뉴스 #nextbite #클로드 #업무자동화 #직장인팁 #생산성\n\n👉 @nextbite.kr 팔로우하면 매일 밤 9시, 오늘 나온 AI 15초 사용법",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/43f26d354fcd8181a650d8a2fc370592",
+      "pickle": null,
+      "threads_text": "클로드 프로젝트끼리 메시지를 보낼 수 있게 됐어. 12/22(현지)에 나온 베타야.\n\n전에 정한 내용을 다른 프로젝트에 다시 설명하던 사람이라면 볼 만해. 대화창에 「홍보 문구 프로젝트에 날짜 바뀐 거 알려 줘」처럼 말하면 돼.\n\n처음에는 보낼 내용을 보여 주고 물어봐. 이번만 허용, 항상 허용, 거부 중에 고르면 돼. 답장은 보낸 대화에 떠.\n\n대신 Pro·Max·Ultra 요금제만 되고, 내 프로젝트끼리만이야. 무료 요금제는 빠져 있어.",
+      "threads_topic": "AI",
+      "threads_reply_intro": "쓰는 순서, 허용 창 선택지, 끄는 곳, 출처는 자료 페이지에 정리해 뒀어요.",
+      "approved_hash": "97df008bf4f54fc4623f85f893493b6bead33b24b83d50fde6ac6191a3fa3502",
+      "approved_at": "2026-12-23T18:38:52+09:00",
+      "approved_note": "자체 승인 12/23 18:38 · 검사 통과 · 넘침 없음 · 출처 2건(Claude 변경 기록·도움말) · 장면 7개"
     }
   ]
 }

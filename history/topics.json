@@ -286,6 +286,12 @@
       "key": "Anthropic-Sonnet5.6-무료기본-영수증엑셀-20261221",
       "title": "영수증 사진 한 장을 엑셀 파일로 — 무료 클로드 기본 모델 Sonnet 5.6",
       "slot": "reel"
+    },
+    {
+      "date": "2026-12-23",
+      "key": "Anthropic-Claude-프로젝트간-메시지-베타-20261222",
+      "title": "클로드 프로젝트끼리 메시지 보내기 (Pro·Max·Ultra 베타)",
+      "slot": "reel"
     }
   ]
 }
