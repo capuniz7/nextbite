@@ -767,7 +767,7 @@
       "slot": "reel",
       "publish_at": "2026-12-23T20:56:42+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-23-reel/out/reel.mp4"
       ],
@@ -782,7 +782,13 @@
       "threads_reply_intro": "쓰는 순서, 허용 창 선택지, 끄는 곳, 출처는 자료 페이지에 정리해 뒀어요.",
       "approved_hash": "6f6ca2457b56f8a3e71f728fd0233c90fd3ebc0c1835943b3113a8ccbfcccb43",
       "approved_at": "2026-12-23T18:40:46+09:00",
-      "approved_note": "자체 승인 12/23 18:40 · 검사 통과 · 넘침 없음 · 출처 2건(Claude 변경 기록·도움말) · 장면 7개 · 새 버전 프로젝트 조건 추가"
+      "approved_note": "자체 승인 12/23 18:40 · 검사 통과 · 넘침 없음 · 출처 2건(Claude 변경 기록·도움말) · 장면 7개 · 새 버전 프로젝트 조건 추가",
+      "ig_media_id": "18119604002605318",
+      "ig_permalink": "https://www.instagram.com/reel/DhSkmj9pEKm/",
+      "threads_id": "18117553844615963",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DhSkqqUEVCU",
+      "threads_reply_id": "18126341116740104",
+      "published_at": "2026-12-23T20:57:52+09:00"
     }
   ]
 }
