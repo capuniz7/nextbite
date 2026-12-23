@@ -142,7 +142,7 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .win{background:${C.bg2};border:4px solid ${C.line};border-radius:28px;padding:22px 34px 28px}
 .wh{font-size:36px;font-weight:800;color:${C.muted};display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .wm{font-size:48px;font-weight:800;line-height:1.3;min-height:64px}
-.lane{position:relative;height:150px}
+.lane{position:relative;height:300px}
 .fly{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;background:${C.accent};color:${C.bg};font-size:40px;font-weight:900;border-radius:20px;padding:16px 28px;z-index:2}
 .win.on{border-color:${C.accent};background:#1f2a14}
 .win.on .wh{color:${C.accent}}
