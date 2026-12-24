@@ -75,7 +75,7 @@ function sceneHTML(s, i) {
     const tracks = (s.tracks || []).map((n, k) => `<div class="trk ${k ? "t2" : "t1"}"><span class="tn">${esc(n)}</span><span class="wave">${Array.from({ length: 34 }, () => "<b></b>").join("")}</span></div>`).join("");
     inner = `<div class="vid" data-thunder="${s.thunder_at ?? -1}" data-low="${s.low ? 1 : 0}"><div class="view">${towers}${drops}
       <svg class="bolt" viewBox="0 0 120 300"><polygon points="70,0 20,160 58,160 34,300 110,118 68,118 100,0"/></svg><div class="flash"></div>
-      <span class="ex">예시 화면</span><span class="chip">🔊 ${esc(s.chip || "소리 켜짐")}</span></div>${tracks}</div>
+      <span class="ex">예시 화면·소리</span><span class="chip">🔊 ${esc(s.chip || "소리 켜짐")}</span></div>${tracks}</div>
       ${s.text ? `<div class="txt vt">${rich(s.text)}</div>` : ""}`;
   } else if (t === "step") {
     inner = `<div class="stephead"><span class="num">${esc(s.n)}</span><span class="steptxt">${rich(s.text)}</span></div>
@@ -241,14 +241,17 @@ const tick = cuts.map((c) => `0.35*sin(2*PI*1700*(t-${c}))*exp(-(t-${c})*45)*gte
 // reel.sound === "rain": 화면 예시에 맞춰 직접 합성한 빗소리 + 번개 시각의 천둥(2026-12-24). 없으면 기존 소리
 const rain = [];
 if (reel.sound === "rain") {
-  rain.push("0.16*(random(3)*2-1)");
-  let acc = 0;
+  let acc = 0, lowAt = null;
+  for (const s of reel.scenes) { if (s.low && lowAt === null) lowAt = +acc.toFixed(3); acc += s.dur; }
+  // 「빗소리 작게」 장면(low)부터 화면 파형과 같이 빗소리를 줄인다
+  rain.push(`0.22*(random(3)*2-1)${lowAt === null ? "" : `*(1-0.75*gte(t,${lowAt}))`}`);
+  acc = 0;
   for (const s of reel.scenes) { if (s.thunder_at >= 0) { const c = +(acc + s.thunder_at).toFixed(3);
     rain.push(`(0.45*sin(2*PI*52*t)+0.30*(random(4)*2-1))*exp(-(t-${c})*3.5)*gte(t,${c})`); } acc += s.dur; }
 }
 const expr = [
   ...rain,
-  "0.85*sin(2*PI*(48+110*exp(-mod(t,0.5)*26))*mod(t,0.5))*exp(-mod(t,0.5)*9)",
+  `${reel.sound === "rain" ? 0.28 : 0.85}*sin(2*PI*(48+110*exp(-mod(t,0.5)*26))*mod(t,0.5))*exp(-mod(t,0.5)*9)`,
   "0.10*(random(0)*2-1)*exp(-mod(t+0.25,0.5)*70)",
   "0.05*(sin(2*PI*220*t)+sin(2*PI*277.18*t)+sin(2*PI*329.63*t))",
   tick,
