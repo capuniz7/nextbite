@@ -797,7 +797,7 @@
       "slot": "reel",
       "publish_at": "2026-12-24T20:40:19+09:00",
       "approved": true,
-      "status": "pending",
+      "status": "published",
       "files": [
         "content/2026-12-24-reel/out/reel.mp4"
       ],
@@ -812,7 +812,13 @@
       "threads_reply_intro": "요청 문장, 되는 것과 안 되는 것, 출처는 자료 페이지에 정리해 뒀어요.",
       "approved_hash": "ae848139b6f3cb99392362ded4d8965fa9e8ea7b6afb338c0bfbb26939e64448",
       "approved_at": "2026-12-24T18:30:03+09:00",
-      "approved_note": "자체 승인 12/24 18:30 재승인(빗소리 크기 화면과 맞춤) · 검사 통과 · 넘침 없음 · 출처 2건 · 11.9초"
+      "approved_note": "자체 승인 12/24 18:30 재승인(빗소리 크기 화면과 맞춤) · 검사 통과 · 넘침 없음 · 출처 2건 · 11.9초",
+      "ig_media_id": "17960932173343354",
+      "ig_permalink": "https://www.instagram.com/reel/DhVIHz_CciD/",
+      "threads_id": "18112835231244991",
+      "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DhVIMMpFW2u",
+      "threads_reply_id": "18038274548879833",
+      "published_at": "2026-12-24T20:46:45+09:00"
     }
   ]
 }
