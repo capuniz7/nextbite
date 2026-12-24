@@ -150,7 +150,7 @@ def repeat_errors(deck, deck_dir):
     return []
 
 
-REEL_SCENES = ("result", "compare", "screen", "receipt", "relay", "step", "prompt", "note", "cta")
+REEL_SCENES = ("result", "compare", "screen", "receipt", "relay", "video", "step", "prompt", "note", "cta")
 POLICY_TAGS = {"policy", "lawsuit", "regulation", "정책", "소송", "규제"}
 
 
@@ -189,8 +189,8 @@ def check_reel(reel, reel_dir):
             e.append(f"{n}번째 장면 종류 '{k}'는 없습니다({'/'.join(REEL_SCENES)})")
         if not 0.5 <= d <= 2.0:
             e.append(f"{n}번째 장면 {d}초 — 화면은 0.5~2초마다 바뀌어야 합니다")
-    if kinds[:1] and kinds[0] not in ("result", "compare", "screen", "receipt", "relay"):
-        e.append("첫 장면(0~2초)은 결과(relay: 창→창 전달, receipt: 종이→표, screen: 익숙한 화면 위 결과, compare: 전후, result: 숫자)여야 합니다 — 인사·로고·시리즈 띠로 시작 금지")
+    if kinds[:1] and kinds[0] not in ("result", "compare", "screen", "receipt", "relay", "video"):
+        e.append("첫 장면(0~2초)은 결과(video: 영상 화면+소리 트랙, relay: 창→창 전달, receipt: 종이→표, screen: 익숙한 화면 위 결과, compare: 전후, result: 숫자)여야 합니다 — 인사·로고·시리즈 띠로 시작 금지")
     if kinds.count("cta") != 1 or kinds[-1:] != ["cta"]:
         e.append("CTA는 정확히 1개, 마지막 장면에만 둡니다")
     elif sc[-1].get("cta", "keyword") not in ("keyword", "follow"):

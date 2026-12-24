@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-24",
+ "slot": "reel",
+ "format": "reel",
+ "purpose": "인지",
+ "title": "ChatGPT에서 말로 효과음·빗소리 넣기 (유료 요금제, 웹·데스크톱)",
+ "tags": [
+  "tool"
+ ],
+ "usable_today": true,
+ "sound": "rain",
+ "fixed_title": "효과음 찾아 헤맨 분,\n**말 한 줄**로 빗소리",
+ "source": "OpenAI 릴리스 노트 2026.12.23(현지) · 도움말",
+ "hook": {
+  "screen": "비 오는 창밖 영상이 화면을 채우고 0초부터 비·소리 파형이 움직이며 0.7초에 번개",
+  "sound": "0초부터 직접 만든 빗소리와 박자, 0.7초 천둥",
+  "first_line": "효과음 찾아 헤맨 분, ChatGPT에 말하면 빗소리가 붙습니다"
+ },
+ "scenes": [
+  {
+   "type": "video",
+   "dur": 1.8,
+   "tracks": [
+    "빗소리",
+    "천둥"
+   ],
+   "thunder_at": 0.7,
+   "chip": "빗소리 · 천둥"
+  },
+  {
+   "type": "prompt",
+   "dur": 2.0,
+   "label": "① 넣을 소리와 때를 말하기",
+   "prompt": "[빗소리]를 장면 내내 깔고 [번개 칠 때] 천둥 넣어 줘"
+  },
+  {
+   "type": "video",
+   "dur": 1.6,
+   "tracks": [
+    "빗소리",
+    "천둥"
+   ],
+   "thunder_at": 0.5,
+   "chip": "천둥 추가",
+   "text": "② 번개에 맞춰 **천둥**"
+  },
+  {
+   "type": "prompt",
+   "dur": 1.8,
+   "label": "③ 말로 고치기",
+   "prompt": "빗소리는 [더 작게], 천둥은 [2초 늦게]"
+  },
+  {
+   "type": "video",
+   "dur": 1.4,
+   "tracks": [
+    "빗소리",
+    "천둥"
+   ],
+   "thunder_at": 1.0,
+   "chip": "빗소리 작게",
+   "text": "다시 **틀어서** 확인",
+   "low": true
+  },
+  {
+   "type": "note",
+   "dur": 1.7,
+   "text": "**유료 요금제**만\n웹·데스크톱",
+   "sub": "ChatGPT Work · 추론 높게 (Instant 불가) · 순차 적용 중"
+  },
+  {
+   "type": "cta",
+   "dur": 1.6,
+   "cta": "follow",
+   "text": ""
+  }
+ ],
+ "topics": [
+  {
+   "key": "OpenAI-ChatGPT-소리생성-효과음-20261223",
+   "source_urls": [
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+   ]
+  }
+ ],
+ "caption": {
+  "hook": "효과음 찾아 헤맨 분, 이제 말로 넣습니다",
+  "items": [
+   {
+    "text": "ChatGPT Work에서 만드는 영상·애니메이션·게임에 효과음, 주변 소리, 연주 음악, 말소리를 글로 요청해 넣을 수 있어요. 12/23(현지) 공개, 순차 적용 중입니다.",
+    "source": "OpenAI 릴리스 노트"
+   },
+   {
+    "text": "모든 유료 요금제의 웹·데스크톱에서 됩니다. 추론을 높게 두고 써야 하며 Instant에서는 안 되고, 사용 한도가 있어요.",
+    "source": "OpenAI 도움말"
+   },
+   {
+    "text": "노래·가사, 목소리 복제, 음성 파일 올려 고치기는 안 됩니다. 영상 속 화면과 소리는 직접 만든 예시입니다.",
+    "source": "OpenAI 도움말"
+   }
+  ],
+  "hashtags": [
+   "#AI",
+   "#AI뉴스",
+   "#nextbite",
+   "#ChatGPT",
+   "#효과음",
+   "#영상편집",
+   "#콘텐츠제작"
+  ]
+ },
+ "threads": {
+  "keyword": "ChatGPT",
+  "topic_tag": "AI",
+  "hook": "ChatGPT에서 효과음을 말로 넣을 수 있게 됐어. 12/23(현지)에 나왔고 순차 적용 중이야.\n\n영상이나 애니메이션, 게임을 만들면서 「장면 내내 조용한 빗소리, 번개 칠 때 천둥」처럼 적으면 돼.\n\n마음에 안 들면 「빗소리는 더 작게, 천둥은 2초 늦게」처럼 다시 말하면 고쳐 줘.\n\n대신 유료 요금제의 웹·데스크톱에서만 돼. ChatGPT Work에서 추론을 높게 두고 써야 하고 Instant는 안 돼.\n\n노래 만들기랑 목소리 복제는 안 되니까 참고해.",
+  "reply_extra": "요청 문장, 되는 것과 안 되는 것, 출처는 자료 페이지에 정리해 뒀어요."
+ },
+ "notion": {
+  "title": "ChatGPT에서 말로 효과음 넣기",
+  "summary_line": "유료 요금제 웹·데스크톱, 요청 문장과 안 되는 것"
+ }
+}

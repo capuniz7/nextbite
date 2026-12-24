@@ -68,6 +68,15 @@ function sceneHTML(s, i) {
     const win = (w, k) => `<div class="win ${k}"><div class="wh"><span class="dot"></span>${rich(w.name)}</div><div class="wm">${rich(w.msg)}</div></div>`;
     inner = `<div class="relay ${s.back ? "back" : ""}">${win(s.from, "wa")}<div class="lane"><div class="fly">✉ ${rich(s.card)}</div></div>${win(s.to, "wb")}</div>
       ${s.text ? `<div class="txt rct">${rich(s.text)}</div>` : ""}`;
+  } else if (t === "video") {
+    // 무대를 꽉 채우는 영상 화면(비 오는 창밖) + 소리 트랙. 0프레임부터 비와 파형이 움직인다(2026-12-24, 설명 상자 대신 결과 화면)
+    const drops = Array.from({ length: 90 }, (_, k) => `<i class="drop" data-x="${(k * 137) % 912}" data-y="${(k * 271) % 560}" data-v="${900 + (k % 7) * 130}"></i>`).join("");
+    const towers = [[0, 170, 250], [180, 140, 340], [330, 200, 210], [545, 150, 300], [705, 210, 240]].map(([x, w, h]) => `<i class="tower" style="left:${x}px;width:${w}px;height:${h}px"></i>`).join("");
+    const tracks = (s.tracks || []).map((n, k) => `<div class="trk ${k ? "t2" : "t1"}"><span class="tn">${esc(n)}</span><span class="wave">${Array.from({ length: 34 }, () => "<b></b>").join("")}</span></div>`).join("");
+    inner = `<div class="vid" data-thunder="${s.thunder_at ?? -1}" data-low="${s.low ? 1 : 0}"><div class="view">${towers}${drops}
+      <svg class="bolt" viewBox="0 0 120 300"><polygon points="70,0 20,160 58,160 34,300 110,118 68,118 100,0"/></svg><div class="flash"></div>
+      <span class="ex">예시 화면</span><span class="chip">🔊 ${esc(s.chip || "소리 켜짐")}</span></div>${tracks}</div>
+      ${s.text ? `<div class="txt vt">${rich(s.text)}</div>` : ""}`;
   } else if (t === "step") {
     inner = `<div class="stephead"><span class="num">${esc(s.n)}</span><span class="steptxt">${rich(s.text)}</span></div>
       ${s.box ? `<div class="box">${rich(s.box)}</div>` : ""}`;
@@ -149,6 +158,20 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .wait .wm{opacity:.28}
 .only-paper .sheet,.only-sheet .paper{display:none}
 .only-paper .paper{flex:0 0 640px;margin:0 auto}
+.vid{background:${C.bg2};border:4px solid ${C.accent};border-radius:32px;overflow:hidden;padding-bottom:14px}
+.view{position:relative;height:520px;overflow:hidden;background:linear-gradient(#141f3a,#2b3d63)}
+.tower{position:absolute;bottom:0;background:#0b0f18;background-image:radial-gradient(#ffd86b 7px,transparent 8px);background-size:52px 62px}
+.drop{position:absolute;width:4px;height:54px;background:rgba(200,225,255,.75);border-radius:2px;transform:rotate(8deg)}
+.bolt{position:absolute;left:560px;top:10px;width:130px;height:320px;fill:#fff6a8;opacity:0}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.ex{position:absolute;left:22px;top:20px;font-size:30px;font-weight:700;background:rgba(0,0,0,.55);padding:6px 18px;border-radius:14px}
+.chip{position:absolute;right:22px;top:20px;font-size:38px;font-weight:900;background:${C.accent};color:${C.bg};padding:10px 24px;border-radius:18px}
+.trk{display:flex;align-items:center;gap:20px;height:96px;padding:0 26px;margin-top:12px}
+.tn{flex:none;width:150px;font-size:40px;font-weight:900}
+.wave{flex:1;display:flex;align-items:center;gap:8px;height:96px}
+.wave b{flex:1;height:10px;background:${C.accent};border-radius:6px}
+.t2 .wave b{background:#7fd1ff}
+.vt{margin-top:32px}
 .src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
 </style></head><body>
 <div class="title">${rich(reel.fixed_title)}</div><div class="rule"></div><div class="bar" id="bar"></div>
@@ -167,6 +190,12 @@ window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+
  const fl=el.querySelector('.fly'); if(fl){const q=Math.min(1,(u/D[idx])/0.6), back=el.querySelector('.relay').classList.contains('back');
   const lane=fl.parentElement, span=lane.clientHeight-fl.offsetHeight; fl.style.top=((back?1-q:q)*span)+'px';
   const dst=el.querySelector(back?'.wa':'.wb'); dst.classList.toggle('wait',q<1); dst.classList.toggle('on',q>=1);}
+ const v=el.querySelector('.vid'); if(v){const at=+v.dataset.thunder, hit=at>=0?u-at:-1;
+  el.querySelectorAll('.drop').forEach((d)=>{d.style.left=+d.dataset.x+'px';d.style.top=(((+d.dataset.y+t*d.dataset.v)%600)-60)+'px';});
+  const f=hit>=0?Math.max(0,1-hit/0.3):0; el.querySelector('.flash').style.opacity=f*0.55; el.querySelector('.bolt').style.opacity=hit>=0&&hit<0.45?1:0;
+  const amp=+v.dataset.low?Math.max(0.25,1-u/0.6):1;
+  el.querySelectorAll('.t1 .wave b').forEach((b,k)=>b.style.height=(8+66*amp*Math.abs(Math.sin(k*1.7+t*9)*Math.sin(k*0.6+t*4)))+'px');
+  el.querySelectorAll('.t2 .wave b').forEach((b,k)=>b.style.height=(8+(hit>=0?80*Math.exp(-hit*1.6)*Math.abs(Math.sin(k*2.3+t*13)):0))+'px');}
  document.getElementById('bar').style.width=(912*Math.min(1,t/T))+'px';};
 </script></body></html>`;
 
@@ -209,7 +238,16 @@ await browser.close();
 
 // 소리: 직접 만든 음원(0초 킥, 0.5초 박자, 엇박 하이햇, 잔잔한 화음, 전환마다 짧은 틱), 마지막 0.3초 줄임
 const tick = cuts.map((c) => `0.35*sin(2*PI*1700*(t-${c}))*exp(-(t-${c})*45)*gte(t,${c})`).join("+") || "0";
+// reel.sound === "rain": 화면 예시에 맞춰 직접 합성한 빗소리 + 번개 시각의 천둥(2026-12-24). 없으면 기존 소리
+const rain = [];
+if (reel.sound === "rain") {
+  rain.push("0.16*(random(3)*2-1)");
+  let acc = 0;
+  for (const s of reel.scenes) { if (s.thunder_at >= 0) { const c = +(acc + s.thunder_at).toFixed(3);
+    rain.push(`(0.45*sin(2*PI*52*t)+0.30*(random(4)*2-1))*exp(-(t-${c})*3.5)*gte(t,${c})`); } acc += s.dur; }
+}
 const expr = [
+  ...rain,
   "0.85*sin(2*PI*(48+110*exp(-mod(t,0.5)*26))*mod(t,0.5))*exp(-mod(t,0.5)*9)",
   "0.10*(random(0)*2-1)*exp(-mod(t+0.25,0.5)*70)",
   "0.05*(sin(2*PI*220*t)+sin(2*PI*277.18*t)+sin(2*PI*329.63*t))",

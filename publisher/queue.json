@@ -789,6 +789,30 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DhSkqqUEVCU",
       "threads_reply_id": "18126341116740104",
       "published_at": "2026-12-23T20:57:52+09:00"
+    },
+    {
+      "id": "NB20261224-reel",
+      "kind": "reel",
+      "title": "ChatGPT에서 말로 효과음·빗소리 넣기 (유료 요금제, 웹·데스크톱)",
+      "slot": "reel",
+      "publish_at": "2026-12-24T20:40:19+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-24-reel/out/reel.mp4"
+      ],
+      "threads_files": [
+        "content/2026-12-24-reel/out/cover.png"
+      ],
+      "caption": "효과음 찾아 헤맨 분, 이제 말로 넣습니다\n\n① ChatGPT Work에서 만드는 영상·애니메이션·게임에 효과음, 주변 소리, 연주 음악, 말소리를 글로 요청해 넣을 수 있어요. 12/23(현지) 공개, 순차 적용 중입니다.\n(출처: OpenAI 릴리스 노트)\n\n② 모든 유료 요금제의 웹·데스크톱에서 됩니다. 추론을 높게 두고 써야 하며 Instant에서는 안 되고, 사용 한도가 있어요.\n(출처: OpenAI 도움말)\n\n③ 노래·가사, 목소리 복제, 음성 파일 올려 고치기는 안 됩니다. 영상 속 화면과 소리는 직접 만든 예시입니다.\n(출처: OpenAI 도움말)\n\n#AI #AI뉴스 #nextbite #ChatGPT #효과음 #영상편집 #콘텐츠제작\n\n👉 @nextbite.kr 팔로우하면 매일 밤 9시, 오늘 나온 AI 15초 사용법",
+      "notion_url": "https://jumbled-forsythia-1b5.notion.site/44026d354fcd81009788cca1d347dc9b",
+      "pickle": null,
+      "threads_text": "ChatGPT에서 효과음을 말로 넣을 수 있게 됐어. 12/23(현지)에 나왔고 순차 적용 중이야.\n\n영상이나 애니메이션, 게임을 만들면서 「장면 내내 조용한 빗소리, 번개 칠 때 천둥」처럼 적으면 돼.\n\n마음에 안 들면 「빗소리는 더 작게, 천둥은 2초 늦게」처럼 다시 말하면 고쳐 줘.\n\n대신 유료 요금제의 웹·데스크톱에서만 돼. ChatGPT Work에서 추론을 높게 두고 써야 하고 Instant는 안 돼.\n\n노래 만들기랑 목소리 복제는 안 되니까 참고해.",
+      "threads_topic": "AI",
+      "threads_reply_intro": "요청 문장, 되는 것과 안 되는 것, 출처는 자료 페이지에 정리해 뒀어요.",
+      "approved_hash": "b7d0b1f20ac7c3f4046c793b68b46351f16db9ee7d43f0cda4dcbced5ee55c6d",
+      "approved_at": "2026-12-24T18:27:00+09:00",
+      "approved_note": "자체 승인 12/24 18:26 · 검사 통과 · 넘침 없음 · 출처 2건 · 11.9초"
     }
   ]
 }
