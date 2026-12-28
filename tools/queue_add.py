@@ -151,6 +151,7 @@ def repeat_errors(deck, deck_dir):
 
 
 REEL_SCENES = ("result", "compare", "screen", "receipt", "relay", "video", "step", "prompt", "note", "cta")
+TEXT_ONLY = ("prompt", "note", "step")   # 글자만 있는 장면(2026-12-22 규칙, 12/28부터 검사)
 POLICY_TAGS = {"policy", "lawsuit", "regulation", "정책", "소송", "규제"}
 
 
@@ -199,6 +200,15 @@ def check_reel(reel, reel_dir):
         # 2026-12-18 튄 이유 벤치마크: 시험 1(첫 릴스 3편)은 도달이 목적 → CTA는 팔로우 1개, 키워드는 캐러셀에서만
         e.append("12/23까지(시험 1) 릴스 CTA는 팔로우(\"cta\": \"follow\")만 씁니다 — 운영기준 0-1 벤치마크 반영")
     ft = reel.get("fixed_title", "")
+    if reel.get("date", "") >= "2026-12-28":   # 운영기준 0-4
+        fam = (reel.get("familiar") or "").strip()
+        plain = " ".join(ft.replace("**", "").split())
+        if not fam or fam not in plain:
+            e.append('familiar에 보는 사람이 이미 아는 대상(생활 상황이나 많이 쓰는 앱·물건 이름)을 적고, '
+                     '그 말이 고정 제목에 그대로 들어가야 합니다(운영기준 0-4). 예: "familiar": "영수증"')
+        for n, (a, b) in enumerate(zip(kinds, kinds[1:]), 1):
+            if a in TEXT_ONLY and b in TEXT_ONLY:
+                e.append(f"{n}·{n + 1}번째 장면({a}→{b})이 연달아 글자만 있습니다. 사이에 screen·receipt·relay·video·compare 장면을 넣으세요(운영기준 0-4)")
     if len([l for l in ft.split("\n") if l.strip()]) != 2:
         e.append("고정 제목은 2줄입니다(줄바꿈 1번)")
     if ft.count("**") != 2:
