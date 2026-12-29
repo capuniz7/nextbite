@@ -819,6 +819,25 @@
       "threads_permalink": "https://www.threads.com/@nextbite.kr/post/DhVIMMpFW2u",
       "threads_reply_id": "18038274548879833",
       "published_at": "2026-12-24T20:46:45+09:00"
+    },
+    {
+      "id": "NB20261229-reel",
+      "kind": "reel",
+      "title": "아이폰에서 말로 앱 만들고 미리보기 (Codex Cloud, 유료 요금제)",
+      "slot": "reel",
+      "publish_at": "2026-12-29T20:46:56+09:00",
+      "approved": true,
+      "status": "pending",
+      "files": [
+        "content/2026-12-29-reel/out/reel.mp4"
+      ],
+      "threads_files": [],
+      "caption": "맥 없이 아이폰에서 앱 미리보기가 됩니다\n\n① Codex Cloud에 만들 앱을 말하고 미리보기를 요청하면, 눌러 보고 바꿀 점을 다시 말할 수 있어요. 12/28(현지) 공개.\n(출처: OpenAI Developers)\n\n② Codex Cloud를 쓸 수 있는 ChatGPT Plus·Pro·Business가 대상입니다. 고를 환경이 안 보이면 웹이나 데스크톱에서 먼저 만들어야 해요.\n(출처: OpenAI 도움말)\n\n③ 링크를 열어도 앱이 설치되지는 않습니다. 설치하려면 Xcode가 깔린 맥이 필요해요. 영상 속 앱 화면은 직접 만든 예시입니다.\n(출처: OpenAI 도움말)\n\n#AI #AI뉴스 #nextbite #ChatGPT #Codex #아이폰 #앱만들기\n\n👉 @nextbite.kr 팔로우하면 매일 밤 9시, 오늘 나온 AI 15초 사용법",
+      "notion_url": null,
+      "pickle": null,
+      "approved_hash": "ab0765a99a0e845b3565156b8e9a034d8d4f3128dd5ff3116b954d78867f450a",
+      "approved_at": "2026-12-29T18:48:03+09:00",
+      "approved_note": "자체 승인 12/29 · 검사 통과 · 넘침 없음 · 프레임 8장 확인 · 1차 출처 확인(도움말) · 12초"
     }
   ]
 }

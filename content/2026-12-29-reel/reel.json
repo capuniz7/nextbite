@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-29",
+ "slot": "reel",
+ "format": "reel",
+ "purpose": "인지",
+ "title": "아이폰에서 말로 앱 만들고 미리보기 (Codex Cloud, 유료 요금제)",
+ "tags": ["tool"],
+ "usable_today": true,
+ "familiar": "아이폰",
+ "fixed_title": "맥 없이 아이폰에서\n말로 **앱 미리보기**",
+ "source": "OpenAI Developers 2026.12.28(현지) · 도움말",
+ "hook": {
+  "screen": "말 한 줄 아래 앱 화면이 떠 있고, 0.5초·1.2초에 버튼이 눌려 숫자가 3→5로 바뀜",
+  "sound": "0초부터 직접 만든 박자, 장면 전환마다 틱",
+  "first_line": "맥 없이 아이폰에서, 말로 만든 앱을 눌러 볼 수 있습니다"
+ },
+ "scenes": [
+  {"type": "app", "dur": 1.8, "ask": "물 마신 잔 세는 앱 만들어 줘", "name": "오늘 마신 물", "from": 3, "max": 8, "unit": "잔", "button": "+1 잔", "taps": [0.5, 1.2]},
+  {"type": "step", "dur": 1.7, "n": "1", "text": "아이폰 ChatGPT에서\n**Codex** 열기", "box": "클라우드 환경 고르기"},
+  {"type": "app", "dur": 1.6, "ask": "앱 만들고 미리보기 보여 줘", "name": "오늘 마신 물", "from": 0, "max": 8, "unit": "잔", "button": "+1 잔", "taps": [0.7], "text": "② 말하고 **미리보기** 요청"},
+  {"type": "prompt", "dur": 1.7, "label": "③ 눌러 보고 말로 고치기", "prompt": "버튼을 [더 크게] 해 줘"},
+  {"type": "app", "dur": 1.6, "name": "오늘 마신 물", "from": 1, "max": 8, "unit": "잔", "button": "+1 잔", "big": true, "taps": [0.5, 1.1], "text": "고친 화면을 **바로 확인**"},
+  {"type": "note", "dur": 2.0, "text": "**설치**하려면\n맥이 필요해요", "sub": "여기까지는 미리보기 · ChatGPT Plus·Pro·Business에서 Codex Cloud를 쓸 수 있는 계정"},
+  {"type": "cta", "dur": 1.6, "cta": "follow", "text": ""}
+ ],
+ "topics": [{"key": "OpenAI-CodexCloud-아이폰앱미리보기-20261228", "source_urls": ["https://help.openai.com/en/articles/20001545-using-codex-cloud", "https://x.com/OpenAIDevs/status/2137619257206976604", "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/"]}],
+ "caption": {
+  "hook": "맥 없이 아이폰에서 앱 미리보기가 됩니다",
+  "items": [
+   {"text": "Codex Cloud에 만들 앱을 말하고 미리보기를 요청하면, 눌러 보고 바꿀 점을 다시 말할 수 있어요. 12/28(현지) 공개.", "source": "OpenAI Developers"},
+   {"text": "Codex Cloud를 쓸 수 있는 ChatGPT Plus·Pro·Business가 대상입니다. 고를 환경이 안 보이면 웹이나 데스크톱에서 먼저 만들어야 해요.", "source": "OpenAI 도움말"},
+   {"text": "링크를 열어도 앱이 설치되지는 않습니다. 설치하려면 Xcode가 깔린 맥이 필요해요. 영상 속 앱 화면은 직접 만든 예시입니다.", "source": "OpenAI 도움말"}
+  ],
+  "hashtags": ["#AI", "#AI뉴스", "#nextbite", "#ChatGPT", "#Codex", "#아이폰", "#앱만들기"]
+ }
+}

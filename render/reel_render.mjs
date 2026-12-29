@@ -68,6 +68,13 @@ function sceneHTML(s, i) {
     const win = (w, k) => `<div class="win ${k}"><div class="wh"><span class="dot"></span>${rich(w.name)}</div><div class="wm">${rich(w.msg)}</div></div>`;
     inner = `<div class="relay ${s.back ? "back" : ""}">${win(s.from, "wa")}<div class="lane"><div class="fly">✉ ${rich(s.card)}</div></div>${win(s.to, "wb")}</div>
       ${s.text ? `<div class="txt rct">${rich(s.text)}</div>` : ""}`;
+  } else if (t === "app") {
+    // 말 한 줄 → 옆에 뜬 앱 화면을 눌러 보면 바뀐다(2026-12-29, 첫 화면에 「누르면 바뀌는」 움직임). 일반 모양의 직접 만든 예시 앱
+    inner = `<div class="appw ${s.text ? "short" : ""}" data-from="${s.from ?? 0}" data-max="${s.max ?? 8}" data-taps="${(s.taps || []).join(",")}">
+      ${s.ask ? `<div class="ask">${rich(s.ask)}</div>` : ""}<div class="app ${s.big ? "bigbtn" : ""}"><div class="an">${esc(s.name)}</div>
+      <div class="av"><span class="v">${esc(s.from ?? 0)}</span><span class="au">${esc(s.unit || "")}</span></div>
+      <div class="meter"><i></i></div><div class="btn">${esc(s.button)}<span class="touch"></span></div></div></div>
+      ${s.text ? `<div class="txt at">${rich(s.text)}</div>` : ""}`;
   } else if (t === "video") {
     // 무대를 꽉 채우는 영상 화면(비 오는 창밖) + 소리 트랙. 0프레임부터 비와 파형이 움직인다(2026-12-24, 설명 상자 대신 결과 화면)
     const drops = Array.from({ length: 90 }, (_, k) => `<i class="drop" data-x="${(k * 137) % 912}" data-y="${(k * 271) % 560}" data-v="${900 + (k % 7) * 130}"></i>`).join("");
@@ -172,11 +179,24 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .wave b{flex:1;height:10px;background:${C.accent};border-radius:6px}
 .t2 .wave b{background:#7fd1ff}
 .vt{margin-top:32px}
+.ask{margin-left:auto;width:max-content;max-width:100%;background:#1d2530;border-radius:28px;padding:20px 30px;font-size:44px;font-weight:700;margin-bottom:22px}
+.app{background:#f6f7f2;color:#16181c;border:6px solid ${C.accent};border-radius:48px;padding:30px 44px 40px;text-align:center}
+.an{font-size:44px;font-weight:900}
+.av{font-size:210px;font-weight:900;line-height:1.05;letter-spacing:-6px}
+.au{font-size:64px;letter-spacing:0;margin-left:10px}
+.meter{height:30px;border-radius:15px;background:#dde0d6;overflow:hidden;margin:6px 0 30px}
+.meter i{display:block;height:100%;width:0;background:#2f9bff}
+.btn{position:relative;margin:0 auto;width:420px;height:104px;border-radius:52px;background:#16181c;color:#fff;font-size:46px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bigbtn .btn{width:100%;height:150px;border-radius:40px;background:${C.accent};color:${C.bg};font-size:64px}
+.touch{position:absolute;right:34px;top:50%;width:110px;height:110px;margin-top:-30px;border-radius:55px;background:rgba(47,155,255,.55);border:6px solid #2f9bff}
+.short .av{font-size:150px}
+.short .ask{font-size:40px}
+.at{margin-top:30px;font-size:56px}
 .src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
 </style></head><body>
 <div class="title">${rich(reel.fixed_title)}</div><div class="rule"></div><div class="bar" id="bar"></div>
 <div class="stage">${reel.scenes.map(sceneHTML).join("")}</div>
-<div class="src">${reel.source ? "출처: " + esc(reel.source) : ""}</div>
+<div class="src">${reel.source && reel.date < "2026-12-29" ? "출처: " + esc(reel.source) : ""}</div>
 <script>
 const D=${JSON.stringify(reel.scenes.map((s) => s.dur))}, T=D.reduce((a,b)=>a+b,0);
 window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+D[i]){idx=i;break}acc+=D[i]}
@@ -190,6 +210,10 @@ window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+
  const fl=el.querySelector('.fly'); if(fl){const q=Math.min(1,(u/D[idx])/0.6), back=el.querySelector('.relay').classList.contains('back');
   const lane=fl.parentElement, span=lane.clientHeight-fl.offsetHeight; fl.style.top=((back?1-q:q)*span)+'px';
   const dst=el.querySelector(back?'.wa':'.wb'); dst.classList.toggle('wait',q<1); dst.classList.toggle('on',q>=1);}
+ const a=el.querySelector('.appw'); if(a){const taps=a.dataset.taps.split(',').filter(Boolean).map(Number), done=taps.filter((x)=>u>=x).length, n=+a.dataset.from+done;
+  a.querySelector('.v').textContent=n; a.querySelector('.meter i').style.width=(100*n/+a.dataset.max)+'%';
+  const d=taps.length?Math.min(...taps.map((x)=>Math.abs(u-x))):1, k=Math.max(0,1-d/0.22);
+  a.querySelector('.touch').style.transform='scale('+(1.15-0.45*k)+')'; a.querySelector('.btn').style.transform='scale('+(1-0.07*k)+')';}
  const v=el.querySelector('.vid'); if(v){const at=+v.dataset.thunder, hit=at>=0?u-at:-1;
   el.querySelectorAll('.drop').forEach((d)=>{d.style.left=+d.dataset.x+'px';d.style.top=(((+d.dataset.y+t*d.dataset.v)%600)-60)+'px';});
   const f=hit>=0?Math.max(0,1-hit/0.3):0; el.querySelector('.flash').style.opacity=f*0.55; el.querySelector('.bolt').style.opacity=hit>=0&&hit<0.45?1:0;

@@ -298,6 +298,12 @@
       "key": "OpenAI-ChatGPT-소리생성-효과음-20261223",
       "title": "ChatGPT에서 말로 효과음·빗소리 넣기 (유료 요금제, 웹·데스크톱)",
       "slot": "reel"
+    },
+    {
+      "date": "2026-12-29",
+      "key": "OpenAI-CodexCloud-아이폰앱미리보기-20261228",
+      "title": "아이폰에서 말로 앱 만들고 미리보기 (Codex Cloud, 유료 요금제)",
+      "slot": "reel"
     }
   ]
 }
