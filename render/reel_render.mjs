@@ -75,6 +75,19 @@ function sceneHTML(s, i) {
       <div class="av"><span class="v">${esc(s.from ?? 0)}</span><span class="au">${esc(s.unit || "")}</span></div>
       <div class="meter"><i></i></div><div class="btn">${esc(s.button)}<span class="touch"></span></div></div></div>
       ${s.text ? `<div class="txt at">${rich(s.text)}</div>` : ""}`;
+  } else if (t === "cutout") {
+    // 사진 한 장의 배경이 지워지는 장면(2026-12-31). 0프레임부터 지움 선이 움직인다. 직접 그린 그림
+    const fur = Array.from({ length: 46 }, (_, k) => { const a = -3.25 + k * 0.074, r = 118 + (k % 4) * 13, x = 300, y = 300;
+      return `<line x1="${(x + 105 * Math.cos(a)).toFixed(0)}" y1="${(y + 105 * Math.sin(a)).toFixed(0)}" x2="${(x + (r + 22) * Math.cos(a + 0.05)).toFixed(0)}" y2="${(y + (r + 22) * Math.sin(a + 0.05)).toFixed(0)}"/>`; }).join("");
+    const spokes = Array.from({ length: 18 }, (_, k) => { const a = k * Math.PI / 9; return `<line x1="660" y1="430" x2="${(660 + 172 * Math.cos(a)).toFixed(0)}" y2="${(430 + 172 * Math.sin(a)).toFixed(0)}"/>`; }).join("");
+    const subject = `<svg viewBox="0 0 912 660"><g stroke="#20242c" stroke-width="7" fill="none"><circle cx="660" cy="430" r="180" stroke-width="22"/>${spokes}<circle cx="660" cy="430" r="20" fill="#20242c"/></g>
+      <g stroke="#b8742f" stroke-width="6" stroke-linecap="round">${fur}</g>
+      <path d="M170 660 C180 480 230 420 300 420 C380 420 430 500 440 660 Z" fill="#c98a45"/><circle cx="300" cy="300" r="128" fill="#d99a52"/>
+      <path d="M190 225 C120 240 130 350 180 380 C215 340 225 280 235 235 Z" fill="#8a5522"/><path d="M410 225 C480 240 470 350 420 380 C385 340 375 280 365 235 Z" fill="#8a5522"/>
+      <circle cx="255" cy="285" r="15" fill="#16181c"/><circle cx="345" cy="285" r="15" fill="#16181c"/><ellipse cx="300" cy="345" rx="52" ry="42" fill="#f1d3a8"/><ellipse cx="300" cy="325" rx="22" ry="16" fill="#16181c"/></svg>`;
+    inner = `<div data-start="${s.start ?? 0.12}" class="cut ${s.mode || "wipe"} ${s.text ? "short" : ""}"><div class="pic"><div class="layer checker"></div><div class="layer newbg"></div><div class="layer scenery"><i class="sun"></i><i class="hill h1"></i><i class="hill h2"></i></div>
+      <div class="layer subj">${subject}</div><i class="wline"></i></div>${s.button ? `<div class="ubtn">${esc(s.button)}</div>` : ""}</div>
+      ${s.text ? `<div class="txt ct">${rich(s.text)}</div>` : ""}`;
   } else if (t === "video") {
     // 무대를 꽉 채우는 영상 화면(비 오는 창밖) + 소리 트랙. 0프레임부터 비와 파형이 움직인다(2026-12-24, 설명 상자 대신 결과 화면)
     const drops = Array.from({ length: 90 }, (_, k) => `<i class="drop" data-x="${(k * 137) % 912}" data-y="${(k * 271) % 560}" data-v="${900 + (k % 7) * 130}"></i>`).join("");
@@ -192,6 +205,24 @@ html,body{width:${W}px;height:${H}px;background:${C.bg};overflow:hidden;font-fam
 .short .av{font-size:150px}
 .short .ask{font-size:40px}
 .at{margin-top:30px;font-size:56px}
+.pic{position:relative;height:660px;border:6px solid ${C.accent};border-radius:36px;overflow:hidden}
+.layer{position:absolute;inset:0}
+.checker{background:conic-gradient(#d9dce1 25%,#fff 0 50%,#d9dce1 0 75%,#fff 0) 0 0/64px 64px}
+.newbg{background:#fff;display:none}
+.scenery{background:linear-gradient(#6fb6ee,#cfeafc 58%,#6aa548 58%)}
+.sun{position:absolute;left:70px;top:60px;width:120px;height:120px;border-radius:60px;background:#ffd84d}
+.hill{position:absolute;border-radius:50%}
+.h1{left:-120px;top:300px;width:620px;height:240px;background:#4f8a3a}
+.h2{right:-160px;top:320px;width:660px;height:220px;background:#3f7a33}
+.subj svg{width:100%;height:100%;display:block}
+.wline{position:absolute;top:0;bottom:0;width:12px;background:${C.accent};box-shadow:0 0 44px 18px ${C.accent}}
+.cut.white .newbg{display:block}
+.cut.white .scenery,.cut.done .scenery,.cut.done .wline,.cut.white .wline{display:none}
+.cut.zoom .scenery,.cut.zoom .wline{display:none}
+.cut.zoom .subj,.cut.zoom .checker{transform-origin:72% 66%}
+.cut.short .pic{height:520px}
+.ubtn{margin:26px auto 0;width:520px;height:110px;border-radius:55px;background:${C.accent};color:${C.bg};font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ct{margin-top:30px;font-size:56px}
 .src{position:absolute;left:84px;right:84px;bottom:${SAFE_BOTTOM + 40}px;font-size:32px;color:${C.muted};font-weight:600}
 </style></head><body>
 <div class="title">${rich(reel.fixed_title)}</div><div class="rule"></div><div class="bar" id="bar"></div>
@@ -214,6 +245,10 @@ window.setT=(t)=>{let acc=0,idx=D.length-1;for(let i=0;i<D.length;i++){if(t<acc+
   a.querySelector('.v').textContent=n; a.querySelector('.meter i').style.width=(100*n/+a.dataset.max)+'%';
   const d=taps.length?Math.min(...taps.map((x)=>Math.abs(u-x))):1, k=Math.max(0,1-d/0.22);
   a.querySelector('.touch').style.transform='scale('+(1.15-0.45*k)+')'; a.querySelector('.btn').style.transform='scale('+(1-0.07*k)+')';}
+ const cu=el.querySelector('.cut'); if(cu){const q=Math.min(1,+cu.dataset.start+(u/D[idx])*1.25);
+  if(cu.classList.contains('wipe')){el.querySelector('.scenery').style.clipPath='inset(0 0 0 '+(q*100)+'%)'; const l=el.querySelector('.wline'); l.style.left='calc('+(q*100)+'% - 6px)'; l.style.opacity=q<1?1:0;}
+  if(cu.classList.contains('zoom')){const z=1+0.7*Math.min(1,u/(D[idx]*0.7)); el.querySelector('.subj').style.transform='scale('+z+')';}
+  const b=el.querySelector('.ubtn'); if(b){b.style.transform='scale('+(1-0.09*Math.max(0,1-Math.abs(u-0.55)/0.25))+')';}}
  const v=el.querySelector('.vid'); if(v){const at=+v.dataset.thunder, hit=at>=0?u-at:-1;
   el.querySelectorAll('.drop').forEach((d)=>{d.style.left=+d.dataset.x+'px';d.style.top=(((+d.dataset.y+t*d.dataset.v)%600)-60)+'px';});
   const f=hit>=0?Math.max(0,1-hit/0.3):0; el.querySelector('.flash').style.opacity=f*0.55; el.querySelector('.bolt').style.opacity=hit>=0&&hit<0.45?1:0;

@@ -304,6 +304,12 @@
       "key": "OpenAI-CodexCloud-아이폰앱미리보기-20261228",
       "title": "아이폰에서 말로 앱 만들고 미리보기 (Codex Cloud, 유료 요금제)",
       "slot": "reel"
+    },
+    {
+      "date": "2026-12-31",
+      "key": "Pixelcut-배경지우기-v4-20261230",
+      "title": "사진 배경 지우기, 픽셀컷 새 모델 v4",
+      "slot": "reel"
     }
   ]
 }

@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-31",
+ "slot": "reel",
+ "format": "reel",
+ "purpose": "인지",
+ "title": "사진 배경 지우기, 픽셀컷 새 모델 v4",
+ "tags": [
+  "tool"
+ ],
+ "usable_today": true,
+ "familiar": "사진 배경",
+ "fixed_title": "사진 배경만 지우고\n**털 한 올**은 그대로",
+ "source": "Pixelcut 보도자료 2026.12.30(현지) · pixelcut.ai",
+ "hook": {
+  "screen": "0초에 강아지 쪽 배경이 이미 지워진 화면, 지움 선이 이어 지나감",
+  "sound": "0초부터 직접 만든 박자, 장면 전환마다 틱",
+  "first_line": "사진 배경만 지우고 털 한 올은 남깁니다"
+ },
+ "scenes": [
+  {
+   "type": "cutout",
+   "dur": 1.9,
+   "mode": "wipe",
+   "start": 0.58
+  },
+  {
+   "type": "step",
+   "dur": 1.5,
+   "n": "1",
+   "text": "**가입 없이** 웹에서\n배경 지우기 열기",
+   "box": "pixelcut.ai/ko\n/background-remover"
+  },
+  {
+   "type": "cutout",
+   "dur": 1.7,
+   "mode": "wipe",
+   "button": "이미지 업로드",
+   "text": "② 사진 **올리면** 자동"
+  },
+  {
+   "type": "step",
+   "dur": 1.5,
+   "n": "3",
+   "text": "가장자리는 **다듬기**로\n손으로 고치기"
+  },
+  {
+   "type": "cutout",
+   "dur": 1.8,
+   "mode": "zoom",
+   "text": "**바큇살 사이** 배경도 지움"
+  },
+  {
+   "type": "cutout",
+   "dur": 1.5,
+   "mode": "white",
+   "text": "④ **PNG**로 내려받기"
+  },
+  {
+   "type": "note",
+   "dur": 1.9,
+   "text": "원본 해상도는\n**로그인**이 필요할 수 있어요",
+   "sub": "JPG·PNG·HEIC · 50MB 이하"
+  },
+  {
+   "type": "cta",
+   "dur": 1.6,
+   "cta": "follow",
+   "text": ""
+  }
+ ],
+ "topics": [
+  {
+   "key": "Pixelcut-배경지우기-v4-20261230",
+   "source_urls": [
+    "https://www.prnewswire.com/news-releases/pixelcut-launches-background-remover-v4-and-cuts-api-pricing-by-60-302976635.html",
+    "https://www.pixelcut.ai/background-remover"
+   ]
+  }
+ ],
+ "caption": {
+  "hook": "사진 배경만 지우고 털 한 올은 그대로",
+  "items": [
+   {
+    "text": "Pixelcut이 12/30(현지) 배경 지우기 새 모델 v4를 공개했어요. 회사 발표로는 잔머리·동물 털 한 올을 살리고, 자전거 바큇살 사이 배경도 지웁니다.",
+    "source": "Pixelcut 보도자료"
+   },
+   {
+    "text": "웹(pixelcut.ai/ko/background-remover)에서 가입 없이 사진을 올려 시작하고 PNG로 받습니다. 원본 해상도는 무료 로그인 후라는 안내도 있어요. 영상 속 그림은 직접 만든 예시이며, 올리기 전 이용약관을 확인하세요.",
+    "source": "Pixelcut 페이지"
+   }
+  ],
+  "hashtags": [
+   "#AI",
+   "#AI뉴스",
+   "#nextbite",
+   "#픽셀컷",
+   "#배경지우기",
+   "#누끼따기",
+   "#사진편집"
+  ]
+ }
+}
